@@ -29,3 +29,11 @@ export const getResources = () => readYaml('resources.yml');
 export const getCommunities = () => readYaml('communities.yml');
 
 export const REPO = 'https://github.com/muhamed-kanapiya/zerohack-kit';
+
+const iso = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : d ? String(d) : '');
+export function getHackathons() {
+  return readYaml('hackathons.yml')
+    .filter((h) => h && h.name && h.url && h.end)
+    .map((h) => ({ ...h, start: iso(h.start), end: iso(h.end), deadline: iso(h.deadline), tags: h.tags ?? [] }))
+    .sort((a, b) => (a.start || a.end).localeCompare(b.start || b.end));
+}

@@ -40,6 +40,8 @@ Keep it to **5–7 slides**. Big text, one idea per slide, a screenshot beats a 
 
 Free tools for slides: Google Slides, Canva (free plan), Figma Slides, or Markdown with Marp.
 
+**Ready deck:** [`deck-template.md`](deck-template.md) is the Classic structure as a Marp deck in the ZeroHack style. Open it in VS Code with the free *Marp for VS Code* extension and export to PDF or PPTX, or run `npx @marp-team/marp-cli deck-template.md --pdf`.
+
 ## 2. Demo script (3 minutes)
 
 | Time | Say / do |

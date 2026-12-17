@@ -5,12 +5,17 @@ import { REPO } from './data.js';
 
 const ROOT = path.resolve(process.cwd(), '..');
 export const MODULES = ['starters', 'ai', 'pitch', 'design', 'playbook', 'library'];
-export const LIVE = ['ai', 'pitch', 'design', 'playbook', 'library'];
+export const LIVE = ['starters', 'ai', 'pitch', 'design', 'playbook', 'library'];
 export const MODULE_ICONS = { starters: 'Rocket', ai: 'Sparkles', pitch: 'Presentation', design: 'Palette', playbook: 'CalendarClock', library: 'Library' };
 
 const pageUrl = (base, lang, dir) => `${base}${lang === 'ru' ? 'ru/' : ''}m/${dir}/`;
 
 function rewriteLinks(html, { dir, lang, base }) {
+  html = html.replace(/src="([^"]+)"/g, (all, src) => {
+    if (/^(https?:|data:)/.test(src)) return all;
+    const resolved = path.posix.normalize(path.posix.join(dir, src));
+    return `src="${REPO.replace('github.com', 'raw.githubusercontent.com')}/main/${resolved}" loading="lazy"`;
+  });
   return html.replace(/href="([^"]+)"/g, (all, href) => {
     if (/^(https?:|mailto:|#)/.test(href)) return all;
     // language switch inside a module README

@@ -1,0 +1,298 @@
+# Upcoming hackathons. Add yours with the "Add a hackathon" issue form or a PR.
+# Past events hide automatically on the website.
+#
+# Fields:
+#   name       (required)
+#   url        (required) official page or registration page
+#   start      YYYY-MM-DD, event start (leave empty if unknown)
+#   end        YYYY-MM-DD, event end or submission deadline (required: used to hide past events)
+#   deadline   YYYY-MM-DD, registration deadline if different
+#   format     online | in-person | hybrid
+#   location   city, country (or "Online")
+#   audience   all | students | high-school | professionals
+#   prize      short text, optional
+#   tags       list, optional
+#   added      date this entry was checked
+#
+# Always double-check dates and rules on the official page before you register.
+
+- name: Open Agentic Web Challenge
+  url: https://worldwideagenticweb.org/
+  start: 2026-11-11
+  end: 2027-01-11
+  format: online
+  location: Online
+  audience: all
+  prize: $10,000
+  tags: [AI, agents, web]
+  added: 2026-12-17
+
+- name: "Cloud9 x JetBrains: Sky's The Limit Hackathon"
+  url: https://cloud9.devpost.com/
+  start: 2026-11-17
+  end: 2027-01-12
+  format: online
+  location: Online
+  audience: all
+  prize: $25,000
+  tags: [AI, gaming, databases]
+  added: 2026-12-17
+
+- name: HackOut! 2027 (Technology for Good)
+  url: https://hackout-branchout.devpost.com/
+  start: 2027-01-01
+  end: 2027-02-01
+  format: online
+  location: Online
+  audience: high-school
+  prize: $3,000
+  tags: [beginner, social good, teams of 2-4]
+  added: 2026-12-17
+
+- name: Chroma Awards Season 2
+  url: https://chromaawards.com/
+  end: 2027-01-07
+  format: online
+  location: Online
+  audience: all
+  prize: $450,000
+  tags: [AI, creative]
+  added: 2026-12-17
+
+- name: NFL Big Data Bowl 2027 (Kaggle)
+  url: https://www.kaggle.com/c/nfl-big-data-bowl-2027
+  end: 2027-01-07
+  format: online
+  location: Online
+  audience: all
+  prize: $100,000
+  tags: [data science, sports]
+  added: 2026-12-17
+
+- name: United Hacks V8
+  url: https://unitedhacksv8.devpost.com/
+  start: 2027-01-08
+  end: 2027-01-10
+  format: online
+  location: Online
+  audience: students
+  tags: [beginner, ages 13+]
+  added: 2026-12-17
+
+- name: "Checkpoint 1: Games for Good"
+  url: https://checkpoint-1.devpost.com/
+  start: 2027-01-08
+  end: 2027-01-10
+  format: online
+  location: Online
+  audience: high-school
+  tags: [beginner, games, ages 13-18]
+  added: 2026-12-17
+
+- name: The Barcelona Build (Mainloop)
+  url: https://mainloopai.com/en/events/barcelona-build/
+  end: 2027-01-08
+  format: hybrid
+  location: Barcelona, Spain
+  audience: professionals
+  prize: €10,000
+  tags: [AI]
+  added: 2026-12-17
+
+- name: DeltaHacks 13
+  url: https://www.deltahacks.com/
+  end: 2027-01-09
+  format: in-person
+  location: Hamilton, Canada
+  audience: students
+  tags: [beginner, MLH]
+  added: 2026-12-17
+
+- name: JioCoder Hackathon January 2027
+  url: https://jiocoder.com/hackathon
+  end: 2027-01-20
+  deadline: 2027-01-10
+  format: online
+  location: Online (India)
+  audience: students
+  tags: [beginner, free]
+  added: 2026-12-17
+
+- name: Amplify Your Ideas (AWS)
+  url: https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas-competition
+  end: 2027-01-15
+  format: online
+  location: Online
+  audience: all
+  prize: $100,000
+  tags: [AWS, beginner]
+  added: 2026-12-17
+
+- name: "AI for Human Impact: A Global BASIS Hackathon"
+  url: https://basisglobalhackathon.devpost.com/
+  end: 2027-01-16
+  format: online
+  location: Online
+  audience: students
+  prize: $10,200
+  tags: [AI, beginner, social good]
+  added: 2026-12-17
+
+- name: FROSTBYTE 2027
+  url: https://www.frostbytehacks.org
+  end: 2027-01-16
+  format: online
+  location: Online
+  audience: high-school
+  prize: $500
+  tags: [beginner, grades 6-12]
+  added: 2026-12-17
+
+- name: DragonHacks 2027
+  url: https://dragonhacks-2027.devpost.com/
+  start: 2027-01-16
+  end: 2027-01-17
+  format: in-person
+  location: Philadelphia, USA
+  audience: students
+  tags: [MLH, hardware, US only]
+  added: 2026-12-17
+
+- name: Cosmo Hacks 2026
+  url: https://cosmohacks.devpost.com/
+  end: 2027-01-18
+  format: online
+  location: Online
+  audience: students
+  tags: [beginner]
+  added: 2026-12-17
+
+- name: Syntax Hacks 2026
+  url: https://syntax-hacks-2026.devpost.com/
+  end: 2027-01-18
+  format: online
+  location: Online
+  audience: students
+  tags: [beginner, ages 13+]
+  added: 2026-12-17
+
+- name: "AWS Partnerships re:Imagined: Agents & Automations"
+  url: https://awspartnerautomation.devpost.com/
+  end: 2027-01-20
+  format: online
+  location: Online
+  audience: professionals
+  prize: $40,000
+  tags: [AI, agents, AWS]
+  added: 2026-12-17
+
+- name: BoilerMake XIV
+  url: https://boilermake.org/
+  end: 2027-01-21
+  format: in-person
+  location: West Lafayette, USA
+  audience: students
+  tags: [beginner]
+  added: 2026-12-17
+
+- name: Hoya Hacks 2027
+  url: https://www.hoyahacks.com/
+  end: 2027-01-22
+  format: in-person
+  location: Washington, D.C., USA
+  audience: students
+  tags: [beginner]
+  added: 2026-12-17
+
+- name: Beyond the Prompt 2027
+  url: https://www.fundexglobal.vc/hackathon
+  start: 2027-01-23
+  end: 2027-01-25
+  deadline: 2027-01-20
+  format: online
+  location: Online
+  audience: all
+  tags: [AI, automation, no-code, beginner, 18+]
+  added: 2026-12-17
+
+- name: DeveloperWeek 2027 Hackathon
+  url: https://opportunitylab.net/developerweek-2027-hackathon/
+  start: 2027-01-25
+  end: 2027-02-11
+  format: hybrid
+  location: Online + Santa Clara, USA
+  audience: all
+  prize: Cash and sponsor prizes
+  tags: [challenges, sponsors]
+  added: 2026-12-17
+
+- name: SunnyHacks Jan 2027
+  url: https://sunnyhacks-jan-2027.devpost.com/
+  start: 2027-01-25
+  end: 2027-01-31
+  format: online
+  location: Online
+  audience: students
+  tags: [beginner, AI, ages 13+]
+  added: 2026-12-17
+
+- name: "Speed Demon II: Golden Gate Grand Prix (Hackathon Raptors)"
+  url: https://astanahub.com/ru/event/
+  start: 2027-01-29
+  end: 2027-02-01
+  format: online
+  location: Online
+  audience: all
+  tags: [optimization, teams of 1-4]
+  added: 2026-12-17
+
+- name: HackBU 2027
+  url: https://hackbu.org/
+  start: 2027-01-30
+  end: 2027-01-31
+  format: in-person
+  location: Binghamton, USA
+  audience: students
+  tags: [beginner]
+  added: 2026-12-17
+
+- name: PennApps XXVII
+  url: https://pennapps.com/
+  start: 2027-02-05
+  end: 2027-02-07
+  format: in-person
+  location: Philadelphia, USA
+  audience: students
+  prize: $25,000
+  tags: [MLH, free, all levels]
+  added: 2026-12-17
+
+- name: MEGA Hackathon 2027
+  url: https://megahackathon-27.devpost.com/
+  start: 2027-02-14
+  end: 2027-02-21
+  format: online
+  location: Online
+  audience: students
+  tags: [beginner, sustainability, ages 13+]
+  added: 2026-12-17
+
+- name: Hacklytics 2027
+  url: https://hacklytics.io/
+  start: 2027-02-26
+  end: 2027-02-28
+  format: in-person
+  location: Atlanta, USA
+  audience: students
+  tags: [data science, 36 hours]
+  added: 2026-12-17
+
+- name: Hack-Nation 8th Global AI Hackathon
+  url: https://luma.com/shr768sh
+  start: 2027-02-27
+  end: 2027-02-28
+  format: hybrid
+  location: Global hubs (Stockholm and others)
+  audience: all
+  tags: [AI, startups]
+  added: 2026-12-17

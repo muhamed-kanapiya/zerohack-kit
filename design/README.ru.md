@@ -50,8 +50,19 @@
 - Максимум 2 шрифта и 3 цвета.
 - Реальные скриншоты лучше стоковых фото.
 
-## Шаблоны в Figma (скоро)
+## Шаблоны
 
-Готовим бесплатные файлы в Figma Community: баннер проекта, посты, слайды и простой UI-кит. Хочешь помочь? [Открой issue](https://github.com/muhamed-kanapiya/zerohack-kit/issues/new) со ссылкой на свой файл в Figma.
+![Превью шаблонов](templates/preview.png)
+
+Бесплатные SVG-шаблоны в [`templates/`](templates/). Открой в Figma (перетащи файл на холст), Penpot, Canva или просто в браузере, замени текст и скриншот, экспортируй PNG.
+
+| Файл | Размер | Для чего |
+| --- | --- | --- |
+| [`banner-1920x1080.svg`](templates/banner-1920x1080.svg) | 1920 × 1080 | Обложка на Devpost / Devfolio, первый слайд, LinkedIn |
+| [`social-post-1080x1080.svg`](templates/social-post-1080x1080.svg) | 1080 × 1080 | Пост в Instagram, Threads, Telegram |
+| [`story-1080x1920.svg`](templates/story-1080x1920.svg) | 1080 × 1920 | Сторис, обложка Reels |
+| [`github-social-1280x640.svg`](templates/github-social-1280x640.svg) | 1280 × 640 | **Settings → Social preview** в репо |
+
+Поменять цвет: найди `#c6ff3d` и замени на свой. Сделал красивее? Пришли PR.
 
 Назад: [плейбук](../playbook/) · [питч-кит](../pitch/)

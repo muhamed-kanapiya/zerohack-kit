@@ -50,8 +50,19 @@ Hackathon platforms (Devpost, Devfolio and others) have their own cover sizes. C
 - Max 2 fonts, max 3 colors.
 - Real screenshots beat stock photos.
 
-## Figma templates (coming soon)
+## Templates
 
-We're preparing free Figma Community files: project banner, social posts, slide deck and a simple UI kit. Want to help? [Open an issue](https://github.com/muhamed-kanapiya/zerohack-kit/issues/new) with a link to your Figma file.
+![Templates preview](templates/preview.png)
+
+Free SVG templates in [`templates/`](templates/). Open them in Figma (drag the file onto the canvas), Penpot, Canva or any browser, replace the text and the screenshot, export PNG.
+
+| File | Size | Use it for |
+| --- | --- | --- |
+| [`banner-1920x1080.svg`](templates/banner-1920x1080.svg) | 1920 × 1080 | Devpost / Devfolio cover, first slide, LinkedIn |
+| [`social-post-1080x1080.svg`](templates/social-post-1080x1080.svg) | 1080 × 1080 | Instagram, Threads, Telegram post |
+| [`story-1080x1920.svg`](templates/story-1080x1920.svg) | 1080 × 1920 | Stories, Reels cover |
+| [`github-social-1280x640.svg`](templates/github-social-1280x640.svg) | 1280 × 640 | Repo **Settings → Social preview** |
+
+Change the accent color: find `#c6ff3d` and replace it with yours. Made a nicer one? Send a PR.
 
 Back to: [playbook](../playbook/) · [pitch kit](../pitch/)

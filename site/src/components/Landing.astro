@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import HeroArt from './HeroArt.astro';
+import HackathonTable from './HackathonTable.astro';
 import { t } from '../lib/i18n.js';
 import { getStories, getResources, getCommunities, REPO } from '../lib/data.js';
 import { LIVE, pageUrl, MODULE_ICONS } from '../lib/modules.js';
@@ -23,6 +24,7 @@ const hackNames = communities.map((c) => c.name.replace(/\s*\(.*\)/, ''));
     <a href={lang === 'en' ? base : `${base}ru/`} class="logo mono">Zero<span>Hack</span> Kit</a>
     <nav>
       <a href="#inside">{s.insideTitle}</a>
+      <a href={`${lang === 'ru' ? `${base}ru/` : base}hackathons/`}>{s.hackTitle}</a>
       <a href="#stories">{s.storiesTitle}</a>
       <a href={REPO}>GitHub</a>
       <a class="lang mono" href={`${base}${s.switchHref}`}>{s.switchLang}</a>
@@ -161,6 +163,24 @@ const hackNames = communities.map((c) => c.name.replace(/\s*\(.*\)/, ''));
             </div>
           ))}
         </div>
+      </div>
+    </section>
+
+    <!-- HACKATHONS -->
+    <section id="hackathons">
+      <div class="wrap">
+        <div class="split-head">
+          <div>
+            <span class="ico big"><Icon name="CalendarClock" size={28} /></span>
+            <h2>{s.hackTitle}</h2>
+            <p class="lead">{s.hackSub}</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href={`${lang === 'ru' ? `${base}ru/` : base}hackathons/`}>{s.hackAll} <Icon name="ArrowRight" size={18} /></a>
+            <a class="btn" href={`${REPO}/issues/new?template=add-hackathon.yml`}><Icon name="Plus" size={18} /> {s.hackAdd}</a>
+          </div>
+        </div>
+        <HackathonTable lang={lang} limit={6} />
       </div>
     </section>
 

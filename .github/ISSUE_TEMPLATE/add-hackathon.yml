@@ -1,0 +1,66 @@
+name: Add a hackathon
+description: Know an upcoming hackathon? Add it to the ZeroHack Kit calendar.
+title: "[Hackathon] "
+labels: ["hackathon"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! A maintainer will add it to `library/hackathons.yml` and it shows up on the website.
+        Можно на русском.
+  - type: input
+    id: name
+    attributes:
+      label: Hackathon name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official page or registration link
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: Event dates
+      placeholder: 2027-03-14 to 2027-03-16
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: Registration deadline (if different)
+  - type: dropdown
+    id: format
+    attributes:
+      label: Format
+      options: [Online, In person, Hybrid]
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: City, country (or Online)
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Who can join
+      options: [Everyone, Students, High school, Professionals]
+    validations:
+      required: true
+  - type: input
+    id: prize
+    attributes:
+      label: Prize (optional)
+  - type: dropdown
+    id: free
+    attributes:
+      label: Free to join?
+      options: ["Yes", "No", Not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else (tracks, language, team size)

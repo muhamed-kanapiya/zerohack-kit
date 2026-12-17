@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import HackathonTable from './HackathonTable.astro';
+import { t } from '../lib/i18n.js';
+import { REPO } from '../lib/data.js';
+
+const { lang = 'en' } = Astro.props;
+const s = t[lang];
+const base = import.meta.env.BASE_URL;
+const home = lang === 'ru' ? `${base}ru/` : base;
+const other = lang === 'ru' ? `${base}hackathons/` : `${base}ru/hackathons/`;
+const addForm = `${REPO}/issues/new?template=add-hackathon.yml`;
+---
+<Base lang={lang} title={`${s.hackPageTitle} · ZeroHack Kit`} description={s.hackPageSub}>
+  <header class="wrap nav">
+    <a href={home} class="logo mono">Zero<span>Hack</span> Kit</a>
+    <nav>
+      <a href={`${home}#inside`}>{s.insideTitle}</a>
+      <a href={REPO}>GitHub</a>
+      <a class="lang mono" href={other}>{s.switchLang}</a>
+    </nav>
+  </header>
+
+  <main class="wrap page">
+    <a class="back" href={home}>← {s.backHome}</a>
+    <div class="head">
+      <span class="ico"><Icon name="CalendarClock" size={30} /></span>
+      <span class="tag live">{s.live}</span>
+    </div>
+    <div class="title-row">
+      <div>
+        <h1>{s.hackPageTitle}</h1>
+        <p class="lead">{s.hackPageSub}</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href={addForm}><Icon name="Plus" size={18} /> {s.hackAdd}</a>
+        <a class="btn" href={`${REPO}/blob/main/library/hackathons.yml`}><Icon name="PenTool" size={16} /> {s.editPage}</a>
+      </div>
+    </div>
+    <HackathonTable lang={lang} filters />
+  </main>
+
+  <footer class="wrap foot">
+    <p>{s.footer} <a href="https://kanapiya.tech">Kanapiya.tech</a> {s.footerAnd} · <a href={REPO}>GitHub</a> · MIT</p>
+  </footer>
+</Base>
+
+<style>
+  .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; gap: 16px; flex-wrap: wrap; }
+  .logo { font-weight: 700; text-decoration: none; font-size: 18px; }
+  .logo span { color: var(--accent); }
+  nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  nav a { text-decoration: none; color: var(--muted); }
+  nav a:hover { color: var(--text); }
+  .lang { border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; }
+  .page { padding-top: 32px; padding-bottom: 72px; }
+  .back { display: block; width: fit-content; color: var(--muted); text-decoration: none; margin-bottom: 20px; font-size: 15px; }
+  .head { display: flex; align-items: center; gap: 14px; }
+  .ico { display: inline-grid; place-items: center; width: 60px; height: 60px; border-radius: 16px; background: rgba(198,255,61,.1); color: var(--accent); border: 1px solid rgba(198,255,61,.25); }
+  .title-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+  h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.03em; margin: 12px 0 12px; }
+  .title-row .lead { margin: 0; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .foot { padding-top: 32px; padding-bottom: 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+</style>

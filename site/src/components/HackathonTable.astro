@@ -1,0 +1,158 @@
+---
+import Icon from './Icon.astro';
+import { t } from '../lib/i18n.js';
+import { getHackathons } from '../lib/data.js';
+
+const { lang = 'en', limit = 0, filters = false } = Astro.props;
+const s = t[lang];
+const all = getHackathons();
+const loc = lang === 'ru' ? 'ru-RU' : 'en-GB';
+const fmt = (d, opts) => new Date(`${d}T12:00:00Z`).toLocaleDateString(loc, { timeZone: 'UTC', ...opts });
+function range(h) {
+  if (!h.start) return fmt(h.end, { day: 'numeric', month: 'short', year: 'numeric' });
+  if (h.start === h.end) return fmt(h.end, { day: 'numeric', month: 'short', year: 'numeric' });
+  const sameMonth = h.start.slice(0, 7) === h.end.slice(0, 7);
+  return sameMonth
+    ? `${fmt(h.start, { day: 'numeric' })}–${fmt(h.end, { day: 'numeric', month: 'short', year: 'numeric' })}`
+    : `${fmt(h.start, { day: 'numeric', month: 'short' })} – ${fmt(h.end, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+}
+const FORMAT_ICON = { online: 'Globe', 'in-person': 'Map', hybrid: 'Layers' };
+const id = `hk-${limit || 'all'}`;
+---
+<div class="hk" id={id} data-limit={limit}>
+  {filters && (
+    <div class="filters">
+      <div class="seg" role="group" aria-label={s.hackCols[2]}>
+        {Object.entries(s.hackFormats).map(([k, label], i) => (
+          <button type="button" data-format={k} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
+        ))}
+      </div>
+      <select data-audience aria-label={s.hackCols[4]}>
+        {Object.entries(s.hackAudience).map(([k, label]) => <option value={k}>{label}</option>)}
+      </select>
+      <input type="search" data-q placeholder={s.hackSearch} aria-label={s.hackSearch} />
+      <label class="past"><input type="checkbox" data-past /> {s.hackShowPast}</label>
+      <span class="count mono" aria-live="polite"></span>
+    </div>
+  )}
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>{s.hackCols.map((c) => <th scope="col">{c}</th>)}</tr>
+      </thead>
+      <tbody>
+        {all.map((h) => (
+          <tr
+            data-end={h.end}
+            data-format={h.format}
+            data-audience={h.audience}
+            data-text={`${h.name} ${h.location ?? ''} ${h.tags.join(' ')}`.toLowerCase()}
+          >
+            <td class="name">
+              <a href={h.url} rel="noopener">{h.name} <Icon name="ExternalLink" size={13} /></a>
+              {h.tags.length > 0 && <div class="tags">{h.tags.slice(0, 4).map((tg) => <span>{tg}</span>)}</div>}
+            </td>
+            <td class="dates mono">
+              {range(h)}
+              {h.deadline && <small>{s.hackDeadline} {fmt(h.deadline, { day: 'numeric', month: 'short' })}</small>}
+            </td>
+            <td><span class={`fmt ${h.format}`}><Icon name={FORMAT_ICON[h.format] ?? 'Globe'} size={13} /> {s.hackFormats[h.format] ?? h.format}</span></td>
+            <td class="muted">{h.location}</td>
+            <td class="muted">{h.audience === 'all' ? s.hackAnyone : (s.hackAudience[h.audience] ?? h.audience)}</td>
+            <td class="prize">{h.prize ?? '—'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="empty" hidden>{s.hackEmpty}</p>
+  </div>
+</div>
+
+<script define:vars={{ id }}>
+  (() => {
+    const root = document.getElementById(id);
+    if (!root) return;
+    const limit = Number(root.dataset.limit) || 0;
+    const rows = [...root.querySelectorAll('tbody tr')];
+    const today = new Date().toISOString().slice(0, 10);
+    const state = { format: 'all', audience: 'all', q: '', past: false };
+    const countEl = root.querySelector('.count');
+    const empty = root.querySelector('.empty');
+    function apply() {
+      let shown = 0;
+      for (const r of rows) {
+        const past = r.dataset.end < today;
+        let ok = (state.past || !past)
+          && (state.format === 'all' || r.dataset.format === state.format)
+          && (state.audience === 'all' || r.dataset.audience === state.audience || r.dataset.audience === 'all')
+          && (!state.q || r.dataset.text.includes(state.q));
+        if (ok && limit && shown >= limit) ok = false;
+        r.hidden = !ok;
+        r.classList.toggle('is-past', past);
+        if (ok) shown++;
+      }
+      if (countEl) countEl.textContent = `${shown}`;
+      empty.hidden = shown > 0;
+    }
+    root.querySelectorAll('[data-format]').forEach((b) => {
+      if (b.tagName !== 'BUTTON') return;
+      b.addEventListener('click', () => {
+        root.querySelectorAll('button[data-format]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        state.format = b.dataset.format; apply();
+      });
+    });
+    root.querySelector('[data-audience]')?.addEventListener('change', (e) => { state.audience = e.target.value; apply(); });
+    root.querySelector('[data-q]')?.addEventListener('input', (e) => { state.q = e.target.value.trim().toLowerCase(); apply(); });
+    root.querySelector('[data-past]')?.addEventListener('change', (e) => { state.past = e.target.checked; apply(); });
+    apply();
+  })();
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .seg button { background: none; border: 0; color: var(--muted); padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #0b0d10; font-weight: 600; }
+  select, input[type="search"] { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 14px; }
+  input[type="search"] { flex: 1; min-width: 200px; }
+  .past { color: var(--muted); font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
+  .past input { accent-color: var(--accent); }
+  .count { color: var(--accent); font-size: 14px; margin-left: auto; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .table-wrap { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; font-size: 13px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: #0f1317; }
+  td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr { transition: background .15s ease; }
+  tbody tr:hover { background: rgba(198,255,61,.04); }
+  tr.is-past { opacity: .45; }
+  .name a { color: var(--text); font-weight: 600; text-decoration: none; }
+  .name a:hover { color: var(--accent); }
+  .name a :global(.icon) { color: var(--muted); vertical-align: -1px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .tags span { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+  .dates { white-space: nowrap; font-size: 13px; }
+  .dates small { display: block; color: #ffd166; font-size: 11px; margin-top: 4px; }
+  .fmt { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+  .fmt.online { color: var(--accent); border-color: rgba(198,255,61,.35); }
+  .fmt.hybrid { color: #8bd3ff; border-color: rgba(139,211,255,.35); }
+  .fmt.in-person { color: #ffd166; border-color: rgba(255,209,102,.35); }
+  .muted { color: var(--muted); font-size: 14px; }
+  .prize { font-weight: 600; white-space: nowrap; }
+  .empty { padding: 24px 16px; color: var(--muted); margin: 0; }
+
+  @media (max-width: 760px) {
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    tr[hidden] { display: none; }
+    td { padding: 2px 0; border: 0; }
+    td.name { margin-bottom: 6px; }
+    td.muted, td.prize, td.dates { display: inline-block; width: auto; margin-right: 12px; }
+    td:has(.fmt) { display: inline-block; width: auto; margin-right: 8px; }
+  }
+</style>
