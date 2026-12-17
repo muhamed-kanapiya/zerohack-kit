@@ -56,6 +56,10 @@ Brand files in [`brand/`](brand/): mark (dark and lime), horizontal logo (dark a
 
 ## Templates
 
+### Figma
+
+**[Open the Figma file →](https://www.figma.com/design/YeT3FjS14pVgVBDCUrDqWj)** — 12 editable templates (banner, square and 4:5 posts, story, GitHub social preview, link preview, YouTube thumbnail, X header, LinkedIn banner, Product Hunt gallery and thumbnail, title slide), plus components (logo, chip, terminal, screenshot) and color/text styles. Duplicate it to your drafts, edit, export PNG.
+
 ![Templates preview](templates/preview.png)
 
 Free SVG templates in [`templates/`](templates/). Open them in Figma (drag the file onto the canvas), Penpot, Canva or any browser, replace the text and the screenshot, export PNG.
