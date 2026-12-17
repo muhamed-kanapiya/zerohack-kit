@@ -26,7 +26,7 @@
 | [`starters/`](starters/) | React web app, Telegram bot, Python Streamlit, one-file landing. All with free AI built in | Live |
 | [`ai/`](ai/) | Free AI layer: one `ai.ask()` with fallback across free providers, offline demo mode, prompt pack for free chat apps | Live |
 | [`pitch/`](pitch/) | 4 deck structures, ready Marp deck, 3-minute demo script, README template, judges Q&A | Live |
-| [`design/`](design/) | Free design tools, sizes cheat sheet, 15-minute brand kit, SVG banner templates + [Figma file](https://www.figma.com/design/YeT3FjS14pVgVBDCUrDqWj) | Live |
+| [`design/`](design/) | Free design tools, sizes cheat sheet, 15-minute brand kit, banner templates + [Figma: pitch deck & banners](https://www.figma.com/design/YeT3FjS14pVgVBDCUrDqWj) | Live |
 | [`playbook/`](playbook/) | 24h / 48h timeline, team roles, pre-demo checklist | Live |
 | [`library/`](library/) | Winner stories, upcoming hackathons, free resources, communities. Grows with every contribution | Live |
 

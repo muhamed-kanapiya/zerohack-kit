@@ -40,6 +40,8 @@
 
 Бесплатные инструменты для слайдов: Google Slides, Canva (бесплатный тариф), Figma Slides или Markdown через Marp.
 
+**Дек в Figma:** [15 редактируемых слайдов](https://www.figma.com/design/YeT3FjS14pVgVBDCUrDqWj) под все структуры выше (Duplicate → правишь → показываешь).
+
 **Готовый дек:** [`deck-template.md`](deck-template.md) — классическая структура в виде Marp-презентации в стиле ZeroHack. Открой в VS Code с бесплатным расширением *Marp for VS Code* и экспортируй в PDF или PPTX, или запусти `npx @marp-team/marp-cli deck-template.md --pdf`.
 
 ## 2. Сценарий демо (3 минуты)

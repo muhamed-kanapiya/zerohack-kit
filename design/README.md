@@ -58,7 +58,13 @@ Brand files in [`brand/`](brand/): mark (dark and lime), horizontal logo (dark a
 
 ### Figma
 
-**[Open the Figma file →](https://www.figma.com/design/YeT3FjS14pVgVBDCUrDqWj)** — 12 editable templates (banner, square and 4:5 posts, story, GitHub social preview, link preview, YouTube thumbnail, X header, LinkedIn banner, Product Hunt gallery and thumbnail, title slide), plus components (logo, chip, terminal, screenshot) and color/text styles. Duplicate it to your drafts, edit, export PNG.
+**[Open the Figma file →](https://www.figma.com/design/YeT3FjS14pVgVBDCUrDqWj)** — editable templates for your hackathon project:
+
+- **Pitch deck, 15 slides:** title, problem, solution, live demo, how it works, impact, team & ask, plus hook (demo-first), story, architecture, challenge, results, business model, competition, thank you.
+- **11 banners:** project cover (Devpost / Devfolio / Taikai), gallery thumbnail, “we’re building” post, demo-day story, GitHub social preview, link preview, demo video thumbnail, result post, wide X/LinkedIn post, “looking for teammates”, app icon.
+- **Components:** logo, tag, browser and phone screenshot frames, team member, stat, step, card, quote, QR, arrow, slide footer. Colors are variables: change `accent` and everything recolors.
+
+Duplicate it to your drafts, edit, present or export PDF/PNG.
 
 ![Templates preview](templates/preview.png)
 
