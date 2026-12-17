@@ -8,3 +8,6 @@ dist/
 Thumbs.db
 .ai-cache.json
 __pycache__/
+
+# local notes, launch kit (not published)
+_private/

@@ -50,6 +50,10 @@ Hackathon platforms (Devpost, Devfolio and others) have their own cover sizes. C
 - Max 2 fonts, max 3 colors.
 - Real screenshots beat stock photos.
 
+## Logo
+
+Brand files in [`brand/`](brand/): mark (dark and lime), horizontal logo (dark and light), SVG + PNG. Colors: `#0b0d10` background, `#c6ff3d` accent, `#e9eef3` text.
+
 ## Templates
 
 ![Templates preview](templates/preview.png)

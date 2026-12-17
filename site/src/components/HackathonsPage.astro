@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import HackathonTable from './HackathonTable.astro';
 import { t } from '../lib/i18n.js';
 import { REPO } from '../lib/data.js';
@@ -14,7 +15,7 @@ const addForm = `${REPO}/issues/new?template=add-hackathon.yml`;
 ---
 <Base lang={lang} title={`${s.hackPageTitle} · ZeroHack Kit`} description={s.hackPageSub}>
   <header class="wrap nav">
-    <a href={home} class="logo mono">Zero<span>Hack</span> Kit</a>
+    <a href={home} class="logo mono"><Logo size={30} /><span class="wm">Zero<span>Hack</span> Kit</span></a>
     <nav>
       <a href={`${home}#inside`}>{s.insideTitle}</a>
       <a href={REPO}>GitHub</a>
@@ -48,8 +49,8 @@ const addForm = `${REPO}/issues/new?template=add-hackathon.yml`;
 
 <style>
   .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; gap: 16px; flex-wrap: wrap; }
-  .logo { font-weight: 700; text-decoration: none; font-size: 18px; }
-  .logo span { color: var(--accent); }
+  .logo { font-weight: 700; text-decoration: none; font-size: 18px; display: inline-flex; align-items: center; gap: 10px; }
+  .logo .wm span { color: var(--accent); }
   nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
   nav a { text-decoration: none; color: var(--muted); }
   nav a:hover { color: var(--text); }
