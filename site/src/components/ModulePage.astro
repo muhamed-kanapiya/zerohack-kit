@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../lib/i18n.js';
+import { getModule, MODULES, LIVE, pageUrl } from '../lib/modules.js';
+import { REPO } from '../lib/data.js';
+
+const { lang = 'en', dir } = Astro.props;
+const s = t[lang];
+const base = import.meta.env.BASE_URL;
+const m = getModule(dir, lang);
+const names = Object.fromEntries(s.modules.map(([d, name]) => [d, name]));
+const home = lang === 'ru' ? `${base}ru/` : base;
+const other = lang === 'ru' ? 'en' : 'ru';
+---
+<Base lang={lang} title={`${names[dir]} · ZeroHack Kit`} description={s.modules.find(([d]) => d === dir)?.[2] ?? s.description}>
+  <header class="wrap nav">
+    <a href={home} class="logo mono">Zero<span>Hack</span> Kit</a>
+    <nav>
+      <a href={`${home}#inside`}>{s.insideTitle}</a>
+      <a href={REPO}>GitHub</a>
+      <a class="lang mono" href={pageUrl(base, other, dir)}>{s.switchLang}</a>
+    </nav>
+  </header>
+
+  <main class="wrap page">
+    <a class="back" href={`${home}#inside`}>← {s.backHome}</a>
+    <span class={`tag ${LIVE.includes(dir) ? 'live' : ''}`}>{LIVE.includes(dir) ? s.live : s.planned}</span>
+    <h1>{m.title}</h1>
+    <div class="actions top">
+      <a class="btn" href={m.folderUrl}>{s.viewOnGithub} ↗</a>
+      <a class="btn" href={m.editUrl}>{s.editPage} ↗</a>
+    </div>
+    <article class="prose" set:html={m.html} />
+
+    <nav class="modules" aria-label={s.insideTitle}>
+      {MODULES.filter((d) => d !== dir).map((d) => (
+        <a class="card link" href={pageUrl(base, lang, d)}>
+          <h3>{names[d]} <span class="mono dir">/{d}</span></h3>
+        </a>
+      ))}
+    </nav>
+  </main>
+
+  <footer class="wrap foot">
+    <p>{s.footer} <a href="https://kanapiya.tech">Kanapiya.tech</a> {s.footerAnd} · <a href={REPO}>GitHub</a> · MIT</p>
+  </footer>
+</Base>
+
+<style>
+  .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; gap: 16px; flex-wrap: wrap; }
+  .logo { font-weight: 700; text-decoration: none; font-size: 18px; }
+  .logo span { color: var(--accent); }
+  nav a { text-decoration: none; color: var(--muted); }
+  header nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  header nav a:hover { color: var(--text); }
+  .lang { border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; }
+  .page { padding-top: 32px; padding-bottom: 72px; max-width: 860px; }
+  .back { display: block; width: fit-content; color: var(--muted); text-decoration: none; margin-bottom: 20px; font-size: 15px; }
+  .back:hover { color: var(--text); }
+  h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.03em; margin: 12px 0 20px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .actions.top { margin-bottom: 40px; }
+  .actions .btn { padding: 8px 14px; font-size: 14px; font-weight: 500; }
+  .modules { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .modules h3 { font-size: 16px; }
+  .card.link { text-decoration: none; }
+  .card.link:hover { border-color: var(--accent); }
+  .dir { color: var(--muted); font-size: 13px; font-weight: 400; }
+  .foot { padding-top: 32px; padding-bottom: 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+  .prose { font-size: 17px; line-height: 1.7; }
+  .prose :global(h2) { font-size: 28px; margin: 48px 0 16px; }
+  .prose :global(h3) { font-size: 20px; margin: 32px 0 12px; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 16px; }
+  .prose :global(li) { margin: 4px 0; }
+  .prose :global(a) { color: var(--accent); }
+  .prose :global(strong) { color: #fff; }
+  .prose :global(code) { font-family: var(--mono); font-size: 0.88em; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  .prose :global(pre) { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; overflow-x: auto; margin: 0 0 20px; }
+  .prose :global(pre code) { display: block; background: none; border: 0; padding: 0; font-size: 14px; line-height: 1.6; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 15px; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .prose :global(th) { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .prose :global(blockquote) { margin: 0 0 20px; padding: 4px 20px; border-left: 3px solid var(--accent); color: var(--muted); }
+  .prose :global(input[type="checkbox"]) { accent-color: var(--accent); margin-right: 8px; }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+</style>

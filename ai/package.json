@@ -1,0 +1,14 @@
+{
+  "name": "zerohack-ai",
+  "version": "0.1.0",
+  "description": "Free AI layer for hackathons: one ask() with fallback across free providers, cache and demo mode.",
+  "type": "module",
+  "main": "js/ai.js",
+  "license": "MIT",
+  "scripts": {
+    "check": "node js/check.js",
+    "example": "node js/example.js",
+    "test": "node --test js/ai.test.js && python -m unittest discover python"
+  },
+  "engines": { "node": ">=18" }
+}

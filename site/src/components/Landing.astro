@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { t } from '../lib/i18n.js';
 import { getStories, getResources, getCommunities, REPO } from '../lib/data.js';
+import { LIVE, pageUrl } from '../lib/modules.js';
 
 const { lang = 'en' } = Astro.props;
 const s = t[lang];
@@ -46,8 +47,8 @@ const storyForm = `${REPO}/issues/new?template=add-winner-story.yml`;
         <h2>{s.insideTitle}</h2>
         <div class="grid">
           {s.modules.map(([dir, name, text]) => (
-            <a class="card link" href={`${REPO}/tree/main/${dir}`}>
-              <span class={`tag ${dir === 'library' ? 'live' : ''}`}>{dir === 'library' ? s.live : s.planned}</span>
+            <a class="card link" href={pageUrl(base, lang, dir)}>
+              <span class={`tag ${LIVE.includes(dir) ? 'live' : ''}`}>{LIVE.includes(dir) ? s.live : s.planned}</span>
               <h3>{name} <span class="mono dir">/{dir}</span></h3>
               <p>{text}</p>
             </a>

@@ -22,10 +22,10 @@
 | Module | What you get | Status |
 | --- | --- | --- |
 | [`starters/`](starters/) | Ready project templates: web app, Telegram bot, Python (Streamlit), project landing | Planned |
-| [`ai/`](ai/) | Free AI layer: one `ai.ask()` with fallback across free providers, offline demo mode, prompt pack for free chat apps | Planned |
-| [`pitch/`](pitch/) | Pitch deck templates, 3-minute demo script, README for judges, judges Q&A | Planned |
-| [`design/`](design/) | Figma templates: banners, social posts, covers, UI kit | Planned |
-| [`playbook/`](playbook/) | 24h / 48h timeline, team roles, pre-demo checklist | Planned |
+| [`ai/`](ai/) | Free AI layer: one `ai.ask()` with fallback across free providers, offline demo mode, prompt pack for free chat apps | Live |
+| [`pitch/`](pitch/) | Pitch deck templates, 3-minute demo script, README for judges, judges Q&A | Live |
+| [`design/`](design/) | Free design tools, sizes cheat sheet, 15-minute brand kit (Figma templates coming) | Live |
+| [`playbook/`](playbook/) | 24h / 48h timeline, team roles, pre-demo checklist | Live |
 | [`library/`](library/) | Winner stories, free resources, hackathon communities. Grows with every contribution | Live |
 
 ## Who it's for
@@ -38,7 +38,7 @@
 
 1. Click **Use this template** (coming with the first starter) or clone the repo.
 2. Pick a starter from [`starters/`](starters/).
-3. Get free AI keys using the guide in [`ai/`](ai/).
+3. Get free AI keys in 5 minutes with the [`ai/` guide](ai/README.md), then run `node ai/js/check.js`.
 4. Follow the [`playbook/`](playbook/) timeline and ship.
 
 ## Winner stories

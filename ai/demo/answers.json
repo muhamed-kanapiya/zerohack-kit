@@ -1,0 +1,38 @@
+{
+  "_readme": "Prerecorded answers for demo mode. Put the exact prompts you will show on stage here. The first entry whose 'match' word appears in the prompt wins, so put specific entries first. 'answer' can be text or a JSON object (for askJSON).",
+  "answers": [
+    {
+      "match": [
+        "return json"
+      ],
+      "answer": {
+        "ideas": [
+          {
+            "title": "CleanMap",
+            "problem": "Trash spots stay unnoticed for weeks",
+            "solution": "Citizens send a photo to a bot, AI tags it, the city sees a live map"
+          },
+          {
+            "title": "StudyBuddy",
+            "problem": "Students study alone and quit",
+            "solution": "AI matches students by subject and schedule into study pairs"
+          }
+        ]
+      }
+    },
+    {
+      "match": [
+        "hackathon idea",
+        "идея"
+      ],
+      "answer": "Idea: CleanMap, a Telegram bot where citizens send a photo of a trash spot, AI tags it, and the city sees a live map of problem areas."
+    },
+    {
+      "match": [
+        "mvp"
+      ],
+      "answer": "An MVP is the smallest version of your product that proves the main idea works. At a hackathon it is one flow a user can click through end to end."
+    }
+  ],
+  "fallback": "Demo mode: the live AI is offline right now, so here is a sample answer. The real version generates this in a few seconds."
+}
