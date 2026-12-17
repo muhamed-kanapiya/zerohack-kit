@@ -1,0 +1,32 @@
+# Hackathon platforms and communities.
+# Fields: name, url, scope (global | regional), description_en, description_ru
+- name: Devpost
+  url: https://devpost.com/hackathons
+  scope: global
+  description_en: The biggest list of online and offline hackathons, plus past winning projects.
+  description_ru: Самый большой каталог онлайн и офлайн хакатонов и проектов-победителей.
+- name: MLH (Major League Hacking)
+  url: https://mlh.io
+  scope: global
+  description_en: Student hackathon league with events every weekend.
+  description_ru: Студенческая лига хакатонов, события почти каждые выходные.
+- name: Devfolio
+  url: https://devfolio.co/hackathons
+  scope: global
+  description_en: Hackathon platform popular in Asia, lots of online events.
+  description_ru: Платформа хакатонов, популярная в Азии, много онлайн-событий.
+- name: lablab.ai
+  url: https://lablab.ai/event
+  scope: global
+  description_en: Online AI hackathons, often with free API credits for participants.
+  description_ru: Онлайн ИИ-хакатоны, часто с бесплатными кредитами на API для участников.
+- name: Hack Club
+  url: https://hackclub.com
+  scope: global
+  description_en: Global community of teenage coders and hackathons for high schoolers.
+  description_ru: Глобальное комьюнити юных разработчиков и хакатоны для школьников.
+- name: Astana Hub
+  url: https://astanahub.com
+  scope: regional
+  description_en: Kazakhstan's IT hub, hosts hackathons and startup programs.
+  description_ru: IT-хаб Казахстана, проводит хакатоны и стартап-программы.

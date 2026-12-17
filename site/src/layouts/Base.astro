@@ -1,0 +1,72 @@
+---
+const { lang = 'en', title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const alt = lang === 'en' ? 'ru' : 'en';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={alt} href={new URL(alt === 'ru' ? `${base}ru/` : base, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0b0d10" />
+  </head>
+  <body>
+    <slot />
+    <style is:global>
+      :root {
+        --bg: #0b0d10;
+        --panel: #12161b;
+        --line: #232a33;
+        --text: #e9eef3;
+        --muted: #8d99a6;
+        --accent: #c6ff3d;
+        --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      a { color: inherit; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      section { padding: 72px 0; border-top: 1px solid var(--line); }
+      h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+      .lead { color: var(--muted); margin: 0 0 32px; max-width: 640px; }
+      .mono { font-family: var(--mono); }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 12px 20px; border-radius: 10px; font-weight: 600;
+        text-decoration: none; border: 1px solid var(--line);
+        transition: transform .15s ease, border-color .15s ease;
+      }
+      .btn:hover { transform: translateY(-1px); border-color: var(--muted); }
+      .btn-primary { background: var(--accent); color: #0b0d10; border-color: var(--accent); }
+      .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+      .card {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+        padding: 20px; display: flex; flex-direction: column; gap: 8px;
+      }
+      .card h3 { margin: 0; font-size: 18px; }
+      .card p { margin: 0; color: var(--muted); font-size: 15px; }
+      .tag {
+        font-family: var(--mono); font-size: 12px; padding: 2px 8px; border-radius: 999px;
+        border: 1px solid var(--line); color: var(--muted); width: fit-content;
+      }
+      .tag.live { color: var(--accent); border-color: var(--accent); }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+    </style>
+  </body>
+</html>

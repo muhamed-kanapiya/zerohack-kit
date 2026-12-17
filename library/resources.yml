@@ -1,0 +1,81 @@
+# Free tools for hackathons. Rule: must be usable for $0.
+# Fields: name, url, category, no_card (true if signup works without a bank card), description_en, description_ru
+# Free tier limits change often. Check the provider's page before the event.
+- name: GitHub Student Developer Pack
+  url: https://education.github.com/pack
+  category: Learning
+  no_card: true
+  description_en: Free tools and credits for verified students, including GitHub Copilot.
+  description_ru: Бесплатные инструменты и кредиты для студентов, включая GitHub Copilot.
+- name: Google AI Studio (Gemini API)
+  url: https://aistudio.google.com
+  category: Free AI
+  no_card: true
+  description_en: Gemini API with a free tier. Get a key in a minute with a Google account.
+  description_ru: Gemini API с бесплатным тарифом. Ключ за минуту через Google-аккаунт.
+- name: Groq
+  url: https://console.groq.com
+  category: Free AI
+  no_card: true
+  description_en: Very fast open-model inference with a free tier.
+  description_ru: Очень быстрые открытые модели с бесплатным тарифом.
+- name: OpenRouter
+  url: https://openrouter.ai
+  category: Free AI
+  no_card: true
+  description_en: One API for many models, including free ones.
+  description_ru: Один API для многих моделей, включая бесплатные.
+- name: GitHub Models
+  url: https://github.com/marketplace/models
+  category: Free AI
+  no_card: true
+  description_en: Try popular models for free with your GitHub account.
+  description_ru: Популярные модели бесплатно через GitHub-аккаунт.
+- name: Ollama
+  url: https://ollama.com
+  category: Free AI
+  no_card: true
+  description_en: Run open models locally. Works offline, no keys or limits.
+  description_ru: Открытые модели локально. Работает офлайн, без ключей и лимитов.
+- name: GitHub Pages
+  url: https://pages.github.com
+  category: Hosting
+  no_card: true
+  description_en: Free static hosting straight from your repo.
+  description_ru: Бесплатный хостинг статических сайтов прямо из репозитория.
+- name: Vercel
+  url: https://vercel.com
+  category: Hosting
+  no_card: true
+  description_en: Deploy web apps from GitHub in one click, free hobby plan.
+  description_ru: Деплой веб-приложений из GitHub в один клик, бесплатный тариф.
+- name: Netlify
+  url: https://www.netlify.com
+  category: Hosting
+  no_card: true
+  description_en: Free hosting for sites and serverless functions.
+  description_ru: Бесплатный хостинг сайтов и serverless-функций.
+- name: Cloudflare Pages
+  url: https://pages.cloudflare.com
+  category: Hosting
+  no_card: true
+  description_en: Fast free hosting with a generous free tier.
+  description_ru: Быстрый бесплатный хостинг с щедрым лимитом.
+- name: Supabase
+  url: https://supabase.com
+  category: Backend
+  no_card: true
+  description_en: Postgres database, auth and storage on a free plan.
+  description_ru: База Postgres, авторизация и хранилище на бесплатном тарифе.
+- name: Firebase
+  url: https://firebase.google.com
+  category: Backend
+  no_card: true
+  description_en: Database, auth and hosting from Google, free Spark plan.
+  description_ru: База, авторизация и хостинг от Google, бесплатный план Spark.
+- name: Figma
+  url: https://www.figma.com/education
+  category: Design
+  no_card: true
+  description_en: Design tool with a free plan and free education access.
+  description_ru: Инструмент дизайна с бесплатным тарифом и доступом для учёбы.

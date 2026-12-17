@@ -1,0 +1,45 @@
+name: Suggest a resource or community
+description: A free tool, guide, or hackathon community that belongs in the kit.
+title: "[Resource] "
+labels: ["resource"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - Free AI
+        - Hosting / deploy
+        - Database / backend
+        - Design
+        - Learning / guide
+        - Hackathon community
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: card
+    attributes:
+      label: Works without a bank card?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful for hackathons?

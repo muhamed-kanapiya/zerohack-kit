@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../lib/i18n.js';
+import { getStories, getResources, getCommunities, REPO } from '../lib/data.js';
+
+const { lang = 'en' } = Astro.props;
+const s = t[lang];
+const base = import.meta.env.BASE_URL;
+const stories = getStories();
+const resources = getResources();
+const communities = getCommunities();
+const desc = (item) => item[`description_${lang}`] ?? item.description_en;
+const storyForm = `${REPO}/issues/new?template=add-winner-story.yml`;
+---
+<Base lang={lang} title={s.title} description={s.description}>
+  <header class="wrap nav">
+    <a href={lang === 'en' ? base : `${base}ru/`} class="logo mono">Zero<span>Hack</span> Kit</a>
+    <nav>
+      <a href="#inside">{s.insideTitle}</a>
+      <a href="#stories">{s.storiesTitle}</a>
+      <a href={REPO}>GitHub</a>
+      <a class="lang mono" href={`${base}${s.switchHref}`}>{s.switchLang}</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <span class="tag live">{s.badge}</span>
+      <h1>{s.h1a} <em class="mono">{s.h1b}</em><br /><span class="muted">{s.h1c}</span></h1>
+      <p class="sub">{s.sub}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={REPO}>★ {s.ctaGithub}</a>
+        <a class="btn" href="#inside">{s.ctaStart} ↓</a>
+      </div>
+    </div>
+
+    <section class="manifesto">
+      <div class="wrap">
+        <h2>{s.manifestoTitle}</h2>
+        <p class="lead">{s.manifesto}</p>
+      </div>
+    </section>
+
+    <section id="inside">
+      <div class="wrap">
+        <h2>{s.insideTitle}</h2>
+        <div class="grid">
+          {s.modules.map(([dir, name, text]) => (
+            <a class="card link" href={`${REPO}/tree/main/${dir}`}>
+              <span class={`tag ${dir === 'library' ? 'live' : ''}`}>{dir === 'library' ? s.live : s.planned}</span>
+              <h3>{name} <span class="mono dir">/{dir}</span></h3>
+              <p>{text}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="stories">
+      <div class="wrap">
+        <h2>{s.storiesTitle}</h2>
+        <p class="lead">{s.storiesSub}</p>
+        {stories.length === 0 ? (
+          <div class="card empty">
+            <p>{s.storiesEmpty}</p>
+            <a class="btn btn-primary" href={storyForm}>{s.addStory}</a>
+          </div>
+        ) : (
+          <>
+            <div class="grid">
+              {stories.map((st) => (
+                <article class="card">
+                  <span class="tag live">{st.result}</span>
+                  <h3>{st.project}</h3>
+                  <p class="mono meta">{st.hackathon} · {st.year}{st.location ? ` · ${st.location}` : ''}</p>
+                  <p>{st.summary}</p>
+                  {st.stack?.length > 0 && <p class="mono meta">{st.stack.join(' · ')}</p>}
+                  <p class="meta">
+                    {st.free_only && <span class="tag live">{s.freeOnly}</span>}
+                    {st.team_size && <span class="tag">{s.team}: {st.team_size}</span>}
+                  </p>
+                  <div class="links">
+                    {(st.links ?? []).map((l) => <a href={l.url} rel="noopener">{l.label} ↗</a>)}
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p><a class="btn" href={storyForm}>+ {s.addStory}</a></p>
+          </>
+        )}
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="wrap">
+        <h2>{s.resourcesTitle}</h2>
+        <p class="lead">{s.resourcesSub}</p>
+        <div class="grid">
+          {resources.map((r) => (
+            <a class="card link" href={r.url} rel="noopener">
+              <span class="tag">{r.category}</span>
+              <h3>{r.name} ↗</h3>
+              <p>{desc(r)}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="communities">
+      <div class="wrap">
+        <h2>{s.communitiesTitle}</h2>
+        <div class="grid">
+          {communities.map((c) => (
+            <a class="card link" href={c.url} rel="noopener">
+              <span class="tag">{c.scope}</span>
+              <h3>{c.name} ↗</h3>
+              <p>{desc(c)}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <h2>{s.contributeTitle}</h2>
+        <p class="lead">{s.contribute}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={`${REPO}/blob/main/CONTRIBUTING.md`}>{s.contributeCta}</a>
+          <a class="btn" href={storyForm}>{s.addStory}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>{s.footer} <a href="https://kanapiya.tech">Kanapiya.tech</a> {s.footerAnd} · <a href={REPO}>GitHub</a> · MIT</p>
+  </footer>
+</Base>
+
+<style>
+  .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; gap: 16px; flex-wrap: wrap; }
+  .logo { font-weight: 700; text-decoration: none; font-size: 18px; }
+  .logo span { color: var(--accent); }
+  nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  nav a { text-decoration: none; color: var(--muted); }
+  nav a:hover { color: var(--text); }
+  .lang { border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; }
+  .hero { padding-top: 72px; padding-bottom: 96px; }
+  h1 { font-size: clamp(38px, 7vw, 76px); line-height: 1.02; letter-spacing: -0.035em; margin: 20px 0; max-width: 900px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  h1 .muted { color: var(--muted); }
+  .sub { font-size: clamp(17px, 2.2vw, 21px); color: var(--muted); max-width: 640px; margin: 0 0 32px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .manifesto h2 { font-size: clamp(28px, 5vw, 48px); max-width: 820px; }
+  .manifesto .lead { font-size: 18px; }
+  .card.link { text-decoration: none; transition: border-color .15s ease; }
+  .card.link:hover { border-color: var(--accent); }
+  .dir { color: var(--muted); font-size: 13px; font-weight: 400; }
+  .meta { font-size: 13px !important; display: flex; gap: 6px; flex-wrap: wrap; }
+  .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; }
+  .links a { color: var(--accent); font-size: 14px; }
+  .empty { align-items: flex-start; gap: 16px; }
+  .foot { padding-top: 32px; padding-bottom: 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+</style>
