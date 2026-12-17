@@ -6,6 +6,7 @@ import { REPO } from './data.js';
 const ROOT = path.resolve(process.cwd(), '..');
 export const MODULES = ['starters', 'ai', 'pitch', 'design', 'playbook', 'library'];
 export const LIVE = ['ai', 'pitch', 'design', 'playbook', 'library'];
+export const MODULE_ICONS = { starters: 'Rocket', ai: 'Sparkles', pitch: 'Presentation', design: 'Palette', playbook: 'CalendarClock', library: 'Library' };
 
 const pageUrl = (base, lang, dir) => `${base}${lang === 'ru' ? 'ru/' : ''}m/${dir}/`;
 

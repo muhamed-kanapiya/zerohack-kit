@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="site/public/og.png" alt="ZeroHack Kit" width="720" />
+
 # ZeroHack Kit
 
 ### Join any hackathon with $0. Just bring a laptop.

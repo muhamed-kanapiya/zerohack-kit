@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="site/public/og.png" alt="ZeroHack Kit" width="720" />
+
 # ZeroHack Kit
 
 ### Участвуй в любом хакатоне за $0. Нужен только ноутбук.
