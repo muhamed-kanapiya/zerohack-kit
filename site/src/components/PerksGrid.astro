@@ -6,7 +6,7 @@ import { getPerks } from '../lib/data.js';
 const { lang = 'en' } = Astro.props;
 const s = t[lang];
 const all = getPerks();
-const L = (x, k) => x[`${k}_${lang}`] ?? x[`${k}_en`] ?? '';
+const L = (x, k) => x[`${k}_${lang}`] ?? (lang === 'kk' ? x[`${k}_ru`] : undefined) ?? x[`${k}_en`] ?? '';
 const CAT_ICON = {
   'ai-api': 'Sparkles', 'ai-tools': 'GraduationCap', cloud: 'Cloud', hosting: 'Rocket', database: 'Database',
   design: 'Palette', productivity: 'NotebookPen', startup: 'Coins', kazakhstan: 'MapPin', lists: 'List',

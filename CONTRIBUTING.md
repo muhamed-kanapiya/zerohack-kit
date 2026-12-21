@@ -25,7 +25,11 @@ Edit `library/perks.yml` or `library/articles.yml`, or use the **[Add a perk](..
 Starters, pitch decks, Figma templates, prompts, playbooks: open an issue first to say what you're building, then send a PR.
 
 ### 5. Translations
-English is the main language, Russian is the second. Other languages are welcome.
+English is the main language; the site and README are also in Russian and Kazakh.
+
+- **Kazakh (most wanted):** module texts are not translated yet. Add `README.kk.md` next to a module's `README.md` (e.g. `pitch/README.kk.md`) and the site picks it up at `/kk/m/<module>/` automatically. Each module page in Kazakh has a link to start this file.
+- **Site UI strings** live in `site/src/lib/i18n.js` (`en`, `ru`, `kk`).
+- Other languages are welcome: open an issue first.
 
 ## Running the website locally
 

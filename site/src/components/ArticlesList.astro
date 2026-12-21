@@ -13,7 +13,7 @@ const TYPE_ICON = {
 const types = Object.keys(s.articleTypes).filter((k) => k === 'all' || all.some((a) => a.type === k));
 const count = (k) => (k === 'all' ? all.length : all.filter((a) => a.type === k).length);
 // Default language filter: show both; RU page lists Russian articles first.
-const list = lang === 'ru' ? [...all].sort((a, b) => (a.lang === 'ru' ? -1 : 0) - (b.lang === 'ru' ? -1 : 0)) : all;
+const list = lang !== 'en' ? [...all].sort((a, b) => (a.lang === 'ru' ? -1 : 0) - (b.lang === 'ru' ? -1 : 0)) : all;
 ---
 <div class="arts" id="arts">
   <div class="filters">
@@ -53,7 +53,7 @@ const list = lang === 'ru' ? [...all].sort((a, b) => (a.lang === 'ru' ? -1 : 0) 
           <span class="body">
             <span class="title">{a.title} <Icon name="ExternalLink" size={13} class="ext" /></span>
             <span class="meta mono">{a.source}{a.year ? ` · ${a.year}` : ''} · {a.lang.toUpperCase()}</span>
-            <span class="sum">{lang === 'ru' ? a.summary_ru : a.summary_en}</span>
+            <span class="sum">{a[`summary_${lang}`] ?? (lang === 'kk' ? a.summary_ru : a.summary_en)}</span>
             <span class="badges">
               <span>{s.articleTypes[a.type] ?? a.type}</span>
               {a.stage !== 'any' && <span class="stage">{s.articleStages[a.stage]}</span>}

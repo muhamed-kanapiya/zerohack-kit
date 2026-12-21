@@ -1,0 +1,75 @@
+---
+// Site search powered by Pagefind (static index built after `astro build`).
+import Icon from './Icon.astro';
+import { t } from '../lib/i18n.js';
+const { lang = 'en' } = Astro.props;
+const s = t[lang];
+const base = import.meta.env.BASE_URL;
+const ui = {
+  en: { placeholder: 'Search hackathons, perks, articles, modules…', zero_results: 'Nothing found for [SEARCH_TERM]' },
+  ru: { placeholder: 'Поиск по хакатонам, бонусам, статьям, модулям…', zero_results: 'По запросу [SEARCH_TERM] ничего не нашлось', clear_search: 'Очистить', load_more: 'Ещё результаты' },
+  kk: { placeholder: 'Хакатон, бонус, мақала, модуль іздеу…', zero_results: '[SEARCH_TERM] бойынша ештеңе табылмады', clear_search: 'Тазалау', load_more: 'Тағы көрсету' },
+}[lang];
+---
+<button type="button" class="search-btn" data-search-open aria-label={s.search}>
+  <Icon name="Search" size={16} /> <span>{s.search}</span> <kbd class="mono">/</kbd>
+</button>
+<dialog class="search-dlg" data-search-dlg aria-label={s.search}>
+  <div class="search-head">
+    <strong>{s.search}</strong>
+    <button type="button" data-search-close aria-label="Close"><Icon name="X" size={18} /></button>
+  </div>
+  <div id="search" data-bundle={`${base}pagefind/`} data-ui={JSON.stringify(ui)}></div>
+</dialog>
+
+<script>
+  const dlg = document.querySelector('[data-search-dlg]');
+  const box = document.getElementById('search');
+  let loaded = false;
+  async function open() {
+    if (!dlg) return;
+    dlg.showModal();
+    if (!loaded) {
+      loaded = true;
+      const bundle = box.dataset.bundle;
+      const css = document.createElement('link');
+      css.rel = 'stylesheet'; css.href = `${bundle}pagefind-ui.css`;
+      document.head.append(css);
+      await new Promise((res, rej) => {
+        const sc = document.createElement('script');
+        sc.src = `${bundle}pagefind-ui.js`; sc.onload = res; sc.onerror = rej;
+        document.head.append(sc);
+      }).catch(() => { box.textContent = 'Search is available on the published site.'; });
+      if (window.PagefindUI) {
+        new window.PagefindUI({ element: '#search', bundlePath: bundle, showSubResults: true, showImages: false, translations: JSON.parse(box.dataset.ui) });
+      }
+    }
+    setTimeout(() => dlg.querySelector('input')?.focus(), 50);
+  }
+  document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', open));
+  dlg?.querySelector('[data-search-close]')?.addEventListener('click', () => dlg.close());
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  document.addEventListener('keydown', (e) => {
+    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName ?? '');
+    if (e.key === '/' && !typing && !dlg.open) { e.preventDefault(); open(); }
+  });
+</script>
+
+<style>
+  .search-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--panel); color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; font: inherit; font-size: 14px; cursor: pointer; }
+  .search-btn:hover { color: var(--text); border-color: var(--muted); }
+  .search-btn kbd { font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+  @media (max-width: 640px) { .search-btn span, .search-btn kbd { display: none; } }
+  .search-dlg { width: min(720px, calc(100vw - 24px)); max-height: 80vh; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--text); }
+  .search-dlg::backdrop { background: rgba(5, 7, 9, .7); backdrop-filter: blur(4px); }
+  .search-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--panel); z-index: 1; }
+  .search-head button { background: none; border: 0; color: var(--muted); cursor: pointer; }
+  #search { padding: 16px 18px 20px; }
+  #search :global(.pagefind-ui) {
+    --pagefind-ui-primary: #c6ff3d; --pagefind-ui-text: #e9eef3; --pagefind-ui-background: #12161b;
+    --pagefind-ui-border: #232a33; --pagefind-ui-tag: #1a2027; --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 10px; --pagefind-ui-font: inherit; --pagefind-ui-scale: .9;
+  }
+  #search :global(.pagefind-ui__result-link) { color: var(--text); }
+  #search :global(mark) { background: rgba(198,255,61,.25); color: var(--text); }
+</style>

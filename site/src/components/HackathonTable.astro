@@ -6,7 +6,7 @@ import { getHackathons } from '../lib/data.js';
 const { lang = 'en', limit = 0, filters = false } = Astro.props;
 const s = t[lang];
 const all = getHackathons();
-const loc = lang === 'ru' ? 'ru-RU' : 'en-GB';
+const loc = { ru: 'ru-RU', kk: 'kk-KZ' }[lang] ?? 'en-GB';
 const fmt = (d, opts) => new Date(`${d}T12:00:00Z`).toLocaleDateString(loc, { timeZone: 'UTC', ...opts });
 function range(h) {
   if (!h.start) return fmt(h.end, { day: 'numeric', month: 'short', year: 'numeric' });

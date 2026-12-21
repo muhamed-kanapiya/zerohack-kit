@@ -8,7 +8,14 @@
 
 **Равный старт для каждого: бесплатный ИИ, бесплатный хостинг, бесплатные шаблоны.**
 
-[Сайт](https://muhamed-kanapiya.github.io/zerohack-kit/ru/) · [English](README.md) · [Добавить историю победы](../../issues/new?template=add-winner-story.yml) · [Как помочь проекту](CONTRIBUTING.md)
+[![Stars](https://img.shields.io/github/stars/muhamed-kanapiya/zerohack-kit?style=flat&color=c6ff3d&labelColor=0b0d10)](https://github.com/muhamed-kanapiya/zerohack-kit/stargazers)
+[![License: MIT](https://img.shields.io/badge/license-MIT-c6ff3d?labelColor=0b0d10)](LICENSE)
+[![Website](https://img.shields.io/github/actions/workflow/status/muhamed-kanapiya/zerohack-kit/deploy.yml?label=website&labelColor=0b0d10)](https://muhamed-kanapiya.github.io/zerohack-kit/)
+[![Hackathons autopilot](https://img.shields.io/github/actions/workflow/status/muhamed-kanapiya/zerohack-kit/hackathons-autopilot.yml?label=hackathons%20autopilot&labelColor=0b0d10)](https://muhamed-kanapiya.github.io/zerohack-kit/hackathons/)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-c6ff3d?labelColor=0b0d10)](CONTRIBUTING.md)
+![Languages](https://img.shields.io/badge/lang-EN%20%C2%B7%20RU%20%C2%B7%20KZ-c6ff3d?labelColor=0b0d10)
+
+[Сайт](https://muhamed-kanapiya.github.io/zerohack-kit/ru/) · [English](README.md) · [Қазақша](README.kk.md) · [Добавить историю победы](../../issues/new?template=add-winner-story.yml) · [Как помочь проекту](CONTRIBUTING.md)
 
 </div>
 
@@ -18,6 +25,12 @@
 >
 > Одни команды приходят с Cursor, Claude Max и платными кредитами. Другие — только с ноутбуком.
 > ZeroHack Kit сокращает этот разрыв: всё, чтобы собрать, задеплоить и запитчить проект на хакатоне, только на бесплатных тарифах. Без подписок. Без карты.
+
+<div align="center">
+
+<img src="docs/demo.gif" alt="Обзор сайта: лендинг, календарь хакатонов, бонусы, поиск, казахская версия" width="800" />
+
+</div>
 
 ## Что внутри
 
@@ -69,6 +82,10 @@ npx github:muhamed-kanapiya/zerohack-kit my-app
 ## Как помочь
 
 Шаблоны, промпты, истории, переводы и исправления — всё пригодится. Подробнее в [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Спасибо всем, кто помогает:
+
+<a href="https://github.com/muhamed-kanapiya/zerohack-kit/graphs/contributors"><img src="https://contrib.rocks/image?repo=muhamed-kanapiya/zerohack-kit" alt="Contributors" /></a>
 
 ## Лицензия
 

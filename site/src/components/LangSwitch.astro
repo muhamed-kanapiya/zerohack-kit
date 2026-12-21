@@ -1,0 +1,20 @@
+---
+// EN · RU · KZ switch. `path` is the page path without base and language prefix, e.g. '' or 'hackathons/'.
+import { LANGS, LANG_LABEL, homeOf } from '../lib/i18n.js';
+const { lang = 'en', path = '' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<span class="langs mono" role="group" aria-label="Language">
+  {LANGS.map((l) => (
+    l === lang
+      ? <span class="on" aria-current="true">{LANG_LABEL[l]}</span>
+      : <a href={`${homeOf(base, l)}${path}`} hreflang={l} lang={l}>{LANG_LABEL[l]}</a>
+  ))}
+</span>
+<style>
+  .langs { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 13px; }
+  .langs > * { padding: 2px 8px; text-decoration: none; color: var(--muted); line-height: 1.6; }
+  .langs > * + * { border-left: 1px solid var(--line); }
+  .langs a:hover { color: var(--text); }
+  .langs .on { color: #0b0d10; background: var(--accent); font-weight: 700; }
+</style>

@@ -3,14 +3,15 @@
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import { t } from '../lib/i18n.js';
+import LangSwitch from './LangSwitch.astro';
+import Search from './Search.astro';
+import { t, homeOf } from '../lib/i18n.js';
 import { REPO } from '../lib/data.js';
 
 const { lang = 'en', slug, icon = 'Sparkles', title, sub, addLabel, addTemplate, editFile } = Astro.props;
 const s = t[lang];
 const base = import.meta.env.BASE_URL;
-const home = lang === 'ru' ? `${base}ru/` : base;
-const other = lang === 'ru' ? `${base}${slug}/` : `${base}ru/${slug}/`;
+const home = homeOf(base, lang);
 const links = [
   ['hackathons', s.hackTitle],
   ['perks', s.perksShort],
@@ -24,11 +25,12 @@ const links = [
       <a href={`${home}#inside`}>{s.insideTitle}</a>
       {links.map(([p, label]) => <a href={`${home}${p}/`}>{label}</a>)}
       <a href={REPO}>GitHub</a>
-      <a class="lang mono" href={other}>{s.switchLang}</a>
+      <Search lang={lang} />
+      <LangSwitch lang={lang} path={`${slug}/`} />
     </nav>
   </header>
 
-  <main class="wrap page">
+  <main class="wrap page" data-pagefind-body>
     <a class="back" href={home}>← {s.backHome}</a>
     <div class="head">
       <span class="ico"><Icon name={icon} size={30} /></span>
@@ -56,7 +58,7 @@ const links = [
   .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; gap: 16px; flex-wrap: wrap; }
   .logo { font-weight: 700; text-decoration: none; font-size: 18px; display: inline-flex; align-items: center; gap: 10px; }
   .logo .wm span { color: var(--accent); }
-  nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; align-items: center; }
   nav a { text-decoration: none; color: var(--muted); }
   nav a:hover { color: var(--text); }
   .lang { border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; }

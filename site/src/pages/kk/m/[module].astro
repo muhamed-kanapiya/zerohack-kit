@@ -1,0 +1,7 @@
+---
+import ModulePage from '../../../components/ModulePage.astro';
+import { MODULES } from '../../../lib/modules.js';
+export const getStaticPaths = () => MODULES.map((module) => ({ params: { module } }));
+const { module } = Astro.params;
+---
+<ModulePage lang="kk" dir={module} />

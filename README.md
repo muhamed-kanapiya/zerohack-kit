@@ -8,7 +8,14 @@
 
 **Equal start for every hacker: free AI, free hosting, free templates.**
 
-[Website](https://muhamed-kanapiya.github.io/zerohack-kit/) · [Русский](README.ru.md) · [Add a winner story](../../issues/new?template=add-winner-story.yml) · [Contribute](CONTRIBUTING.md)
+[![Stars](https://img.shields.io/github/stars/muhamed-kanapiya/zerohack-kit?style=flat&color=c6ff3d&labelColor=0b0d10)](https://github.com/muhamed-kanapiya/zerohack-kit/stargazers)
+[![License: MIT](https://img.shields.io/badge/license-MIT-c6ff3d?labelColor=0b0d10)](LICENSE)
+[![Website](https://img.shields.io/github/actions/workflow/status/muhamed-kanapiya/zerohack-kit/deploy.yml?label=website&labelColor=0b0d10)](https://muhamed-kanapiya.github.io/zerohack-kit/)
+[![Hackathons autopilot](https://img.shields.io/github/actions/workflow/status/muhamed-kanapiya/zerohack-kit/hackathons-autopilot.yml?label=hackathons%20autopilot&labelColor=0b0d10)](https://muhamed-kanapiya.github.io/zerohack-kit/hackathons/)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-c6ff3d?labelColor=0b0d10)](CONTRIBUTING.md)
+![Languages](https://img.shields.io/badge/lang-EN%20%C2%B7%20RU%20%C2%B7%20KZ-c6ff3d?labelColor=0b0d10)
+
+[Website](https://muhamed-kanapiya.github.io/zerohack-kit/) · [Русский](README.ru.md) · [Қазақша](README.kk.md) · [Add a winner story](../../issues/new?template=add-winner-story.yml) · [Contribute](CONTRIBUTING.md)
 
 </div>
 
@@ -18,6 +25,12 @@
 >
 > Some teams show up with Cursor, Claude Max and paid credits. Others show up with just a laptop.
 > ZeroHack Kit closes that gap: everything you need to build, ship and pitch a hackathon project, on free tiers only. No subscriptions. No card.
+
+<div align="center">
+
+<img src="docs/demo.gif" alt="Site tour: landing, hackathon calendar, free perks, search, Kazakh version" width="800" />
+
+</div>
 
 ## What's inside
 
@@ -69,6 +82,10 @@ Won a hackathon or have a story worth sharing? **[Add it in 2 minutes](../../iss
 ## Contributing
 
 Templates, prompts, stories, translations and fixes are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Thanks to everyone who helps:
+
+<a href="https://github.com/muhamed-kanapiya/zerohack-kit/graphs/contributors"><img src="https://contrib.rocks/image?repo=muhamed-kanapiya/zerohack-kit" alt="Contributors" /></a>
 
 ## License
 

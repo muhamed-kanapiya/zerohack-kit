@@ -1,0 +1,9 @@
+---
+import ListPage from '../../../components/ListPage.astro';
+import ArticlesList from '../../../components/ArticlesList.astro';
+import { t } from '../../../lib/i18n.js';
+const s = t.kk;
+---
+<ListPage lang="kk" slug="articles" icon="Library" title={s.articlesTitle} sub={s.articlesSub} addLabel={s.articlesAdd} addTemplate="add-article.yml" editFile="articles.yml">
+  <ArticlesList lang="kk" />
+</ListPage>
