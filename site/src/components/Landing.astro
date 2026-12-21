@@ -34,6 +34,7 @@ const hackNames = communities.map((c) => c.name.replace(/\s*\(.*\)/, ''));
       <a href={`${home}perks/`}>{s.perksShort}</a>
       <a href={`${home}articles/`}>{s.articlesShort}</a>
       <a href={REPO}>GitHub</a>
+      <a href={`${home}donate/`} class="heart" aria-label={s.donateShort} title={s.donateShort}><Icon name="Heart" size={17} /></a>
       <Search lang={lang} />
       <LangSwitch lang={lang} path="" />
     </nav>
@@ -325,11 +326,13 @@ const hackNames = communities.map((c) => c.name.replace(/\s*\(.*\)/, ''));
   </main>
 
   <footer class="wrap foot">
-    <p>{s.footer} <a href="https://kanapiya.tech">Kanapiya.tech</a> {s.footerAnd} · <a href={REPO}>GitHub</a> · MIT</p>
+    <p>{s.footer} <a href="https://kanapiya.tech">Kanapiya.tech</a> {s.footerAnd} · <a href={REPO}>GitHub</a> · <a href={`${home}donate/`} class="donate-link">{s.donateShort}</a> · MIT</p>
   </footer>
 </Base>
 
 <style>
+  nav a.heart { color: #ff6b8b; display: inline-flex; }
+  nav a.heart:hover { color: #ff8fa6; }
   .grid.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .big-card h3 { font-size: 22px; }
 

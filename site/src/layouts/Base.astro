@@ -2,6 +2,7 @@
 const { lang = 'en', title, description } = Astro.props;
 const base = import.meta.env.BASE_URL;
 import { LANGS, prefix } from '../lib/i18n.js';
+import Fab from '../components/Fab.astro';
 // Page path without base and language prefix, used for hreflang alternates.
 const rest = Astro.url.pathname.slice(base.length).replace(/^(ru|kk)\//, '');
 const ogLocale = { en: 'en_US', ru: 'ru_RU', kk: 'kk_KZ' }[lang];
@@ -40,6 +41,7 @@ const ld = rest === '' ? {
   </head>
   <body>
     <slot />
+    <Fab lang={lang} />
     <style is:global>
       :root {
         --bg: #0b0d10;

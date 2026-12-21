@@ -47,7 +47,7 @@
 
 ## Жақын хакатондар
 
-Сүзгісі бар күнтізбе: [сайтта ашу](https://muhamed-kanapiya.github.io/zerohack-kit/kk/hackathons/). Аптасына екі рет Devpost, Starfield Labs, Cerebral Valley және MLH-тен автоматты жаңарады. Google Күнтізбеге жазылуға болады, сонда жаңа хакатондар өзі пайда болады. Хакатон білесің бе? **[Қос](../../issues/new?template=add-hackathon.yml)**.
+Сүзгісі бар күнтізбе: [сайтта ашу](https://muhamed-kanapiya.github.io/zerohack-kit/kk/hackathons/). Күні, түрі, форматы және «Қазақстанда» сүзгілері бар. Аптасына екі рет hackathon.kz, artificial.kz, Devpost, Starfield Labs, Cerebral Valley және MLH-тен автоматты жаңарады. Google Күнтізбеге жазылуға болады, сонда жаңа хакатондар өзі пайда болады. Хакатон білесің бе? **[Қос](../../issues/new?template=add-hackathon.yml)**.
 
 ## Тегін кредиттер мен бонустар
 
@@ -88,6 +88,10 @@ npx github:muhamed-kanapiya/zerohack-kit my-app
 Көмектесетін барлық адамға рақмет:
 
 <a href="https://github.com/muhamed-kanapiya/zerohack-kit/graphs/contributors"><img src="https://contrib.rocks/image?repo=muhamed-kanapiya/zerohack-kit" alt="Contributors" /></a>
+
+## Жобаны қолдау
+
+Кит мәңгі тегін. Донаттар ZeroHack Cup жүлде қорына, студенттердің жол гранттарына және толық қазақша аудармаға жұмсалады, әр шығын ашық: **[ZeroHack Kit-ті қолдау](https://muhamed-kanapiya.github.io/zerohack-kit/kk/donate/)**. Компаниялар мақсатқа демеуші бола алады: [Telegram-ға жазу](https://t.me/muhamed_kanapiya).
 
 ## Лицензия
 

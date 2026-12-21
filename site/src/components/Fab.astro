@@ -1,0 +1,37 @@
+---
+// Floating actions on every page: contact on Telegram, email, back to top.
+import Icon from './Icon.astro';
+import { t } from '../lib/i18n.js';
+import { CONTACT } from '../lib/data.js';
+const { lang = 'en' } = Astro.props;
+const s = t[lang];
+---
+<div class="fab" aria-label={s.fabContact}>
+  <a class="fab-btn tg" href={CONTACT.telegram} target="_blank" rel="noopener" aria-label={s.fabTg} data-tip={s.fabTg}><Icon name="Send" size={19} /></a>
+  <a class="fab-btn" href={`mailto:${CONTACT.email}?subject=ZeroHack%20Kit`} aria-label={s.fabMail} data-tip={s.fabMail}><Icon name="Mail" size={19} /></a>
+  <button type="button" class="fab-btn up" data-up aria-label={s.fabUp} data-tip={s.fabUp} hidden><Icon name="ArrowUp" size={19} /></button>
+</div>
+
+<script>
+  const up = document.querySelector('[data-up]');
+  if (up) {
+    const onScroll = () => { up.hidden = window.scrollY < 600; };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    up.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  }
+</script>
+
+<style>
+  .fab { position: fixed; right: 20px; bottom: 20px; z-index: 50; display: flex; flex-direction: column; gap: 10px; }
+  .fab-btn { position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); color: var(--text); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.45); cursor: pointer; text-decoration: none; transition: transform .15s ease, border-color .15s ease, color .15s ease; }
+  .fab-btn:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+  .fab-btn.tg { background: var(--accent); color: #0b0d10; border-color: var(--accent); }
+  .fab-btn.tg:hover { color: #0b0d10; }
+  .fab-btn[hidden] { display: none; }
+  .fab-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .fab-btn::after { content: attr(data-tip); position: absolute; right: 56px; top: 50%; transform: translateY(-50%); white-space: nowrap; background: #000; color: #fff; font-size: 13px; padding: 5px 9px; border-radius: 7px; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+  .fab-btn:hover::after, .fab-btn:focus-visible::after { opacity: 1; }
+  @media (max-width: 640px) { .fab { right: 12px; bottom: 12px; gap: 8px; } .fab-btn { width: 42px; height: 42px; } .fab-btn::after { display: none; } }
+  @media print { .fab { display: none; } }
+</style>

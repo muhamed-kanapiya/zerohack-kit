@@ -1,0 +1,9 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import DonateBody from '../../components/DonateBody.astro';
+import { t } from '../../lib/i18n.js';
+const s = t.en;
+---
+<ListPage lang="en" slug="donate" icon="HeartHandshake" title={s.donateTitle} sub={s.donateSub}>
+  <DonateBody lang="en" />
+</ListPage>

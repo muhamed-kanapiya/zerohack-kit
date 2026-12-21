@@ -45,7 +45,7 @@
 
 ## Upcoming hackathons
 
-A community calendar with filters: [open it on the website](https://muhamed-kanapiya.github.io/zerohack-kit/hackathons/). Data lives in [`library/hackathons.yml`](library/hackathons.yml). Know one? **[Add a hackathon](../../issues/new?template=add-hackathon.yml)**.
+A calendar with filters by date, type, format and "in Kazakhstan": [open it on the website](https://muhamed-kanapiya.github.io/zerohack-kit/hackathons/). Updated automatically twice a week from hackathon.kz, artificial.kz, Devpost, Starfield Labs, Cerebral Valley and MLH; you can subscribe in Google Calendar. Data lives in [`library/hackathons.yml`](library/hackathons.yml). Know one? **[Add a hackathon](../../issues/new?template=add-hackathon.yml)**.
 
 ## Free credits & perks
 
@@ -86,6 +86,10 @@ Templates, prompts, stories, translations and fixes are all welcome. See [CONTRI
 Thanks to everyone who helps:
 
 <a href="https://github.com/muhamed-kanapiya/zerohack-kit/graphs/contributors"><img src="https://contrib.rocks/image?repo=muhamed-kanapiya/zerohack-kit" alt="Contributors" /></a>
+
+## Support the project
+
+The kit stays free forever. Donations go to a prize fund for ZeroHack Cup, travel grants for students and a full Kazakh translation, and every expense is public: **[support ZeroHack Kit](https://muhamed-kanapiya.github.io/zerohack-kit/donate/)**. Companies can sponsor a goal: [write on Telegram](https://t.me/muhamed_kanapiya).
 
 ## License
 

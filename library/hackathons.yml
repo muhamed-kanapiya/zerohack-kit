@@ -13,7 +13,8 @@
 #   prize      short text, optional
 #   tags       list, optional
 #   added      date this entry was checked
-#   source     set by the autopilot (devpost, starfield, cerebral-valley, mlh). Manual entries have no source.
+#   type       hackathon | game-jam | ideathon | competition (optional, guessed from the name when empty)
+#   source     set by the autopilot (hackathon.kz, artificial.kz, devpost, starfield, cerebral-valley, mlh). Manual entries have no source.
 #
 # The autopilot (.github/workflows/hackathons-autopilot.yml) adds new events twice a week.
 # It never edits or deletes existing entries, so manual fixes are safe.
@@ -456,18 +457,6 @@
   added: 2026-12-21
   source: devpost
 
-- name: FrostByte
-  url: https://frost-byte.devpost.com/
-  start: 2027-01-02
-  end: 2027-01-17
-  format: online
-  location: Online
-  audience: all
-  prize: $97,922
-  tags: [Health, AI, Beginner Friendly]
-  added: 2026-12-21
-  source: devpost
-
 - name: GoodWork Hackathon
   url: https://cerebralvalley.ai/e/goodwork-hackathon
   start: 2027-01-05
@@ -525,3 +514,143 @@
   tags: [Beginner Friendly, Open Ended, Productivity]
   added: 2026-12-21
   source: devpost
+
+- name: Монетизация идей 2026–2027
+  url: https://mi.1c-sapa.kz/
+  start: 2026-10-24
+  end: 2027-03-13
+  type: hackathon
+  format: in-person
+  location: Almaty, Kazakhstan
+  audience: high-school
+  prize: 1 000 000 ₸
+  tags: [Kazakhstan, dev, startups]
+  added: 2026-12-21
+  source: hackathon.kz
+
+- name: Technovation Girls Kazakhstan 2027
+  url: https://technovation.kz/
+  start: 2026-11-10
+  end: 2027-05-06
+  deadline: 2027-03-11
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Kazakhstan, mobile, AI, social good]
+  added: 2026-12-21
+  source: hackathon.kz
+
+- name: AI Drone Championship 2026
+  url: https://alemtechfest.kz/drone/
+  start: 2026-11-16
+  end: 2027-02-21
+  type: competition
+  format: in-person
+  location: Astana, Kazakhstan
+  audience: all
+  tags: [Kazakhstan, AI, drones, robotics]
+  added: 2026-12-21
+  source: hackathon.kz
+
+- name: Qazaq CyberKórme 2026
+  url: https://www.instagram.com/dgsc.kz/
+  start: 2026-12-24
+  end: 2026-12-24
+  type: hackathon
+  format: in-person
+  location: Astana, Kazakhstan
+  audience: all
+  tags: [Kazakhstan, security, startups, AI]
+  added: 2026-12-21
+  source: hackathon.kz
+
+- name: 'CINQUE CHALLENGE: междисциплинарный командный турнир'
+  url: https://cinque-challenge.vercel.app/
+  start: 2026-12-26
+  end: 2026-12-26
+  deadline: 2026-12-22
+  type: competition
+  format: in-person
+  location: Almaty, Kazakhstan
+  audience: all
+  tags: [Kazakhstan, science, engineering, business, law]
+  added: 2026-12-21
+  source: hackathon.kz
+
+- name: Girls Go First Hackathon
+  url: https://girlsgofirst.com/events/hackathon-2026/apply
+  start: 2027-01-18
+  end: 2027-01-30
+  deadline: 2027-01-17
+  type: hackathon
+  format: in-person
+  location: Almaty, Kazakhstan
+  audience: all
+  prize: 1 000 000
+  tags: [Kazakhstan]
+  added: 2026-12-21
+  source: hackathon.kz
+
+- name: Global Game Jam® Astana 2027
+  url: https://creaton.kz/ggj
+  start: 2027-01-29
+  end: 2027-01-31
+  deadline: 2027-01-27
+  type: game-jam
+  format: in-person
+  location: Astana, Kazakhstan
+  audience: all
+  tags: [Kazakhstan]
+  added: 2026-12-21
+  source: hackathon.kz
+
+- name: INFOMATRIX-ASIA 2027
+  url: https://www.infomatrix.asia
+  start: 2027-01-31
+  end: 2027-01-31
+  deadline: 2027-01-31
+  type: competition
+  format: online
+  location: Online
+  audience: high-school
+  tags: [AI, robotics]
+  added: 2026-12-21
+  source: hackathon.kz
+
+- name: Physical AI Hackathon · Alem Tech Fest 2027
+  url: https://alemtechfest.kz/
+  start: 2027-02-18
+  end: 2027-02-21
+  type: hackathon
+  format: in-person
+  location: Astana, Kazakhstan
+  audience: all
+  tags: [Kazakhstan, AI, robotics]
+  added: 2026-12-21
+  source: hackathon.kz
+
+- name: 'ABU Robocon 2027: национальный отбор Казахстана'
+  url: https://alemtechfest.kz/robocon/
+  start: 2027-02-18
+  end: 2027-02-21
+  type: competition
+  format: in-person
+  location: Astana, Kazakhstan
+  audience: students
+  tags: [Kazakhstan, robotics, engineering]
+  added: 2026-12-21
+  source: hackathon.kz
+
+- name: International Legathon MaxUP 2027
+  url: https://maxup.kz/
+  start: 2027-04-09
+  end: 2027-04-10
+  deadline: 2027-01-01
+  type: competition
+  format: in-person
+  location: Astana, Kazakhstan
+  audience: students
+  tags: [Kazakhstan, AI]
+  added: 2026-12-21
+  source: hackathon.kz

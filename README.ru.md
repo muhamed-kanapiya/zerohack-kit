@@ -45,7 +45,7 @@
 
 ## Ближайшие хакатоны
 
-Календарь от комьюнити с фильтрами: [открыть на сайте](https://muhamed-kanapiya.github.io/zerohack-kit/ru/hackathons/). Данные — в [`library/hackathons.yml`](library/hackathons.yml). Знаешь хакатон? **[Добавь его](../../issues/new?template=add-hackathon.yml)**.
+Календарь с фильтрами по дате, типу, формату и «в Казахстане»: [открыть на сайте](https://muhamed-kanapiya.github.io/zerohack-kit/ru/hackathons/). Обновляется автоматически два раза в неделю из hackathon.kz, artificial.kz, Devpost, Starfield Labs, Cerebral Valley и MLH, можно подписаться в Google Календаре. Данные — в [`library/hackathons.yml`](library/hackathons.yml). Знаешь хакатон? **[Добавь его](../../issues/new?template=add-hackathon.yml)**.
 
 ## Бесплатные кредиты и бонусы
 
@@ -86,6 +86,10 @@ npx github:muhamed-kanapiya/zerohack-kit my-app
 Спасибо всем, кто помогает:
 
 <a href="https://github.com/muhamed-kanapiya/zerohack-kit/graphs/contributors"><img src="https://contrib.rocks/image?repo=muhamed-kanapiya/zerohack-kit" alt="Contributors" /></a>
+
+## Поддержать проект
+
+Кит навсегда бесплатный. Донаты идут в призовой фонд ZeroHack Cup, на гранты на дорогу для студентов и полный перевод на казахский, каждая трата публичная: **[поддержать ZeroHack Kit](https://muhamed-kanapiya.github.io/zerohack-kit/ru/donate/)**. Компании могут спонсировать цель: [написать в Telegram](https://t.me/muhamed_kanapiya).
 
 ## Лицензия
 

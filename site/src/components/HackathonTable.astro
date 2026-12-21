@@ -27,11 +27,22 @@ const id = `hk-${limit || 'all'}`;
           <button type="button" data-format={k} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
         ))}
       </div>
-      <select data-audience aria-label={s.hackCols[4]}>
+      <select data-f="type" aria-label={s.hackTypeLabel}>
+        {Object.entries(s.hackTypes).map(([k, label]) => <option value={k}>{label}</option>)}
+      </select>
+      <select data-f="when" aria-label={s.hackWhenLabel}>
+        {Object.entries(s.hackWhen).map(([k, label]) => <option value={k}>{label}</option>)}
+      </select>
+      <select data-f="audience" aria-label={s.hackCols[4]}>
         {Object.entries(s.hackAudience).map(([k, label]) => <option value={k}>{label}</option>)}
       </select>
+    </div>
+    <div class="filters">
       <input type="search" data-q placeholder={s.hackSearch} aria-label={s.hackSearch} />
+      <button type="button" class="chip" data-toggle="kz" aria-pressed="false"><Icon name="MapPin" size={14} /> {s.hackKz} <span class="n mono">{all.filter((h) => h.kz).length}</span></button>
+      <button type="button" class="chip" data-toggle="prize" aria-pressed="false"><Icon name="Trophy" size={14} /> {s.hackPrize}</button>
       <label class="past"><input type="checkbox" data-past /> {s.hackShowPast}</label>
+      <button type="button" class="reset" data-reset hidden>{s.hackReset}</button>
       <span class="count mono" aria-live="polite"></span>
     </div>
   )}
@@ -45,12 +56,18 @@ const id = `hk-${limit || 'all'}`;
         {all.map((h) => (
           <tr
             data-end={h.end}
+            data-start={h.start || h.end}
+            data-deadline={h.deadline || h.end}
+            data-type={h.type}
+            data-kz={h.kz ? '1' : '0'}
+            data-prize={h.prize && !/^(—|-|none)$/i.test(String(h.prize).trim()) ? '1' : '0'}
             data-format={h.format}
             data-audience={h.audience}
             data-text={`${h.name} ${h.location ?? ''} ${h.tags.join(' ')}`.toLowerCase()}
           >
             <td class="name">
               <a href={h.url} rel="noopener">{h.name} <Icon name="ExternalLink" size={13} /></a>
+              {h.type !== 'hackathon' && <span class={`type t-${h.type}`}>{s.hackTypes[h.type]}</span>}
               {h.tags.length > 0 && <div class="tags">{h.tags.slice(0, 4).map((tg) => <span>{tg}</span>)}</div>}
             </td>
             <td class="dates mono">
@@ -75,18 +92,51 @@ const id = `hk-${limit || 'all'}`;
     if (!root) return;
     const limit = Number(root.dataset.limit) || 0;
     const rows = [...root.querySelectorAll('tbody tr')];
-    const today = new Date().toISOString().slice(0, 10);
-    const state = { format: 'all', audience: 'all', q: '', past: false };
+    const d = (offset = 0) => { const x = new Date(); x.setDate(x.getDate() + offset); return x.toISOString().slice(0, 10); };
+    const today = d();
+    const now = new Date();
+    const ym = (y, m) => new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 7);
+    const thisMonth = ym(now.getFullYear(), now.getMonth());
+    const nextMonth = ym(now.getFullYear(), now.getMonth() + 1);
+    const DEF = { format: 'all', type: 'all', when: 'all', audience: 'all', q: '', past: false, kz: false, prize: false };
+    const state = { ...DEF };
+    // Restore filters from the URL so a filtered view can be shared.
+    const params = new URLSearchParams(location.search);
+    if (root.querySelector('.filters')) {
+      for (const k of ['format', 'type', 'when', 'audience', 'q']) if (params.get(k)) state[k] = params.get(k);
+      for (const k of ['past', 'kz', 'prize']) if (params.get(k) === '1') state[k] = true;
+    }
     const countEl = root.querySelector('.count');
     const empty = root.querySelector('.empty');
+    const resetEl = root.querySelector('[data-reset]');
+    const overlapsMonth = (r, m) => r.dataset.start.slice(0, 7) <= m && r.dataset.end.slice(0, 7) >= m;
+    const WHEN = {
+      all: () => true,
+      week: (r) => r.dataset.start <= d(7) && r.dataset.end >= today,
+      month: (r) => overlapsMonth(r, thisMonth),
+      next: (r) => overlapsMonth(r, nextMonth),
+      quarter: (r) => r.dataset.start <= d(90),
+      soon: (r) => r.dataset.deadline >= today && r.dataset.deadline <= d(14),
+    };
+    function sync() {
+      root.querySelectorAll('button[data-format]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.format === state.format)));
+      root.querySelectorAll('select[data-f]').forEach((x) => { x.value = state[x.dataset.f]; });
+      root.querySelectorAll('[data-toggle]').forEach((x) => x.setAttribute('aria-pressed', String(state[x.dataset.toggle])));
+      const q = root.querySelector('[data-q]'); if (q && q.value !== state.q) q.value = state.q;
+      const p = root.querySelector('[data-past]'); if (p) p.checked = state.past;
+    }
     function apply() {
       let shown = 0;
       for (const r of rows) {
         const past = r.dataset.end < today;
         let ok = (state.past || !past)
           && (state.format === 'all' || r.dataset.format === state.format)
+          && (state.type === 'all' || r.dataset.type === state.type)
+          && (WHEN[state.when] ?? WHEN.all)(r)
           && (state.audience === 'all' || r.dataset.audience === state.audience || r.dataset.audience === 'all')
-          && (!state.q || r.dataset.text.includes(state.q));
+          && (!state.kz || r.dataset.kz === '1')
+          && (!state.prize || r.dataset.prize === '1')
+          && (!state.q || r.dataset.text.includes(state.q.toLowerCase()));
         if (ok && limit && shown >= limit) ok = false;
         r.hidden = !ok;
         r.classList.toggle('is-past', past);
@@ -94,23 +144,36 @@ const id = `hk-${limit || 'all'}`;
       }
       if (countEl) countEl.textContent = `${shown}`;
       empty.hidden = shown > 0;
+      if (!root.querySelector('.filters')) return;
+      const changed = Object.keys(DEF).filter((k) => state[k] !== DEF[k]);
+      if (resetEl) resetEl.hidden = changed.length === 0;
+      const u = new URL(location.href);
+      Object.keys(DEF).forEach((k) => u.searchParams.delete(k));
+      changed.forEach((k) => u.searchParams.set(k, state[k] === true ? '1' : state[k]));
+      history.replaceState(null, '', u);
     }
-    root.querySelectorAll('[data-format]').forEach((b) => {
-      if (b.tagName !== 'BUTTON') return;
-      b.addEventListener('click', () => {
-        root.querySelectorAll('button[data-format]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        state.format = b.dataset.format; apply();
-      });
-    });
-    root.querySelector('[data-audience]')?.addEventListener('change', (e) => { state.audience = e.target.value; apply(); });
-    root.querySelector('[data-q]')?.addEventListener('input', (e) => { state.q = e.target.value.trim().toLowerCase(); apply(); });
+    root.querySelectorAll('button[data-format]').forEach((b) => b.addEventListener('click', () => { state.format = b.dataset.format; sync(); apply(); }));
+    root.querySelectorAll('select[data-f]').forEach((sel) => sel.addEventListener('change', () => { state[sel.dataset.f] = sel.value; apply(); }));
+    root.querySelectorAll('[data-toggle]').forEach((b) => b.addEventListener('click', () => { state[b.dataset.toggle] = !state[b.dataset.toggle]; sync(); apply(); }));
+    root.querySelector('[data-q]')?.addEventListener('input', (e) => { state.q = e.target.value.trim(); apply(); });
     root.querySelector('[data-past]')?.addEventListener('change', (e) => { state.past = e.target.checked; apply(); });
+    resetEl?.addEventListener('click', () => { Object.assign(state, DEF); sync(); apply(); });
+    sync();
     apply();
   })();
 </script>
 
 <style>
-  .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .filters + .filters { margin-bottom: 18px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--panel); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  .chip:hover { color: var(--text); }
+  .chip[aria-pressed="true"] { background: rgba(198,255,61,.12); color: var(--accent); border-color: rgba(198,255,61,.5); }
+  .chip .n { font-size: 11px; opacity: .8; }
+  .reset { background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; font-size: 14px; cursor: pointer; }
+  .type { display: inline-block; margin-left: 8px; font-size: 11px; padding: 1px 8px; border-radius: 999px; vertical-align: 2px; border: 1px solid var(--line); color: #c9a7ff; border-color: rgba(201,167,255,.4); }
+  .type.t-game-jam { color: #ff9bd2; border-color: rgba(255,155,210,.4); }
+  .type.t-ideathon { color: #8bd3ff; border-color: rgba(139,211,255,.4); }
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
   .seg button { background: none; border: 0; color: var(--muted); padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer; }
   .seg button + button { border-left: 1px solid var(--line); }

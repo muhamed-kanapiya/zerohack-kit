@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load as loadYaml, dump } from 'js-yaml';
+import { guessType } from '../src/lib/hack-type.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FILE = path.resolve(here, '..', '..', 'library', 'hackathons.yml');
@@ -44,7 +45,23 @@ export function normUrl(u) {
     return `${x.hostname.replace(/^www\./, '')}${x.pathname.replace(/\/+$/, '')}`.toLowerCase();
   } catch { return String(u).toLowerCase(); }
 }
-const normName = (n) => String(n).toLowerCase().replace(/[^a-z0-9а-яё]+/gi, ' ').trim();
+const normName = (n) => String(n).toLowerCase().replace(/[^a-z0-9а-яёәіңғүұқөһ]+/gi, ' ').trim();
+// Looser key for spotting the same event listed under slightly different names.
+const nameKey = (n) => normName(n).replace(/\b(20\d\d|hackathon|хакатон|the|a|global|edition)\b/g, ' ').replace(/\b0+(\d)/g, '$1').replace(/\s+/g, ' ').trim();
+const days = (a, b) => Math.abs(new Date(a) - new Date(b)) / 864e5;
+function sameEvent(a, b) {
+  if (normUrl(a.url) === normUrl(b.url)) return true;
+  const ka = nameKey(a.name), kb = nameKey(b.name);
+  if (ka.length < 5 || kb.length < 5) return ka === kb;
+  const within = (x, y) => x.start && y.start && x.start <= y.start && y.end <= x.end; // y happens inside x
+  const close = !a.end || !b.end || days(a.end, b.end) <= 10 || within(a, b) || within(b, a);
+  if (!close) return false;
+  if (ka === kb || ka.startsWith(kb) || kb.startsWith(ka)) return true;
+  const ta = new Set(ka.split(' ').filter((w) => w.length > 1)), tb = new Set(kb.split(' ').filter((w) => w.length > 1));
+  const common = [...ta].filter((w) => tb.has(w)).length;
+  return common >= 3 && common / Math.min(ta.size, tb.size) >= 0.6;
+}
+export { sameEvent };
 
 const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
 // Parses "Oct 27 - Dec 22, 2026", "Jan 10 – 12, 2027", "Dec 14 – 22", "Nov 30, 2026 – Jan 31, 2027"
@@ -157,14 +174,69 @@ async function mlh() {
   return out;
 }
 
-const SOURCES = { devpost, starfield, 'cerebral-valley': cerebralValley, mlh };
+// hackathon.kz: Kazakhstan hackathon catalog with a public JSON API.
+const KZ_CITY = { 'Алматы': 'Almaty', 'Астана': 'Astana', 'Шымкент': 'Shymkent', 'Караганда': 'Karaganda', 'Талдыкорган': 'Taldykorgan', 'Актобе': 'Aktobe', 'Атырау': 'Atyrau', 'Павлодар': 'Pavlodar', 'Семей': 'Semey', 'Тараз': 'Taraz', 'Туркестан': 'Turkistan', 'Уральск': 'Oral', 'Усть-Каменогорск': 'Oskemen', 'Кызылорда': 'Kyzylorda', 'Костанай': 'Kostanay', 'Кокшетау': 'Kokshetau', 'Петропавловск': 'Petropavl', 'Конаев': 'Konaev', 'Каскелен': 'Kaskelen', 'Жезказган': 'Zhezkazgan' };
+const KZ_THEME = { AI: 'AI', 'Разработка': 'dev', 'Стартапы': 'startups', 'Робототехника': 'robotics', 'Геймдев': 'gamedev', 'Кибербезопасность': 'security', 'Веб': 'web', 'Данные': 'data', 'Мобильная разработка': 'mobile', 'Социальные проекты': 'social good', 'Дроны': 'drones', 'Бизнес': 'business', 'Инженерия': 'engineering', 'Алгоритмы': 'algorithms', 'No-code': 'no-code', 'Наука': 'science', 'Право': 'law' };
+async function hackathonKz() {
+  const out = [];
+  for (let offset = 0; offset < 500; offset += 50) {
+    const page = await get(`https://api.hackathon.kz/api/events?limit=50&offset=${offset}`, 'json');
+    const list = Array.isArray(page) ? page : page.items ?? page.events ?? [];
+    for (const e of list) {
+      if (e.type !== 'хакатон' || !e.url || !e.end) continue;
+      const th = e.themes ?? [];
+      const school = th.includes('Школьникам'); const uni = th.includes('Студентам');
+      const city = KZ_CITY[e.city] ?? e.city;
+      const kz = !e.online || /казахстан|kazakhstan|qazaq/i.test(e.title);
+      out.push({
+        name: e.title.trim(), url: e.url, start: e.start ?? '', end: e.end, deadline: e.deadline && e.deadline > today ? e.deadline : undefined,
+        format: e.online ? 'online' : 'in-person', location: e.online ? 'Online' : `${city}, Kazakhstan`,
+        audience: school && !uni ? 'high-school' : uni ? 'students' : 'all',
+        prize: e.prize && !/^[—-]$/.test(e.prize.trim()) ? e.prize.trim() : undefined,
+        tags: [...new Set([...(kz ? ['Kazakhstan'] : []), ...th.map((x) => KZ_THEME[x]).filter(Boolean)])].slice(0, 5),
+        source: 'hackathon.kz',
+      });
+    }
+    if (list.length < 50) break;
+    await sleep(300);
+  }
+  return out;
+}
+
+// artificial.kz: Kazakhstan AI community events; event pages carry schema.org Event JSON-LD.
+async function artificialKz() {
+  const html = await get('https://artificial.kz/en/network/events/');
+  const urls = [...new Set([...html.matchAll(/"url": ?"(https:\/\/artificial\.kz\/en\/events\/[^"]+)"/g)].map((m) => m[1]))];
+  const out = [];
+  for (const u of urls.slice(0, 60)) {
+    let page; try { page = await get(u); } catch { continue; }
+    await sleep(250);
+    for (const m of page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      let j; try { j = JSON.parse(m[1]); } catch { continue; }
+      for (const e of j['@graph'] ?? [j]) {
+        if (e['@type'] !== 'Event') continue;
+        if (!/hack|jam|хакатон|championship|робокон|robocon/i.test(`${e.name} ${e.description ?? ''}`.slice(0, 300))) continue;
+        const online = /Online/.test(e.eventAttendanceMode ?? ''); const mixed = /Mixed/.test(e.eventAttendanceMode ?? '');
+        const addr = e.location?.address ?? e.location?.containedInPlace?.address ?? {};
+        const city = addr.addressLocality;
+        out.push({
+          name: e.name.trim(), url: e.offers?.url || e.url || u, start: (e.startDate ?? '').slice(0, 10), end: (e.endDate ?? e.startDate ?? '').slice(0, 10),
+          format: online ? 'online' : mixed ? 'hybrid' : 'in-person', location: online ? 'Online' : city ? `${city}, Kazakhstan` : 'Kazakhstan',
+          audience: 'all', tags: ['Kazakhstan', 'AI'], source: 'artificial.kz',
+        });
+      }
+    }
+  }
+  return out;
+}
+
+const SOURCES = { 'hackathon.kz': hackathonKz, 'artificial.kz': artificialKz, devpost, starfield, 'cerebral-valley': cerebralValley, mlh };
 
 // ---------- main ----------
 async function main() {
   const raw = fs.readFileSync(FILE, 'utf8');
   const existing = loadYaml(raw) ?? [];
-  const seenUrl = new Set(existing.map((h) => normUrl(h.url)));
-  const seenName = new Set(existing.map((h) => normName(h.name)));
+  const known = [...existing];
 
   const found = [];
   const report = [];
@@ -181,18 +253,16 @@ async function main() {
   const fresh = [];
   for (const h of found.sort((a, b) => a.start.localeCompare(b.start))) {
     if (!h.end || h.end < soonest || h.start > latest) continue;
-    const u = normUrl(h.url);
-    const n = normName(h.name);
-    if (seenUrl.has(u) || seenName.has(n)) continue;
-    seenUrl.add(u); seenName.add(n);
+    if (known.some((k) => sameEvent(k, h))) continue;
+    known.push(h);
     fresh.push(h);
     if (fresh.length >= MAX_NEW) break;
   }
 
   const block = fresh.map((h) => {
-    const entry = { name: h.name, url: h.url, start: h.start, end: h.end, format: h.format, location: h.location || undefined, audience: h.audience, prize: h.prize, tags: h.tags?.length ? h.tags : undefined, added: today, source: h.source };
+    const entry = { name: h.name, url: h.url, start: h.start, end: h.end, deadline: h.deadline, type: guessType(h.name, h.tags), format: h.format, location: h.location || undefined, audience: h.audience, prize: h.prize, tags: h.tags?.length ? h.tags : undefined, added: today, source: h.source };
     Object.keys(entry).forEach((k) => entry[k] === undefined && delete entry[k]);
-    return dump([entry], { lineWidth: 200, flowLevel: 2, quotingType: '"' }).replace(/^(\s+)(start|end|added): '(\d{4}-\d{2}-\d{2})'$/gm, '$1$2: $3');
+    return dump([entry], { lineWidth: 200, flowLevel: 2, quotingType: '"' }).replace(/^(\s+)(start|end|deadline|added): '(\d{4}-\d{2}-\d{2})'$/gm, '$1$2: $3');
   }).join('\n');
 
   report.push(`new: ${fresh.length}`);

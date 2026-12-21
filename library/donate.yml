@@ -1,0 +1,92 @@
+# Donations: what the money is for and how to send it. Shown at /donate/ on the website.
+#
+# goals:   target and raised are in USD. Update "raised" when money comes in, and log every
+#          expense under "spent" so supporters can see where it went.
+# methods: a method with an empty url is shown as "coming soon". Fill the url to turn it on.
+#          region: kz (for people in Kazakhstan) | world (cards from any country) | crypto | partners
+
+goals:
+  - id: cup
+    icon: Trophy
+    target: 1000
+    raised: 0
+    title_en: Prize fund for ZeroHack Cup
+    title_ru: Призовой фонд ZeroHack Cup
+    title_kk: ZeroHack Cup жүлде қоры
+    desc_en: An online hackathon for students and school kids in Kazakhstan with a $0 entry. Everything is built only with the kit's free tools.
+    desc_ru: Онлайн-хакатон для студентов и школьников Казахстана со входом за $0. Всё строится только на бесплатных инструментах кита.
+    desc_kk: Қазақстан студенттері мен оқушыларына арналған кіруі $0 онлайн-хакатон. Бәрі тек киттің тегін құралдарымен жасалады.
+  - id: travel
+    icon: Bus
+    target: 500
+    raised: 0
+    title_en: Travel grants
+    title_ru: Гранты на дорогу
+    title_kk: Жол гранттары
+    desc_en: Train and bus tickets for students from the regions to in-person hackathons in Astana and Almaty.
+    desc_ru: Билеты на поезд и автобус для студентов из регионов на офлайн-хакатоны в Астане и Алматы.
+    desc_kk: Аймақтардан келетін студенттерге Астана мен Алматыдағы офлайн хакатондарға пойыз бен автобус билеттері.
+  - id: kazakh
+    icon: Languages
+    target: 300
+    raised: 0
+    title_en: Full Kazakh translation
+    title_ru: Полный перевод на казахский
+    title_kk: Толық қазақша аударма
+    desc_en: Pay student translators to translate every module, prompt and template into Kazakh.
+    desc_ru: Оплатить студентам-переводчикам перевод всех модулей, промптов и шаблонов на казахский.
+    desc_kk: Барлық модуль, промпт және шаблонды қазақшаға аударатын студент-аудармашыларға ақы төлеу.
+  - id: infra
+    icon: Server
+    target: 100
+    raised: 0
+    title_en: Domain and test credits
+    title_ru: Домен и тестовые кредиты
+    title_kk: Домен және тест кредиттері
+    desc_en: A short domain for the project and paid API credits to test that the free starters keep working.
+    desc_ru: Короткий домен для проекта и платные API-кредиты, чтобы проверять, что бесплатные стартеры продолжают работать.
+    desc_kk: Жобаға қысқа домен және тегін стартерлердің жұмысын тексеруге ақылы API кредиттері.
+
+methods:
+  - id: kaspi
+    name: Kaspi
+    icon: Smartphone
+    region: kz
+    url: ""
+    note_en: Transfer or Kaspi QR. No fees inside Kaspi.
+    note_ru: Перевод или Kaspi QR. Без комиссии внутри Kaspi.
+    note_kk: Аударым немесе Kaspi QR. Kaspi ішінде комиссиясыз.
+  - id: tribute
+    name: Tribute (Telegram)
+    icon: Send
+    region: world
+    url: ""
+    note_en: Donate inside Telegram with a card or Telegram Wallet.
+    note_ru: Донат прямо в Telegram картой или через Telegram Wallet.
+    note_kk: Telegram ішінде картамен немесе Telegram Wallet арқылы донат.
+  - id: boosty
+    name: Boosty
+    icon: Heart
+    region: world
+    url: ""
+    note_en: One-time or monthly support.
+    note_ru: Разовая или ежемесячная поддержка.
+    note_kk: Бір реттік немесе ай сайынғы қолдау.
+  - id: opencollective
+    name: Open Collective
+    icon: Globe
+    region: world
+    url: ""
+    note_en: Open budget, cards and PayPal from any country, invoices for companies.
+    note_ru: Открытый бюджет, карты и PayPal из любой страны, счета для компаний.
+    note_kk: Ашық бюджет, кез келген елдің карталары мен PayPal, компанияларға шот.
+  - id: crypto
+    name: USDT (TON)
+    icon: Wallet
+    region: crypto
+    url: ""
+    note_en: Send USDT on the TON network. The wallet address will be here.
+    note_ru: Перевод USDT в сети TON. Здесь будет адрес кошелька.
+    note_kk: TON желісінде USDT аударымы. Әмиян мекенжайы осында болады.
+
+spent: []

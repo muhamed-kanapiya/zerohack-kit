@@ -25,6 +25,7 @@ const links = [
       <a href={`${home}#inside`}>{s.insideTitle}</a>
       {links.map(([p, label]) => <a href={`${home}${p}/`}>{label}</a>)}
       <a href={REPO}>GitHub</a>
+      <a href={`${home}donate/`} class="heart" aria-label={s.donateShort} title={s.donateShort}><Icon name="Heart" size={17} /></a>
       <Search lang={lang} />
       <LangSwitch lang={lang} path={`${slug}/`} />
     </nav>
@@ -41,20 +42,24 @@ const links = [
         <h1>{title}</h1>
         <p class="lead">{sub}</p>
       </div>
-      <div class="actions">
-        <a class="btn btn-primary" href={`${REPO}/issues/new?template=${addTemplate}`}><Icon name="Plus" size={18} /> {addLabel}</a>
-        <a class="btn" href={`${REPO}/blob/main/library/${editFile}`}><Icon name="PenTool" size={16} /> {s.editPage}</a>
-      </div>
+      {addTemplate && (
+        <div class="actions">
+          <a class="btn btn-primary" href={`${REPO}/issues/new?template=${addTemplate}`}><Icon name="Plus" size={18} /> {addLabel}</a>
+          <a class="btn" href={`${REPO}/blob/main/library/${editFile}`}><Icon name="PenTool" size={16} /> {s.editPage}</a>
+        </div>
+      )}
     </div>
     <slot />
   </main>
 
   <footer class="wrap foot">
-    <p>{s.footer} <a href="https://kanapiya.tech">Kanapiya.tech</a> {s.footerAnd} · <a href={REPO}>GitHub</a> · MIT</p>
+    <p>{s.footer} <a href="https://kanapiya.tech">Kanapiya.tech</a> {s.footerAnd} · <a href={REPO}>GitHub</a> · <a href={`${home}donate/`} class="donate-link">{s.donateShort}</a> · MIT</p>
   </footer>
 </Base>
 
 <style>
+  nav a.heart { color: #ff6b8b; display: inline-flex; }
+  nav a.heart:hover { color: #ff8fa6; }
   .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; gap: 16px; flex-wrap: wrap; }
   .logo { font-weight: 700; text-decoration: none; font-size: 18px; display: inline-flex; align-items: center; gap: 10px; }
   .logo .wm span { color: var(--accent); }

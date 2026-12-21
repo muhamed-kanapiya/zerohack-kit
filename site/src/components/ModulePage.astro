@@ -21,6 +21,7 @@ const home = homeOf(base, lang);
     <nav>
       <a href={`${home}#inside`}>{s.insideTitle}</a>
       <a href={REPO}>GitHub</a>
+      <a href={`${home}donate/`} class="heart" aria-label={s.donateShort} title={s.donateShort}><Icon name="Heart" size={17} /></a>
       <Search lang={lang} />
       <LangSwitch lang={lang} path={`m/${dir}/`} />
     </nav>
@@ -53,11 +54,13 @@ const home = homeOf(base, lang);
   </main>
 
   <footer class="wrap foot">
-    <p>{s.footer} <a href="https://kanapiya.tech">Kanapiya.tech</a> {s.footerAnd} · <a href={REPO}>GitHub</a> · MIT</p>
+    <p>{s.footer} <a href="https://kanapiya.tech">Kanapiya.tech</a> {s.footerAnd} · <a href={REPO}>GitHub</a> · <a href={`${home}donate/`} class="donate-link">{s.donateShort}</a> · MIT</p>
   </footer>
 </Base>
 
 <style>
+  nav a.heart { color: #ff6b8b; display: inline-flex; }
+  nav a.heart:hover { color: #ff8fa6; }
   .kk-note { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); font-size: 14px; margin: 8px 0 24px; }
   .kk-note a { color: var(--accent); }
   .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; gap: 16px; flex-wrap: wrap; }
