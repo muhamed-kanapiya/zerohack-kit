@@ -28,11 +28,19 @@
 | [`pitch/`](pitch/) | 4 deck structures, ready Marp deck, 3-minute demo script, README template, judges Q&A | Live |
 | [`design/`](design/) | Free design tools, sizes cheat sheet, 15-minute brand kit, banner templates + [Figma: pitch deck & banners](https://www.figma.com/design/YeT3FjS14pVgVBDCUrDqWj) | Live |
 | [`playbook/`](playbook/) | 24h / 48h timeline, team roles, pre-demo checklist | Live |
-| [`library/`](library/) | Winner stories, upcoming hackathons, free resources, communities. Grows with every contribution | Live |
+| [`library/`](library/) | Winner stories, upcoming hackathons, free credits & perks, article bank, free resources, communities. Grows with every contribution | Live |
 
 ## Upcoming hackathons
 
 A community calendar with filters: [open it on the website](https://muhamed-kanapiya.github.io/zerohack-kit/hackathons/). Data lives in [`library/hackathons.yml`](library/hackathons.yml). Know one? **[Add a hackathon](../../issues/new?template=add-hackathon.yml)**.
+
+## Free credits & perks
+
+Free AI APIs, cloud and startup credits, student packs, filtered by who you are (any developer, student, startup): [open on the website](https://muhamed-kanapiya.github.io/zerohack-kit/perks/). Data: [`library/perks.yml`](library/perks.yml). Know a program? **[Add a perk](../../issues/new?template=add-perk.yml)**.
+
+## Article bank
+
+70+ hand-picked articles on pitching, judging, teams, ideas, submissions, winner stories, hackathon-to-startup cases and past results, in English and Russian, with filters by topic, stage and language: [open on the website](https://muhamed-kanapiya.github.io/zerohack-kit/articles/). Data: [`library/articles.yml`](library/articles.yml). **[Suggest an article](../../issues/new?template=add-article.yml)**.
 
 ## Who it's for
 

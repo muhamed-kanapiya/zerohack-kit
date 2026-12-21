@@ -1,0 +1,136 @@
+---
+import Icon from './Icon.astro';
+import { t } from '../lib/i18n.js';
+import { getPerks } from '../lib/data.js';
+
+const { lang = 'en' } = Astro.props;
+const s = t[lang];
+const all = getPerks();
+const L = (x, k) => x[`${k}_${lang}`] ?? x[`${k}_en`] ?? '';
+const CAT_ICON = {
+  'ai-api': 'Sparkles', 'ai-tools': 'GraduationCap', cloud: 'Cloud', hosting: 'Rocket', database: 'Database',
+  design: 'Palette', productivity: 'NotebookPen', startup: 'Coins', kazakhstan: 'MapPin', lists: 'List',
+};
+const cats = Object.keys(s.perksCats).filter((k) => k === 'all' || all.some((p) => p.category === k));
+const iso = (d) => (d instanceof Date ? d.toISOString().slice(0, 7) : String(d ?? ''));
+---
+<div class="perks" id="perks">
+  <div class="filters">
+    <div class="chips" role="group" aria-label="Category">
+      {cats.map((k, i) => (
+        <button type="button" data-cat={k} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {k !== 'all' && <Icon name={CAT_ICON[k]} size={14} />} {s.perksCats[k]}
+        </button>
+      ))}
+    </div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Audience">
+        {Object.entries(s.perksAud).map(([k, label], i) => (
+          <button type="button" data-aud={k} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
+        ))}
+      </div>
+      <input type="search" data-q placeholder={s.perksSearch} aria-label={s.perksSearch} />
+      <label class="check"><input type="checkbox" data-nocard /> {s.perksNoCardOnly}</label>
+      <span class="count mono" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="grid">
+    {all.map((p) => (
+      <a
+        class="card"
+        href={p.url}
+        rel="noopener"
+        data-cat={p.category}
+        data-aud={(p.audience ?? []).join(' ')}
+        data-nocard={p.no_card === true ? '1' : '0'}
+        data-text={`${p.name} ${L(p, 'value')} ${L(p, 'how')} ${s.perksCats[p.category] ?? ''}`.toLowerCase()}
+      >
+        <div class="top">
+          <span class="ico"><Icon name={CAT_ICON[p.category] ?? 'Sparkles'} size={18} /></span>
+          <span class="cat">{s.perksCats[p.category] ?? p.category}</span>
+        </div>
+        <h3>{p.name} <Icon name="ExternalLink" size={14} class="ext" /></h3>
+        <p class="value">{L(p, 'value')}</p>
+        <p class="how"><b>{s.perksHow}:</b> {L(p, 'how')}</p>
+        <div class="badges">
+          {(p.audience ?? []).map((a) => <span>{s.perksAud[a] ?? a}</span>)}
+          {p.no_card === true && <span class="ok">{s.perksNoCard}</span>}
+          {p.checked && <span class="mono dim">{s.perksChecked} {iso(p.checked)}</span>}
+        </div>
+      </a>
+    ))}
+  </div>
+  <p class="empty" hidden>{s.perksEmpty}</p>
+</div>
+
+<script>
+  (() => {
+    const root = document.getElementById('perks');
+    if (!root) return;
+    const cards = [...root.querySelectorAll('.grid .card')];
+    const st = { cat: 'all', aud: 'all', q: '', nocard: false };
+    const countEl = root.querySelector('.count');
+    const empty = root.querySelector('.empty');
+    const apply = () => {
+      let n = 0;
+      for (const c of cards) {
+        const ok = (st.cat === 'all' || c.dataset.cat === st.cat)
+          && (st.aud === 'all' || c.dataset.aud.split(' ').includes(st.aud))
+          && (!st.nocard || c.dataset.nocard === '1')
+          && (!st.q || c.dataset.text.includes(st.q));
+        c.hidden = !ok;
+        if (ok) n++;
+      }
+      countEl.textContent = String(n);
+      empty.hidden = n > 0;
+    };
+    const group = (attr, key) => {
+      const btns = root.querySelectorAll(`button[data-${attr}]`);
+      btns.forEach((b) => b.addEventListener('click', () => {
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        st[key] = b.dataset[attr]; apply();
+      }));
+    };
+    group('cat', 'cat');
+    group('aud', 'aud');
+    root.querySelector('[data-q]').addEventListener('input', (e) => { st.q = e.target.value.trim().toLowerCase(); apply(); });
+    root.querySelector('[data-nocard]').addEventListener('change', (e) => { st.nocard = e.target.checked; apply(); });
+    apply();
+  })();
+</script>
+
+<style>
+  .filters { display: grid; gap: 12px; margin-bottom: 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button, .seg button { font: inherit; font-size: 14px; cursor: pointer; color: var(--muted); background: var(--panel); border: 1px solid var(--line); }
+  .chips button { border-radius: 999px; padding: 6px 12px; display: inline-flex; align-items: center; gap: 6px; }
+  .chips button[aria-pressed="true"], .seg button[aria-pressed="true"] { background: var(--accent); color: #0b0d10; border-color: var(--accent); font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .seg { display: inline-flex; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .seg button { border: 0; padding: 8px 14px; border-radius: 0; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  input[type="search"] { flex: 1; min-width: 200px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 14px; }
+  .check { color: var(--muted); font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
+  .check input { accent-color: var(--accent); }
+  .count { color: var(--accent); font-size: 14px; margin-left: auto; }
+  button:focus-visible, input:focus-visible, .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); text-decoration: none; color: var(--text); transition: border-color .15s ease, transform .15s ease; min-width: 0; }
+  .card:hover { border-color: rgba(198,255,61,.45); transform: translateY(-2px); }
+  .card[hidden] { display: none; }
+  .top { display: flex; align-items: center; gap: 10px; }
+  .ico { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(198,255,61,.1); color: var(--accent); }
+  .cat { font-size: 12px; color: var(--muted); }
+  h3 { margin: 4px 0 0; font-size: 18px; line-height: 1.3; }
+  h3 :global(.ext) { color: var(--muted); vertical-align: -1px; }
+  .value { margin: 0; font-size: 15px; }
+  .how { margin: 0; font-size: 13px; color: var(--muted); }
+  .how b { color: var(--text); font-weight: 600; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .badges span { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+  .badges .ok { color: var(--accent); border-color: rgba(198,255,61,.4); }
+  .badges .dim { opacity: .7; }
+  .empty { color: var(--muted); }
+</style>

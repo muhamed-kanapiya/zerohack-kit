@@ -1,0 +1,54 @@
+name: Suggest an article
+description: A useful article about hackathons for the article bank.
+title: "[Article] "
+labels: ["article"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Guides, pitch tips, judging, team, ideas, winner stories, past results, hackathon-to-startup cases. Any language, EN and RU first.
+        Or add it to [`library/articles.yml`](https://github.com/muhamed-kanapiya/zerohack-kit/blob/main/library/articles.yml) in a PR.
+  - type: input
+    id: title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Topic
+      options:
+        - How to win
+        - Pitch & demo
+        - Judging
+        - Team
+        - Ideas
+        - Submission & video
+        - First hackathon
+        - AI hackathons
+        - Story
+        - Hackathon → startup
+        - Past results
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: When is it most useful?
+      options: [Before the hackathon, During, After, Any time]
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Language
+      options: [English, Russian, Kazakh, Other]
+  - type: textarea
+    id: why
+    attributes:
+      label: One line on why it’s worth reading

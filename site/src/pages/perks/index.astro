@@ -1,0 +1,9 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import PerksGrid from '../../components/PerksGrid.astro';
+import { t } from '../../lib/i18n.js';
+const s = t.en;
+---
+<ListPage lang="en" slug="perks" icon="Coins" title={s.perksTitle} sub={s.perksSub} addLabel={s.perksAdd} addTemplate="add-perk.yml" editFile="perks.yml">
+  <PerksGrid lang="en" />
+</ListPage>

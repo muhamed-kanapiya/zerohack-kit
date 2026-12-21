@@ -5,7 +5,7 @@ import Logo from './Logo.astro';
 import HeroArt from './HeroArt.astro';
 import HackathonTable from './HackathonTable.astro';
 import { t } from '../lib/i18n.js';
-import { getStories, getResources, getCommunities, REPO } from '../lib/data.js';
+import { getStories, getResources, getCommunities, getPerks, getArticles, REPO } from '../lib/data.js';
 import { LIVE, pageUrl, MODULE_ICONS } from '../lib/modules.js';
 
 const { lang = 'en' } = Astro.props;
@@ -14,6 +14,8 @@ const base = import.meta.env.BASE_URL;
 const stories = getStories();
 const resources = getResources();
 const communities = getCommunities();
+const perksCount = `${getPerks().length}+`;
+const articlesCount = `${getArticles().length}+`;
 const desc = (item) => item[`description_${lang}`] ?? item.description_en;
 const storyForm = `${REPO}/issues/new?template=add-winner-story.yml`;
 const CAT_ICONS = { 'Free AI': 'Sparkles', Hosting: 'Globe', Backend: 'Database', Design: 'Palette', Learning: 'GraduationCap' };
@@ -26,7 +28,8 @@ const hackNames = communities.map((c) => c.name.replace(/\s*\(.*\)/, ''));
     <nav>
       <a href="#inside">{s.insideTitle}</a>
       <a href={`${lang === 'ru' ? `${base}ru/` : base}hackathons/`}>{s.hackTitle}</a>
-      <a href="#stories">{s.storiesTitle}</a>
+      <a href={`${lang === 'ru' ? `${base}ru/` : base}perks/`}>{s.perksShort}</a>
+      <a href={`${lang === 'ru' ? `${base}ru/` : base}articles/`}>{s.articlesShort}</a>
       <a href={REPO}>GitHub</a>
       <a class="lang mono" href={`${base}${s.switchHref}`}>{s.switchLang}</a>
     </nav>
@@ -185,6 +188,31 @@ const hackNames = communities.map((c) => c.name.replace(/\s*\(.*\)/, ''));
       </div>
     </section>
 
+    <!-- PERKS + ARTICLES -->
+    <section id="more">
+      <div class="wrap">
+        <h2>{s.teaserTitle}</h2>
+        <div class="grid two">
+          <a class="card link big-card" href={`${lang === 'ru' ? `${base}ru/` : base}perks/`}>
+            <div class="card-top">
+              <span class="ico big"><Icon name="Coins" size={26} /></span>
+              <span class="tag live">{perksCount}</span>
+            </div>
+            <h3>{s.perksTitle} <Icon name="ArrowRight" size={16} class="ext" /></h3>
+            <p>{s.teaserPerks}</p>
+          </a>
+          <a class="card link big-card" href={`${lang === 'ru' ? `${base}ru/` : base}articles/`}>
+            <div class="card-top">
+              <span class="ico big"><Icon name="Library" size={26} /></span>
+              <span class="tag live">{articlesCount}</span>
+            </div>
+            <h3>{s.articlesTitle} <Icon name="ArrowRight" size={16} class="ext" /></h3>
+            <p>{s.teaserArticles}</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- PRIZES -->
     <section>
       <div class="wrap">
@@ -298,6 +326,9 @@ const hackNames = communities.map((c) => c.name.replace(/\s*\(.*\)/, ''));
 </Base>
 
 <style>
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .big-card h3 { font-size: 22px; }
+
   .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; gap: 16px; flex-wrap: wrap; }
   .logo { font-weight: 700; text-decoration: none; font-size: 18px; display: inline-flex; align-items: center; gap: 10px; }
   .logo .wm span { color: var(--accent); }

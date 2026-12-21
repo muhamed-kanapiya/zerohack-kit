@@ -27,6 +27,11 @@ export function getStories() {
 
 export const getResources = () => readYaml('resources.yml');
 export const getCommunities = () => readYaml('communities.yml');
+export const getPerks = () => readYaml('perks.yml').filter((x) => x && x.name && x.url);
+export const getArticles = () =>
+  readYaml('articles.yml')
+    .filter((x) => x && x.title && x.url)
+    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 
 export const REPO = 'https://github.com/muhamed-kanapiya/zerohack-kit';
 

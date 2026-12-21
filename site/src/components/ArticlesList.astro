@@ -1,0 +1,133 @@
+---
+import Icon from './Icon.astro';
+import { t } from '../lib/i18n.js';
+import { getArticles } from '../lib/data.js';
+
+const { lang = 'en' } = Astro.props;
+const s = t[lang];
+const all = getArticles();
+const TYPE_ICON = {
+  guide: 'Trophy', pitch: 'Presentation', judging: 'Scale', team: 'Users', ideas: 'Lightbulb', submission: 'Video',
+  beginners: 'Sprout', ai: 'Sparkles', story: 'BookOpen', case: 'Rocket', results: 'Medal',
+};
+const types = Object.keys(s.articleTypes).filter((k) => k === 'all' || all.some((a) => a.type === k));
+const count = (k) => (k === 'all' ? all.length : all.filter((a) => a.type === k).length);
+// Default language filter: show both; RU page lists Russian articles first.
+const list = lang === 'ru' ? [...all].sort((a, b) => (a.lang === 'ru' ? -1 : 0) - (b.lang === 'ru' ? -1 : 0)) : all;
+---
+<div class="arts" id="arts">
+  <div class="filters">
+    <div class="chips" role="group" aria-label="Topic">
+      {types.map((k, i) => (
+        <button type="button" data-type={k} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {k !== 'all' && <Icon name={TYPE_ICON[k]} size={14} />} {s.articleTypes[k]} <small>{count(k)}</small>
+        </button>
+      ))}
+    </div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Stage">
+        {Object.entries(s.articleStages).map(([k, label], i) => (
+          <button type="button" data-stage={k} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
+        ))}
+      </div>
+      <div class="seg" role="group" aria-label="Language">
+        {Object.entries(s.articleLangs).map(([k, label], i) => (
+          <button type="button" data-lang={k} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
+        ))}
+      </div>
+      <input type="search" data-q placeholder={s.articlesSearch} aria-label={s.articlesSearch} />
+      <span class="count mono" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <ol class="list">
+    {list.map((a) => (
+      <li
+        data-type={a.type}
+        data-stage={a.stage}
+        data-lang={a.lang}
+        data-text={`${a.title} ${a.source} ${a.summary_en} ${a.summary_ru} ${s.articleTypes[a.type] ?? ''}`.toLowerCase()}
+      >
+        <a href={a.url} rel="noopener">
+          <span class="ico"><Icon name={TYPE_ICON[a.type] ?? 'BookOpen'} size={18} /></span>
+          <span class="body">
+            <span class="title">{a.title} <Icon name="ExternalLink" size={13} class="ext" /></span>
+            <span class="meta mono">{a.source}{a.year ? ` · ${a.year}` : ''} · {a.lang.toUpperCase()}</span>
+            <span class="sum">{lang === 'ru' ? a.summary_ru : a.summary_en}</span>
+            <span class="badges">
+              <span>{s.articleTypes[a.type] ?? a.type}</span>
+              {a.stage !== 'any' && <span class="stage">{s.articleStages[a.stage]}</span>}
+            </span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <p class="empty" hidden>{s.articlesEmpty}</p>
+</div>
+
+<script>
+  (() => {
+    const root = document.getElementById('arts');
+    if (!root) return;
+    const items = [...root.querySelectorAll('.list li')];
+    const st = { type: 'all', stage: 'all', lang: 'all', q: '' };
+    const countEl = root.querySelector('.count');
+    const empty = root.querySelector('.empty');
+    const apply = () => {
+      let n = 0;
+      for (const li of items) {
+        const ok = (st.type === 'all' || li.dataset.type === st.type)
+          && (st.stage === 'all' || li.dataset.stage === st.stage || li.dataset.stage === 'any')
+          && (st.lang === 'all' || li.dataset.lang === st.lang)
+          && (!st.q || li.dataset.text.includes(st.q));
+        li.hidden = !ok;
+        if (ok) n++;
+      }
+      countEl.textContent = String(n);
+      empty.hidden = n > 0;
+    };
+    for (const key of ['type', 'stage', 'lang']) {
+      const btns = root.querySelectorAll(`button[data-${key}]`);
+      btns.forEach((b) => b.addEventListener('click', () => {
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        st[key] = b.dataset[key]; apply();
+      }));
+    }
+    root.querySelector('[data-q]').addEventListener('input', (e) => { st.q = e.target.value.trim().toLowerCase(); apply(); });
+    apply();
+  })();
+</script>
+
+<style>
+  .filters { display: grid; gap: 12px; margin-bottom: 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button, .seg button { font: inherit; font-size: 14px; cursor: pointer; color: var(--muted); background: var(--panel); border: 1px solid var(--line); }
+  .chips button { border-radius: 999px; padding: 6px 12px; display: inline-flex; align-items: center; gap: 6px; }
+  .chips small { font-size: 11px; opacity: .7; }
+  .chips button[aria-pressed="true"], .seg button[aria-pressed="true"] { background: var(--accent); color: #0b0d10; border-color: var(--accent); font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .seg { display: inline-flex; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .seg button { border: 0; padding: 8px 12px; border-radius: 0; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  input[type="search"] { flex: 1; min-width: 200px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 14px; }
+  .count { color: var(--accent); font-size: 14px; margin-left: auto; }
+  button:focus-visible, input:focus-visible, .list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; }
+  .list li + li { border-top: 1px solid var(--line); }
+  .list li[hidden] { display: none; }
+  .list a { display: flex; gap: 14px; padding: 16px 18px; text-decoration: none; color: var(--text); transition: background .15s ease; }
+  .list a:hover { background: rgba(198,255,61,.04); }
+  .list a:hover .title { color: var(--accent); }
+  .ico { flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: rgba(198,255,61,.1); color: var(--accent); }
+  .body { display: grid; gap: 4px; min-width: 0; }
+  .title { font-weight: 600; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+  .title :global(.ext) { color: var(--muted); vertical-align: -1px; }
+  .meta { font-size: 12px; color: var(--muted); }
+  .sum { font-size: 14px; color: var(--muted); }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .badges span { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+  .badges .stage { color: #ffd166; border-color: rgba(255,209,102,.35); }
+  .empty { color: var(--muted); }
+</style>

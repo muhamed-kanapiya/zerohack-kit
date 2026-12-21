@@ -1,0 +1,33 @@
+name: Check PR
+
+on:
+  pull_request:
+    paths: ["library/**", "site/**"]
+  schedule:
+    - cron: "17 6 * * 1"   # weekly link check, Monday
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build site (fails on broken YAML)
+        working-directory: site
+        run: npm install && npm run build
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links in library data
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-retries 2 --timeout 20
+            --accept 200,201,204,301,302,303,307,308,403,429,999
+            library/*.yml
+          fail: false

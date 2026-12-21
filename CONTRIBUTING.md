@@ -18,10 +18,13 @@ Stories must be real and have at least one public link (Devpost, GitHub, post, a
 ### 2. Add a free resource or community
 Edit `library/resources.yml` or `library/communities.yml`, or use the **[Suggest a resource](../../issues/new?template=add-resource.yml)** form.
 
-### 3. Templates, prompts, guides
+### 3. Add free credits or an article
+Edit `library/perks.yml` or `library/articles.yml`, or use the **[Add a perk](../../issues/new?template=add-perk.yml)** / **[Suggest an article](../../issues/new?template=add-article.yml)** forms. Perks: official programs only, no referral links. Articles: summary in your own words.
+
+### 4. Templates, prompts, guides
 Starters, pitch decks, Figma templates, prompts, playbooks: open an issue first to say what you're building, then send a PR.
 
-### 4. Translations
+### 5. Translations
 English is the main language, Russian is the second. Other languages are welcome.
 
 ## Running the website locally
@@ -42,5 +45,6 @@ The site reads data straight from `library/`, so any change there shows up on th
 
 - **История победы** — заполни форму [Add a winner story](../../issues/new?template=add-winner-story.yml), Git не нужен. Или скопируй `library/stories/_TEMPLATE.md` и сделай PR. История должна быть реальной и с публичной ссылкой.
 - **Ресурс или комьюнити** — добавь в `library/resources.yml` / `library/communities.yml` или через форму [Suggest a resource](../../issues/new?template=add-resource.yml).
+- **Бесплатные кредиты и статьи** — добавь в `library/perks.yml` / `library/articles.yml` или через формы [Add a perk](../../issues/new?template=add-perk.yml) и [Suggest an article](../../issues/new?template=add-article.yml). Только официальные программы без реферальных ссылок, описание статьи своими словами.
 - **Шаблоны, промпты, гайды** — сначала открой issue с описанием, потом PR.
 - **Переводы** — основной язык английский, второй русский, другие тоже приветствуются.

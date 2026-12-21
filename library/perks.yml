@@ -1,0 +1,379 @@
+# Free credits, free tiers and perks for hackers, students and startups.
+# Rule: only official programs that cost $0 to claim. No referral links, no paid resellers.
+#
+# Fields:
+#   name         official program name
+#   url          official page where you claim it
+#   category     ai-api | ai-tools | cloud | hosting | database | design | productivity | startup | kazakhstan | lists
+#   audience     list: devs | students | startups  (devs = anyone with an account)
+#   value_en/ru  what you get, short
+#   how_en/ru    who qualifies / how to claim, short
+#   no_card      true = no bank card needed, false = card needed, omit if unknown
+#   checked      YYYY-MM when someone last checked the official page
+#
+# Programs change often. If something is outdated, edit this file or open an issue:
+# https://github.com/muhamed-kanapiya/zerohack-kit/issues/new?template=add-perk.yml
+
+# ---------- Free AI APIs ----------
+- name: "Google AI Studio (Gemini API)"
+  url: https://aistudio.google.com
+  category: ai-api
+  audience: [devs, students]
+  value_en: "Gemini API free tier with rate limits."
+  value_ru: "Бесплатный тариф Gemini API с лимитами запросов."
+  how_en: "Sign in with a Google account and create a key."
+  how_ru: "Войди через Google-аккаунт и создай ключ."
+  no_card: true
+  checked: 2026-12
+- name: "Groq"
+  url: https://console.groq.com
+  category: ai-api
+  audience: [devs, students]
+  value_en: "Very fast inference for open models on a free tier."
+  value_ru: "Очень быстрые открытые модели на бесплатном тарифе."
+  how_en: "Sign up and create an API key."
+  how_ru: "Зарегистрируйся и создай API-ключ."
+  no_card: true
+  checked: 2026-12
+- name: "OpenRouter (free models)"
+  url: https://openrouter.ai
+  category: ai-api
+  audience: [devs, students]
+  value_en: "One API for many models, including variants marked “free”."
+  value_ru: "Один API для многих моделей, включая бесплатные варианты."
+  how_en: "Sign up, filter models by price “free”."
+  how_ru: "Зарегистрируйся, отфильтруй модели по цене «free»."
+  no_card: true
+  checked: 2026-12
+- name: "GitHub Models"
+  url: https://github.com/marketplace/models
+  category: ai-api
+  audience: [devs, students]
+  value_en: "Try popular models for free with rate limits."
+  value_ru: "Популярные модели бесплатно с лимитами."
+  how_en: "Use your GitHub account and a personal access token."
+  how_ru: "Нужен GitHub-аккаунт и personal access token."
+  no_card: true
+  checked: 2026-12
+- name: "Mistral AI Studio — Experiment plan"
+  url: https://help.mistral.ai/en/articles/455206-how-can-i-try-the-api-for-free-with-the-experiment-plan
+  category: ai-api
+  audience: [devs, students]
+  value_en: "Free API access to Mistral models for prototyping, with strict rate limits."
+  value_ru: "Бесплатный доступ к моделям Mistral для прототипов, со строгими лимитами."
+  how_en: "Verify email and phone. Requests on this plan may be used to train models."
+  how_ru: "Подтверди почту и телефон. Запросы на этом плане могут использоваться для обучения моделей."
+  no_card: true
+  checked: 2026-12
+- name: "Cerebras Inference"
+  url: https://cloud.cerebras.ai
+  category: ai-api
+  audience: [devs, students]
+  value_en: "Free tier on one of the fastest inference APIs (OpenAI-compatible)."
+  value_ru: "Бесплатный тариф одного из самых быстрых API (совместим с OpenAI)."
+  how_en: "Sign up and create a key. Free tier has small context and rate limits."
+  how_ru: "Зарегистрируйся и создай ключ. На бесплатном тарифе маленький контекст и лимиты."
+  checked: 2026-12
+- name: "NVIDIA API Catalog (build.nvidia.com)"
+  url: https://build.nvidia.com
+  category: ai-api
+  audience: [devs, students]
+  value_en: "Free prototyping access to hosted models via the NVIDIA Developer Program."
+  value_ru: "Бесплатный доступ к моделям для прототипов через NVIDIA Developer Program."
+  how_en: "Join the free developer program. Rate limits apply (about 40 requests per minute)."
+  how_ru: "Вступи в бесплатную developer-программу. Есть лимит (около 40 запросов в минуту)."
+  no_card: true
+  checked: 2026-12
+- name: "Cloudflare Workers AI"
+  url: https://developers.cloudflare.com/workers-ai/platform/pricing/
+  category: ai-api
+  audience: [devs, students]
+  value_en: "10,000 free Neurons per day for models on Cloudflare’s network."
+  value_ru: "10 000 бесплатных Neurons в день для моделей в сети Cloudflare."
+  how_en: "Free Cloudflare account. Some models need the paid Workers plan."
+  how_ru: "Бесплатный аккаунт Cloudflare. Часть моделей только на платном плане Workers."
+  checked: 2026-12
+- name: "Hugging Face Inference Providers"
+  url: https://huggingface.co/docs/inference-providers/pricing
+  category: ai-api
+  audience: [devs, students]
+  value_en: "Small monthly inference credits for free users, plus free Spaces for demos."
+  value_ru: "Небольшие ежемесячные кредиты для бесплатных пользователей и бесплатные Spaces для демо."
+  how_en: "Free account. Credits are tiny, so use them for testing."
+  how_ru: "Бесплатный аккаунт. Кредитов мало, хватит на тесты."
+  no_card: true
+  checked: 2026-12
+- name: "Ollama"
+  url: https://ollama.com
+  category: ai-api
+  audience: [devs, students]
+  value_en: "Run open models locally. No keys, no limits, works offline."
+  value_ru: "Открытые модели локально. Без ключей и лимитов, работает офлайн."
+  how_en: "Install and run a model. Needs a decent laptop."
+  how_ru: "Установи и запусти модель. Нужен нормальный ноутбук."
+  no_card: true
+  checked: 2026-12
+
+# ---------- AI tools and student packs ----------
+- name: "GitHub Student Developer Pack"
+  url: https://education.github.com/pack
+  category: ai-tools
+  audience: [students]
+  value_en: "Dozens of free tools and credits from GitHub partners."
+  value_ru: "Десятки бесплатных инструментов и кредитов от партнёров GitHub."
+  how_en: "Verify student status with school email or student ID."
+  how_ru: "Подтверди статус студента учебной почтой или студенческим."
+  no_card: true
+  checked: 2026-12
+- name: "GitHub Copilot Student"
+  url: https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students
+  category: ai-tools
+  audience: [students]
+  value_en: "Free Copilot plan for verified students with unlimited completions and a monthly AI credit allowance."
+  value_ru: "Бесплатный Copilot для подтверждённых студентов: безлимитные автодополнения и месячный лимит ИИ-кредитов."
+  how_en: "Verify on GitHub Education. New sign-ups were paused for a while in 2026, check the page."
+  how_ru: "Подтверди статус в GitHub Education. В 2026 новые заявки временно приостанавливали, проверь страницу."
+  no_card: true
+  checked: 2026-12
+- name: "Google AI plan for students"
+  url: https://gemini.google/students/
+  category: ai-tools
+  audience: [students]
+  value_en: "1 year of Google AI Pro (US) or Google AI Plus (140+ other markets) for free."
+  value_ru: "Год Google AI Pro (США) или Google AI Plus (140+ других стран) бесплатно."
+  how_en: "Verify with SheerID, add a payment method, cancel before renewal. Redeem by Dec 31, 2026."
+  how_ru: "Подтверждение через SheerID и привязка карты, отмени до продления. Активировать до 31 декабря 2026."
+  no_card: false
+  checked: 2026-12
+- name: "JetBrains Student Pack"
+  url: https://www.jetbrains.com/student/
+  category: ai-tools
+  audience: [students]
+  value_en: "All JetBrains IDEs free for education, renewable every year."
+  value_ru: "Все IDE JetBrains бесплатно для учёбы, продление каждый год."
+  how_en: "Apply with a university email, ISIC card or GitHub Student Pack. Not for commercial work."
+  how_ru: "Подай заявку с учебной почтой, картой ISIC или через GitHub Student Pack. Не для коммерции."
+  no_card: true
+  checked: 2026-12
+- name: "Azure for Students"
+  url: https://azure.microsoft.com/free/students/
+  category: cloud
+  audience: [students]
+  value_en: "$100 Azure credit for 12 months plus free services."
+  value_ru: "$100 на Azure на 12 месяцев и бесплатные сервисы."
+  how_en: "Full-time students 18+, verify with school email."
+  how_ru: "Очные студенты 18+, подтверждение учебной почтой."
+  no_card: true
+  checked: 2026-12
+
+# ---------- Hosting and databases ----------
+- name: "GitHub Pages"
+  url: https://pages.github.com
+  category: hosting
+  audience: [devs, students]
+  value_en: "Free static hosting straight from a repo."
+  value_ru: "Бесплатный статический хостинг прямо из репозитория."
+  how_en: "Any GitHub account."
+  how_ru: "Любой GitHub-аккаунт."
+  no_card: true
+  checked: 2026-12
+- name: "Vercel Hobby"
+  url: https://vercel.com/docs/plans/hobby
+  category: hosting
+  audience: [devs, students]
+  value_en: "Free hosting for web apps and serverless functions."
+  value_ru: "Бесплатный хостинг веб-приложений и серверных функций."
+  how_en: "Personal, non-commercial use only."
+  how_ru: "Только личные некоммерческие проекты."
+  no_card: true
+  checked: 2026-12
+- name: "Netlify Free"
+  url: https://www.netlify.com/pricing/
+  category: hosting
+  audience: [devs, students]
+  value_en: "Free plan for static sites and functions."
+  value_ru: "Бесплатный план для статических сайтов и функций."
+  how_en: "Sign up with GitHub."
+  how_ru: "Регистрация через GitHub."
+  no_card: true
+  checked: 2026-12
+- name: "Cloudflare Workers & Pages"
+  url: https://developers.cloudflare.com/workers/platform/pricing/
+  category: hosting
+  audience: [devs, students]
+  value_en: "Free plan for sites, APIs and edge functions."
+  value_ru: "Бесплатный план для сайтов, API и edge-функций."
+  how_en: "Free Cloudflare account."
+  how_ru: "Бесплатный аккаунт Cloudflare."
+  checked: 2026-12
+- name: "Supabase Free"
+  url: https://supabase.com/pricing
+  category: database
+  audience: [devs, students]
+  value_en: "Postgres, auth and storage. 2 active projects, 500 MB database each."
+  value_ru: "Postgres, авторизация и хранилище. 2 активных проекта по 500 МБ."
+  how_en: "No card. Free projects pause after a week without activity."
+  how_ru: "Без карты. Бесплатные проекты засыпают после недели без активности."
+  no_card: true
+  checked: 2026-12
+- name: "Neon Free"
+  url: https://neon.com/pricing
+  category: database
+  audience: [devs, students]
+  value_en: "Serverless Postgres. Up to 100 projects that scale to zero."
+  value_ru: "Serverless Postgres. До 100 проектов, засыпают без нагрузки."
+  how_en: "No card needed."
+  how_ru: "Карта не нужна."
+  no_card: true
+  checked: 2026-12
+- name: "MongoDB Atlas M0"
+  url: https://www.mongodb.com/cloud/pricing
+  category: database
+  audience: [devs, students]
+  value_en: "Free-forever cluster with 512 MB storage."
+  value_ru: "Бесплатный навсегда кластер на 512 МБ."
+  how_en: "Free account."
+  how_ru: "Бесплатный аккаунт."
+  checked: 2026-12
+- name: "Firebase Spark plan"
+  url: https://firebase.google.com/pricing
+  category: database
+  audience: [devs, students]
+  value_en: "Free tier for auth, Firestore, hosting and more."
+  value_ru: "Бесплатный тариф для авторизации, Firestore, хостинга и не только."
+  how_en: "Google account."
+  how_ru: "Google-аккаунт."
+  no_card: true
+  checked: 2026-12
+
+# ---------- Design and productivity ----------
+- name: "Figma for Education"
+  url: https://help.figma.com/hc/en-us/articles/360041061214
+  category: design
+  audience: [students]
+  value_en: "Free Professional plan for students and educators."
+  value_ru: "Бесплатный план Professional для студентов и преподавателей."
+  how_en: "Verify with a school email through SheerID. Valid 1 year for students."
+  how_ru: "Подтверждение учебной почтой через SheerID. Для студентов на 1 год."
+  no_card: true
+  checked: 2026-12
+- name: "Notion for Startups"
+  url: https://www.notion.com/startups
+  category: productivity
+  audience: [startups]
+  value_en: "3 months of the Business plan free (6 months via partner accelerators), Notion AI included."
+  value_ru: "3 месяца тарифа Business бесплатно (6 месяцев через партнёров), Notion AI включён."
+  how_en: "New non-paying workspace, company website and email, fewer than 100 employees."
+  how_ru: "Новый неплатный workspace, сайт и почта компании, меньше 100 сотрудников."
+  checked: 2026-12
+
+# ---------- Startup programs ----------
+- name: "Claude for Startups (Anthropic)"
+  url: https://claude.com/programs/startups
+  category: startup
+  audience: [startups]
+  value_en: "Claude API credits, discounts on partner tools, events. VC-backed startups can get more."
+  value_ru: "Кредиты на Claude API, скидки на инструменты партнёров, ивенты. Стартапам с VC — больше."
+  how_en: "Early-stage startup building on Claude. Credits work only on the direct Claude API."
+  how_ru: "Стартап на ранней стадии, который строит на Claude. Кредиты только для прямого Claude API."
+  checked: 2026-12
+- name: "AWS Activate"
+  url: https://aws.amazon.com/startups/credits
+  category: startup
+  audience: [startups]
+  value_en: "Founders tier $1,000 in AWS credits for self-funded startups, more via Activate providers. Usable on Amazon Bedrock models."
+  value_ru: "Тариф Founders: $1 000 кредитов AWS для стартапов без инвестиций, больше через партнёров Activate. Работают и на моделях Amazon Bedrock."
+  how_en: "Pre-Series B, founded in the last 10 years, company website, AWS account on a paid plan."
+  how_ru: "До раунда B, основан за последние 10 лет, сайт компании, аккаунт AWS на платном плане."
+  no_card: false
+  checked: 2026-12
+- name: "Google for Startups Cloud Program"
+  url: https://cloud.google.com/startup
+  category: startup
+  audience: [startups]
+  value_en: "Start tier up to $2,000 in Google Cloud credits, funded startups up to $200K, AI startups up to $350K."
+  value_ru: "Тариф Start — до $2 000 кредитов Google Cloud, стартапы с инвестициями — до $200K, AI-стартапы — до $350K."
+  how_en: "Start tier for pre-funded startups with an MVP. Credits cover Gemini on Vertex AI."
+  how_ru: "Тариф Start — для стартапов без инвестиций с MVP. Кредиты покрывают Gemini в Vertex AI."
+  checked: 2026-12
+- name: "Microsoft for Startups"
+  url: https://www.microsoft.com/en-us/startups
+  category: startup
+  audience: [startups]
+  value_en: "$1,000 in Azure starter credits on sign-up, up to $5,000 for startups new to Azure; more via investor partners."
+  value_ru: "$1 000 стартовых кредитов Azure при регистрации, до $5 000 для новых клиентов Azure; больше через инвесторов-партнёров."
+  how_en: "Apply on the site and activate in the Azure portal."
+  how_ru: "Подай заявку на сайте и активируй в портале Azure."
+  checked: 2026-12
+- name: "Cloudflare for Startups"
+  url: https://www.cloudflare.com/startups/
+  category: startup
+  audience: [startups]
+  value_en: "From $10K in credits with no funding required, up to $350K for funded startups, for one year."
+  value_ru: "От $10K кредитов без требования к инвестициям, до $350K для стартапов с инвестициями, на год."
+  how_en: "Software startup with an active website."
+  how_ru: "Софтверный стартап с рабочим сайтом."
+  checked: 2026-12
+- name: "MongoDB for Startups"
+  url: https://www.mongodb.com/solutions/startups
+  category: startup
+  audience: [startups]
+  value_en: "MongoDB Atlas credits for 12 months, plus technical advice."
+  value_ru: "Кредиты MongoDB Atlas на 12 месяцев и техническая поддержка."
+  how_en: "Early-stage startup, once per company."
+  how_ru: "Стартап на ранней стадии, один раз на компанию."
+  checked: 2026-12
+- name: "DigitalOcean Hatch"
+  url: https://www.digitalocean.com/hatch
+  category: startup
+  audience: [startups]
+  value_en: "Cloud credits for 12 months (amount varies), priority support."
+  value_ru: "Облачные кредиты на 12 месяцев (сумма зависит от программы), приоритетная поддержка."
+  how_en: "Usually via an approved accelerator or VC partner. New team account with company email and a card."
+  how_ru: "Обычно через одобренный акселератор или фонд. Новый аккаунт с почтой компании и картой."
+  no_card: false
+  checked: 2026-12
+
+# ---------- Kazakhstan ----------
+- name: "Astana Hub programs"
+  url: https://astanahub.com
+  category: kazakhstan
+  audience: [startups, students]
+  value_en: "Incubators and accelerators (Startup Garage, AI'preneurs, Silkway Accelerator with Google for Startups), perks marketplace."
+  value_ru: "Инкубаторы и акселераторы (Startup Garage, AI'preneurs, Silkway Accelerator с Google for Startups), маркетплейс бонусов."
+  how_en: "Applications open in waves, follow the site and Telegram."
+  how_ru: "Набор идёт потоками, следи за сайтом и Telegram."
+  no_card: true
+  checked: 2026-12
+- name: "Astana Hub Globalpreneurs"
+  url: https://astanahub.com/ru/l/globalpreneurs
+  category: kazakhstan
+  audience: [startups]
+  value_en: "Up to $25,000 via SAFE from Astana Hub Ventures."
+  value_ru: "До $25 000 по договору SAFE от Astana Hub Ventures."
+  how_en: "Kazakhstan startups already accepted into top international accelerators. Rolling applications."
+  how_ru: "Казахстанские стартапы, уже прошедшие в ведущие международные акселераторы. Приём заявок постоянно."
+  no_card: true
+  checked: 2026-12
+
+# ---------- Big lists to dig deeper ----------
+- name: "free-for.dev"
+  url: https://free-for.dev
+  category: lists
+  audience: [devs, students, startups]
+  value_en: "Huge community list of SaaS and cloud services with free tiers."
+  value_ru: "Огромный список сервисов и облаков с бесплатными тарифами."
+  how_en: "Open and search."
+  how_ru: "Открой и ищи."
+  no_card: true
+  checked: 2026-12
+- name: "Free LLM API resources"
+  url: https://github.com/cheahjs/free-llm-api-resources
+  category: lists
+  audience: [devs, students]
+  value_en: "Up-to-date list of free LLM APIs with limits."
+  value_ru: "Актуальный список бесплатных LLM API с лимитами."
+  how_en: "Open and pick a provider."
+  how_ru: "Открой и выбери провайдера."
+  no_card: true
+  checked: 2026-12

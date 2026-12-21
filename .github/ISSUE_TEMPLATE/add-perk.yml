@@ -1,0 +1,65 @@
+name: Add free credits / perk
+description: A free tier, credit program or student/startup perk that costs $0 to claim.
+title: "[Perk] "
+labels: ["perk"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only official programs that cost $0 to claim. No referral links or resellers.
+        Prefer to edit [`library/perks.yml`](https://github.com/muhamed-kanapiya/zerohack-kit/blob/main/library/perks.yml) directly in a PR? Even better.
+  - type: input
+    id: name
+    attributes:
+      label: Program name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official link
+      description: The page where people claim it.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Free AI API
+        - AI tools / student pack
+        - Cloud
+        - Hosting
+        - Database
+        - Design
+        - Productivity
+        - Startup program
+        - Kazakhstan / Central Asia
+        - Other region
+    validations:
+      required: true
+  - type: checkboxes
+    id: audience
+    attributes:
+      label: Who can get it
+      options:
+        - label: Any developer
+        - label: Students
+        - label: Startups
+  - type: input
+    id: value
+    attributes:
+      label: What you get
+      placeholder: "$100 credits for 12 months"
+    validations:
+      required: true
+  - type: input
+    id: how
+    attributes:
+      label: Requirements / how to claim
+      placeholder: "Verify with school email, no card"
+  - type: dropdown
+    id: card
+    attributes:
+      label: Works without a bank card?
+      options: ["Yes", "No", "Not sure"]

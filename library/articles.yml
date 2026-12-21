@@ -1,0 +1,651 @@
+# Article bank for hackathon participants.
+# Fields:
+#   title      article title (original language)
+#   url        link to the original
+#   source     site or author
+#   lang       en | ru
+#   type       guide | pitch | judging | team | ideas | submission | beginners | story | case | results | ai
+#   stage      before | during | after | any   (when it helps most)
+#   year       optional, year of publication
+#   summary_en / summary_ru   one line in your own words, no copy-paste
+#
+# Add yours: https://github.com/muhamed-kanapiya/zerohack-kit/issues/new?template=add-article.yml
+
+# ---------- How to win: general guides ----------
+- title: "How to Win a Hackathon: Notes From the Judging Table"
+  url: https://blog.jetbrains.com/ai/2026/06/how-to-win-a-hackathon-notes-from-the-judging-table/
+  source: "JetBrains AI Blog"
+  lang: en
+  type: judging
+  stage: before
+  year: 2026
+  summary_en: "Judges of the JetBrains x Codex hackathon on why a clear demo beats a complex project."
+  summary_ru: "Судьи хакатона JetBrains x Codex о том, почему понятное демо побеждает сложный проект."
+- title: "10 tips to win a hackathon"
+  url: https://www.hackerearth.com/blog/community/10-tips-win-hackathon
+  source: "HackerEarth"
+  lang: en
+  type: guide
+  stage: before
+  summary_en: "A compact checklist from planning and templates to a focused MVP and presentation time."
+  summary_ru: "Короткий чек-лист: подготовка, шаблоны, узкий MVP и время на презентацию."
+- title: "Tips for winning hackathons"
+  url: https://learn.microsoft.com/en-us/archive/blogs/matt-harrington/tips-for-winning-hackathons
+  source: "Matt Harrington, Microsoft"
+  lang: en
+  type: guide
+  stage: before
+  summary_en: "An organizer of many hackathons lists what contestants should do, starting with the rules."
+  summary_ru: "Организатор множества хакатонов перечисляет, что делать участникам, начиная с чтения правил."
+- title: "How to Win a Hackathon: a sponsor’s perspective"
+  url: https://dev.to/cloudinary/how-to-win-a-hackathon-1377
+  source: "Jen Looper, Cloudinary (DEV)"
+  lang: en
+  type: guide
+  stage: before
+  summary_en: "What sponsors notice: problem, solution, impact, and a backup recording of your demo."
+  summary_ru: "Что замечают спонсоры: проблема, решение, эффект и запасная запись демо."
+- title: "How to build winning projects at hackathons"
+  url: https://dev.to/immattdavison/how-to-build-winning-projects-at-hackathons-50fl
+  source: "Matt Davison (DEV)"
+  lang: en
+  type: guide
+  stage: during
+  summary_en: "A frequent winner on fitting the theme, being original and writing a readable Devpost page."
+  summary_ru: "Частый победитель о попадании в тему, оригинальности и читаемой странице на Devpost."
+- title: "6 Brilliant tips to win more Hackathons"
+  url: https://dev.to/taikai/6-brilliant-tips-to-win-more-hackathons-5mb
+  source: "TAIKAI (DEV)"
+  lang: en
+  type: guide
+  stage: before
+  summary_en: "Types of hackathons and six habits of teams that win again and again."
+  summary_ru: "Виды хакатонов и шесть привычек команд, которые выигрывают снова и снова."
+- title: "How to Win a Hackathon Before It Even Starts"
+  url: https://www.agora.io/en/blog/how-to-win-a-hackathon-before-it-even-starts/
+  source: "Agora"
+  lang: en
+  type: ideas
+  stage: before
+  summary_en: "Think like a judge, study the prompt and the sponsor’s tutorials before you write code."
+  summary_ru: "Думай как судья: разбери задание и туториалы спонсора до того, как писать код."
+- title: "Tips on how to Win an Online Hackathon on Devpost"
+  url: https://medium.com/developer-circles-lusaka/tips-on-how-to-win-an-online-hackathon-on-devpost-c548027e0eae
+  source: "Developer Circles Lusaka (Medium)"
+  lang: en
+  type: guide
+  stage: before
+  summary_en: "Lessons from 17 online hackathons and 4 wins, from reading rules to uploading the video early."
+  summary_ru: "Выводы после 17 онлайн-хакатонов и 4 побед: от правил до ранней загрузки видео."
+- title: "How to Win a Hackathon: Do’s and Don’ts"
+  url: https://levelup.gitconnected.com/how-to-win-a-hackathon-ee740c6d47db
+  source: "Michal Davidson (Level Up Coding)"
+  lang: en
+  type: pitch
+  stage: during
+  summary_en: "A mentor and judge on scoping an AI proof of concept and preparing the pitch early."
+  summary_ru: "Ментор и судья о том, как сузить AI-прототип и готовить питч заранее."
+- title: "A simple checklist to help you win (or have fun) at hackathons"
+  url: https://medium.freecodecamp.org/a-simple-checklist-to-help-you-win-or-have-fun-at-hackathons-98030be1a6c8
+  source: "Palash Taneja (freeCodeCamp)"
+  lang: en
+  type: guide
+  stage: before
+  summary_en: "A step-by-step checklist, plus a tip to browse past Devpost projects for inspiration."
+  summary_ru: "Пошаговый чек-лист и совет смотреть прошлые проекты на Devpost для вдохновения."
+- title: "A Hacker’s Guide to Winning Hackathons"
+  url: https://medium.com/syntechx/a-hackers-guide-to-winning-316daa1b8d63
+  source: "SyntechX (Medium)"
+  lang: en
+  type: guide
+  stage: before
+  summary_en: "Strategies from wins in California and India, starting with how to build the team."
+  summary_ru: "Стратегии после побед в Калифорнии и Индии, начиная со сборки команды."
+- title: "How to win a hackathon"
+  url: https://dev.to/mcongrove/how-to-win-a-hackathon-3cp6
+  source: "Matthew Congrove (DEV)"
+  lang: en
+  type: team
+  stage: before
+  summary_en: "Why team selection matters most, with an honest discussion in the comments."
+  summary_ru: "Почему выбор команды важнее всего, и честная дискуссия в комментариях."
+
+# ---------- Judging ----------
+- title: "What Hackathon Judges Look For"
+  url: https://bird.com/blog/present-project-hackathon-judges
+  source: "Bird"
+  lang: en
+  type: judging
+  stage: during
+  summary_en: "Don’t sell, explain what you built and why you built it that way."
+  summary_ru: "Не продавай, а объясняй, что ты сделал и почему именно так."
+- title: "What Judges Actually Score: Notes From a Year of Hackathon Judging"
+  url: https://dev.to/kurbaitaev/what-judges-actually-score-notes-from-a-year-of-hackathon-judging-3p4l
+  source: "Magomed Kurbaitaev (DEV)"
+  lang: en
+  type: judging
+  stage: before
+  summary_en: "A judge’s view after a year of scoring projects."
+  summary_ru: "Взгляд судьи после года оценки проектов."
+- title: "Hackathon Judge Spotlight"
+  url: https://bolt.new/blog/hackathon-judge-spotlight
+  source: "Bolt"
+  lang: en
+  type: judging
+  stage: before
+  summary_en: "Two judges on clarity of purpose, originality and taste in design."
+  summary_ru: "Два судьи о ясной цели, оригинальности и вкусе в дизайне."
+- title: "Judging criteria (Devfolio guide)"
+  url: https://guide.devfolio.co/docs/guide/participating-in-hackathons/judging-1
+  source: "Devfolio"
+  lang: en
+  type: judging
+  stage: before
+  summary_en: "Typical criteria on Devfolio hackathons and tips for the demo video."
+  summary_ru: "Типичные критерии на хакатонах Devfolio и советы по демо-видео."
+- title: "Hackathon Survival Guide: What Actually Matters"
+  url: https://dev.to/momen_hq/hackathon-survival-guide-what-actually-matters-3hme
+  source: "Momen (DEV)"
+  lang: en
+  type: judging
+  stage: before
+  year: 2026
+  summary_en: "A real 100-point rubric and how no-code and AI tools change hackathons."
+  summary_ru: "Реальная шкала на 100 баллов и как no-code и ИИ меняют хакатоны."
+
+# ---------- Pitch and demo ----------
+- title: "Deliver a winning pitch at hackathons"
+  url: https://developer.salesforce.com/blogs/2014/07/deliver-winning-pitch-hackathons
+  source: "Salesforce Developers"
+  lang: en
+  type: pitch
+  stage: during
+  year: 2014
+  summary_en: "Split roles into speaker and demo driver, and spend more time rehearsing."
+  summary_ru: "Раздели роли на спикера и того, кто ведёт демо, и больше репетируй."
+- title: "10 Hackathon Demo Tips From Behind the Scenes"
+  url: https://angelhack.com/blog/10-tips-to-help-you-rock-your-next-hackathon-demo/
+  source: "AngelHack"
+  lang: en
+  type: pitch
+  stage: during
+  year: 2026
+  summary_en: "The structure of a 3-minute demo and a demo-day checklist from an organizer of 500+ events."
+  summary_ru: "Структура 3-минутного демо и чек-лист от организатора 500+ событий."
+- title: "How to present at a hack day"
+  url: https://shkspr.mobi/blog/?p=32308
+  source: "Terence Eden"
+  lang: en
+  type: pitch
+  stage: during
+  summary_en: "180 seconds: show the thing, rehearse standing up, plan for a broken demo."
+  summary_ru: "180 секунд: показывай продукт, репетируй стоя, готовь план на случай поломки."
+- title: "How to Give a Killer Pitch or Hackathon Demo"
+  url: https://gist.github.com/dabit3/caef5eee4753dd7d23767bc31e70da28
+  source: "Nader Dabit (GitHub Gist)"
+  lang: en
+  type: pitch
+  stage: during
+  summary_en: "A timed structure for demo-day pitches with links to strong examples."
+  summary_ru: "Структура питча по секундам и ссылки на сильные примеры."
+- title: "The 3-Minute Pitch: How to Win a Hackathon (and Any Room)"
+  url: https://musichackspace.org/blog/hackathon-presentation-tips
+  source: "Music Hackspace"
+  lang: en
+  type: pitch
+  stage: during
+  year: 2026
+  summary_en: "Keep it light and memorable, explain briefly, then let the demo be the hero."
+  summary_ru: "Держи лёгкий тон, коротко объясни и дай демо стать главным героем."
+- title: "Pitch your hackathon product in 3 minutes and conquer the jury"
+  url: https://medium.com/next-media-accelerator/pitch-your-hackathon-product-in-3-minutes-and-conquer-the-jury-9f86bfbdba6f
+  source: "next media accelerator (Medium)"
+  lang: en
+  type: pitch
+  stage: during
+  summary_en: "Practical pitching tips from an accelerator that runs media hackathons."
+  summary_ru: "Практичные советы по питчу от акселератора, который проводит медиа-хакатоны."
+- title: "Creating A 5-Minute Kickass Hackathon Pitch"
+  url: https://medium.com/circleslife/creating-a-5-minute-kickass-hackathon-pitch-17cdcb42c3bc
+  source: "Circles.Life (Medium)"
+  lang: en
+  type: pitch
+  stage: during
+  year: 2019
+  summary_en: "A slide-by-slide plan for a 5-minute pitch with timing for each part."
+  summary_ru: "План 5-минутного питча по слайдам с таймингом каждой части."
+- title: "8 Tips to a Successful Hackathon Demo and Presentation"
+  url: https://medium.com/@hackupstate/8-tips-to-a-successful-hackathon-demo-and-presentation-4d1ae83415ad
+  source: "Hack Upstate (Medium)"
+  lang: en
+  type: pitch
+  stage: during
+  year: 2016
+  summary_en: "Organizers share how to pick a presenter and keep the demo simple."
+  summary_ru: "Организаторы о том, как выбрать спикера и не усложнять демо."
+
+# ---------- Submission, README and video ----------
+- title: "How to make your Devpost submissions not suck"
+  url: https://dev.to/jacklynbiggin/how-to-make-your-devpost-submissions-not-suck-37i0
+  source: "Jacklyn Biggin (DEV)"
+  lang: en
+  type: submission
+  stage: during
+  summary_en: "Keep Devpost’s headings, write to the criteria and start the video early."
+  summary_ru: "Оставь заголовки Devpost, пиши под критерии и начинай видео заранее."
+- title: "What Does a Good Hackathon Submission Look Like?"
+  url: https://dev.to/dorahacks/what-does-a-good-hackathon-submission-look-like-5398
+  source: "DoraHacks (DEV)"
+  lang: en
+  type: submission
+  stage: during
+  summary_en: "Judges only see what you submit, so test every link and asset before the deadline."
+  summary_ru: "Судьи видят только то, что ты сдал, так что проверь все ссылки до дедлайна."
+- title: "How to win Shipaton part 4: pitching your app"
+  url: https://www.revenuecat.com/blog/engineering/how-to-win-shipaton-part-4-pitching-your-app
+  source: "RevenueCat"
+  lang: en
+  type: submission
+  stage: during
+  year: 2025
+  summary_en: "Turn your Devpost page and 3-minute video into one story judges remember."
+  summary_ru: "Как превратить страницу на Devpost и 3-минутное видео в историю, которую запомнят."
+- title: "Perfecting Your Hackathon Submission: Key Insights from the Colosseum Workshop"
+  url: https://blog.colosseum.com/perfecting-your-hackathon-submission/
+  source: "Colosseum (Solana)"
+  lang: en
+  type: submission
+  stage: during
+  summary_en: "Pitch video vs technical demo video, validation tips and common mistakes."
+  summary_ru: "Питч-видео против технического демо, советы по валидации и частые ошибки."
+- title: "Blockchain Hackathon Tips for Building a Winning Submission"
+  url: https://chain.link/blog/blockchain-hackathon-tips
+  source: "Chainlink"
+  lang: en
+  type: submission
+  stage: during
+  year: 2021
+  summary_en: "Submit no matter what, polish the UI and record a video that proves it works."
+  summary_ru: "Сдавай в любом случае, доведи интерфейс и запиши видео, которое доказывает, что всё работает."
+- title: "ElevenLabs hackathon guide"
+  url: https://hacks.elevenlabs.io/guide
+  source: "ElevenLabs"
+  lang: en
+  type: submission
+  stage: during
+  summary_en: "How to make a demo video with a hook in the first seconds and clean audio."
+  summary_ru: "Как сделать демо-видео с цепляющим началом и чистым звуком."
+
+# ---------- Team ----------
+- title: "How to Build a Hackathon Team: Roles, Size, and Where to Find Teammates"
+  url: https://angelhack.com/blog/how-to-build-your-hackathon-dream-team/
+  source: "AngelHack"
+  lang: en
+  type: team
+  stage: before
+  year: 2026
+  summary_en: "Four roles to cover first, the right team size and where solo hackers find a team."
+  summary_ru: "Четыре роли, которые нужны в первую очередь, размер команды и где найти команду одному."
+- title: "How to form a winning team for hackathons"
+  url: https://www.hackerearth.com/blog/developers/form-winning-team-hackathons
+  source: "HackerEarth"
+  lang: en
+  type: team
+  stage: before
+  summary_en: "Start looking early, seek diverse skills and split roles by strengths."
+  summary_ru: "Начни искать заранее, собирай разные навыки и дели роли по сильным сторонам."
+- title: "4 Ways to Find a Team at a Hackathon"
+  url: https://medium.com/techtogether/5-ways-to-conquer-your-fears-of-finding-a-team-at-a-hackathon-5e14525ceda3
+  source: "TechTogether (Medium)"
+  lang: en
+  type: team
+  stage: before
+  summary_en: "For shy and introverted hackers, with a message template for the team-formation channel."
+  summary_ru: "Для стеснительных и интровертов, с шаблоном сообщения для канала поиска команды."
+- title: "5 quick tips for building a winning hackathon team"
+  url: https://eventornado.com/blog/how-to-form-a-winning-team-for-hackathons
+  source: "Eventornado"
+  lang: en
+  type: team
+  stage: before
+  summary_en: "Search early, mix backgrounds, assign roles and try a practice run together."
+  summary_ru: "Ищи заранее, смешивай бэкграунды, распредели роли и проведи тренировку вместе."
+
+# ---------- Ideas ----------
+- title: "How to Pick the Right Hackathon Project Ideas"
+  url: https://angelhack.com/blog/how-to-pick-the-hackathon-project-ideas/
+  source: "AngelHack"
+  lang: en
+  type: ideas
+  stage: before
+  year: 2026
+  summary_en: "A four-step method to commit to an idea within the first hour."
+  summary_ru: "Метод из четырёх шагов, чтобы выбрать идею за первый час."
+- title: "31 hackathon ideas for your next marathon coding event"
+  url: https://developer.vonage.com/en/blog/31-hackathon-ideas-for-your-next-marathon-coding-event/
+  source: "Vonage"
+  lang: en
+  type: ideas
+  stage: before
+  summary_en: "A long list of ideas to break the blank page."
+  summary_ru: "Длинный список идей, чтобы не сидеть перед пустым листом."
+- title: "Ideation: how to come up with an idea"
+  url: https://uhsg.freetailhackers.com/ideation.html
+  source: "Freetail Hackers (UT Austin)"
+  lang: en
+  type: ideas
+  stage: before
+  summary_en: "Your idea doesn’t have to be perfect. Pick one and build."
+  summary_ru: "Идея не обязана быть идеальной. Выбери одну и делай."
+
+# ---------- First hackathon ----------
+- title: "Hackathon 101: 5 simple tips for beginners"
+  url: https://blog.streamlit.io/hackathon-101-5-simple-tips-for-beginners
+  source: "Streamlit"
+  lang: en
+  type: beginners
+  stage: before
+  summary_en: "Five simple tips and a personal story for your first hackathon."
+  summary_ru: "Пять простых советов и личная история для первого хакатона."
+- title: "I entered a hackathon with 13 days of coding experience. Here is what I learnt."
+  url: https://www.freecodecamp.org/news/i-entered-a-hackathon-with-13-days-of-coding-experience-here-is-what-i-learnt-5538d73ee7ce/
+  source: "Marlo Asis (freeCodeCamp)"
+  lang: en
+  type: beginners
+  stage: any
+  summary_en: "Proof that you can join with almost no experience and still learn a lot."
+  summary_ru: "Доказательство, что можно прийти почти без опыта и многому научиться."
+- title: "POV: attending your first hackathon with 0 coding experience"
+  url: https://medium.com/nwplusubc/pov-attending-your-first-hackathon-with-0-coding-experience-1358f82bbc43
+  source: "nwPlus (Medium)"
+  lang: en
+  type: beginners
+  stage: any
+  year: 2023
+  summary_en: "A non-coder joins a beginner hackathon and builds a Figma prototype."
+  summary_ru: "Человек без кода приходит на хакатон для новичков и делает прототип в Figma."
+- title: "Ultimate Hackathon Guide for Beginners"
+  url: https://taikai.network/blog/hackathon-beginners-guide
+  source: "TAIKAI"
+  lang: en
+  type: beginners
+  stage: before
+  summary_en: "The basics, preparation, the event itself and the benefits, with a free Notion planner."
+  summary_ru: "Основы, подготовка, сам хакатон и польза, плюс бесплатный планер в Notion."
+- title: "The Hackathon Handbook for First-Timers"
+  url: https://medium.com/acmucsd/the-hackathon-handbook-85dfc3dd6b4d
+  source: "ACM at UCSD (Medium)"
+  lang: en
+  type: beginners
+  stage: before
+  summary_en: "How to survive 36 hours of caffeine, bugs and creativity."
+  summary_ru: "Как пережить 36 часов кофеина, багов и творчества."
+- title: "The ultimate hackathon packing guide for first-time hackers"
+  url: https://news.mlh.io/the-ultimate-hackathon-packing-guide-for-first-time-hackers-12-12-2022
+  source: "MLH"
+  lang: en
+  type: beginners
+  stage: before
+  year: 2022
+  summary_en: "What to bring to an in-person hackathon, from someone who attended 35 of them."
+  summary_ru: "Что взять на офлайн-хакатон, от человека, побывавшего на 35."
+- title: "The Spirit of Hackathons"
+  url: https://medium.com/tfogo/the-spirit-of-hackathons-a0d81a65060a
+  source: "Tim Fogarty (Medium)"
+  lang: en
+  type: beginners
+  stage: any
+  summary_en: "Learn, build, share. Why most people come to learn and have fun, not only to win."
+  summary_ru: "Учись, делай, делись. Почему большинство приходят учиться и отдыхать, а не только побеждать."
+- title: "Your First Hackathon"
+  url: https://medium.com/techatucla/your-first-hackathon-acm-hack-835bc1c50557
+  source: "ACM Hack at UCLA (Medium)"
+  lang: en
+  type: beginners
+  stage: any
+  summary_en: "Six students describe what they actually did at their first hackathon."
+  summary_ru: "Шесть студентов рассказывают, что они реально делали на первом хакатоне."
+
+# ---------- Stories and lessons ----------
+- title: "How we won our first 24-hour hackathon"
+  url: https://dev.to/jackie/how-we-won-our-first-24-hour-hackathon-1jko
+  source: "Jackie Luc (DEV)"
+  lang: en
+  type: story
+  stage: any
+  year: 2018
+  summary_en: "First place out of 23 teams at CalgaryHacks and what made it work."
+  summary_ru: "Первое место из 23 команд на CalgaryHacks и что сработало."
+- title: "Ten Lessons Learned From My First Healthcare Hackathon"
+  url: https://medium.com/subjectively/10-lessons-from-attending-and-winning-my-first-hackathon-dc8c31a8f0d8
+  source: "Jason Yang (Medium)"
+  lang: en
+  type: story
+  stage: any
+  year: 2020
+  summary_en: "Ten lessons from winning at the MIT COVID-19 Challenge, including talking to users."
+  summary_ru: "Десять уроков после победы на MIT COVID-19 Challenge, включая общение с пользователями."
+- title: "How I won the hackathon"
+  url: https://www.freecodecamp.org/news/how-i-won-the-hackathon
+  source: "Moshe Siegel (freeCodeCamp)"
+  lang: en
+  type: story
+  stage: before
+  summary_en: "Finding a real problem inside a company by asking questions, sales-style."
+  summary_ru: "Как найти реальную проблему в компании, задавая вопросы, как продажник."
+- title: "Things I Learned by Participating in GenAI Hackathons Over the Past 6 Months"
+  url: https://towardsdatascience.com/things-i-learnt-by-participating-in-genai-hackathons-over-the-past-6-months/
+  source: "Towards Data Science"
+  lang: en
+  type: ai
+  stage: before
+  summary_en: "Spend most of the time validating the idea so the build is short, and keep it simple."
+  summary_ru: "Больше времени на проверку идеи, тогда сборка будет короткой. И не усложняй."
+- title: "How to Join and Win Hackathons with AI"
+  url: https://towardsdatascience.com/how-to-join-and-win-hackathons-with-ai-ec055e2b5482/
+  source: "Towards Data Science"
+  lang: en
+  type: ai
+  stage: before
+  summary_en: "A personal story of winning at a high rate and five tips, starting with a devoted team."
+  summary_ru: "Личная история частых побед и пять советов, начиная с надёжной команды."
+- title: "5 lessons I learnt during an AI hackathon"
+  url: https://medium.com/john-lewis-software-engineering/5-lessons-i-learnt-during-an-ai-hackathon-36b9ded0f541
+  source: "John Lewis Partnership (Medium)"
+  lang: en
+  type: ai
+  stage: any
+  summary_en: "A quality engineer on building and testing an AI product in a hackathon team."
+  summary_ru: "Инженер по качеству о том, как делать и тестировать AI-продукт в команде на хакатоне."
+- title: "AWS Bedrock 101: Win Your Next Hackathon"
+  url: https://builder.aws.com/content/3GY1OrX6aNUr4Zsom16riBIJmOk/aws-bedrock-win-your-next-hackathon
+  source: "AWS Builder Center"
+  lang: en
+  type: ai
+  stage: during
+  summary_en: "One AI feature, an ugly end-to-end version first, and request model access early."
+  summary_ru: "Одна AI-функция, сначала грубая сквозная версия, и запроси доступ к модели заранее."
+- title: "How I built KinConnect to win $2000 of Fireworks.ai"
+  url: https://mlops.community/blog/how-i-built-kinconnect-to-win-2000dollar-of-fireworksai
+  source: "MLOps Community"
+  lang: en
+  type: ai
+  stage: any
+  year: 2024
+  summary_en: "A low-code LLM recommender built in a few hours by splitting the work into small parts."
+  summary_ru: "Low-code рекомендатель на LLM за несколько часов, работа разбита на маленькие части."
+- title: "From hackathon to CTO in 3 years"
+  url: https://www.freecodecamp.org/news/from-hackathon-to-cto-in-3-years/
+  source: "freeCodeCamp"
+  lang: en
+  type: story
+  stage: after
+  summary_en: "How hackathons turned into a career, step by step."
+  summary_ru: "Как хакатоны превратились в карьеру, шаг за шагом."
+
+# ---------- Cases: from hackathon to startup ----------
+- title: "Inception: A Hackday Dream (The Story Of GroupMe)"
+  url: https://techcrunch.com/2010/08/26/inception-a-hackday-dream-the-story-of-groupme
+  source: "TechCrunch"
+  lang: en
+  type: case
+  stage: after
+  year: 2010
+  summary_en: "GroupMe was born at the TechCrunch Disrupt Hackathon and later sold to Skype."
+  summary_ru: "GroupMe родился на хакатоне TechCrunch Disrupt и позже был продан Skype."
+- title: "6 hackathon ideas that turned into million-dollar startups"
+  url: https://www.hackerearth.com/blog/developers/6-hackathon-ideas-turned-million-dollar-startups/
+  source: "HackerEarth"
+  lang: en
+  type: case
+  stage: after
+  summary_en: "Carousell, GroupMe, EasyTaxi and others that started at hackathons."
+  summary_ru: "Carousell, GroupMe, EasyTaxi и другие проекты, которые начались на хакатонах."
+
+# ---------- Past hackathons and results ----------
+- title: "Meet the winners of our Built with Opus 4.6 Claude Code hackathon"
+  url: https://claude.com/blog/meet-the-winners-of-our-built-with-opus-4-6-claude-code-hackathon
+  source: "Anthropic"
+  lang: en
+  type: results
+  stage: any
+  year: 2026
+  summary_en: "A one-week virtual hackathon where four of five winners were not professional developers."
+  summary_ru: "Недельный онлайн-хакатон, где четверо из пяти победителей не были профессиональными разработчиками."
+- title: "Meet the winners of our Claude Opus 4.8 Build Day hackathon"
+  url: https://claude.com/blog/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon
+  source: "Anthropic"
+  lang: en
+  type: results
+  stage: any
+  year: 2026
+  summary_en: "Three winning teams from a 12-hour hackathon in San Francisco and how they built."
+  summary_ru: "Три команды-победителя 12-часового хакатона в Сан-Франциско и как они работали."
+- title: "Gemini API Developer Competition winners"
+  url: https://ai.google.dev/competition
+  source: "Google"
+  lang: en
+  type: results
+  stage: any
+  year: 2024
+  summary_en: "Winners across categories with videos, a good gallery of strong AI demos."
+  summary_ru: "Победители по категориям с видео, хорошая подборка сильных AI-демо."
+- title: "Определены победители крупнейшего AI-хакатона в мире HackAlem AI"
+  url: https://astanahub.com/ru/article/opredeleny-pobediteli-krupneishego-ai-khakatona-v-mire-hackalem-ai
+  source: "Astana Hub"
+  lang: ru
+  type: results
+  stage: any
+  year: 2026
+  summary_en: "Results of HackAlem AI in Astana with 10 tracks and a $200K prize pool."
+  summary_ru: "Итоги HackAlem AI в Астане: 10 треков и призовой фонд $200 тысяч."
+- title: "В Казахстане определили победителей крупнейшего мультилокационного хакатона Decentrathon 6.0"
+  url: https://astanahub.com/ru/article/v-kazakhstane-opredelili-pobeditelei-krupneishego-multilokatsionnogo-khakatona-decentrathon-6-0
+  source: "Astana Hub"
+  lang: ru
+  type: results
+  stage: any
+  year: 2026
+  summary_en: "Decentrathon 6.0 across Kazakhstan regions, 54 winning teams."
+  summary_ru: "Decentrathon 6.0 в регионах Казахстана, 54 команды-победителя."
+- title: "Qostanai AgroTech Hackathon — 40 teams, 8 finalists"
+  url: https://astanahub.com/en/blog/qostanai-agrotech-hackathon-40-komand-8-finalistov-i-dva-resheniia-dlia-dalneishego-razvitiia
+  source: "Astana Hub"
+  lang: en
+  type: results
+  stage: any
+  year: 2026
+  summary_en: "An industry hackathon with real agribusiness cases and a demo day."
+  summary_ru: "Отраслевой хакатон с реальными кейсами агробизнеса и демо-днём."
+- title: "Казахстанские школьники выиграли $10 000 на хакатоне из 100 команд"
+  url: https://digitalbusiness.kz/2026-05-27/kazahstanskie-shkolniki-viigrali-10-000-na-hakatone-iz-100-komand-i-uzhe-prodayut-produkt-buhgalterskim-kompaniyam/
+  source: "Digital Business"
+  lang: ru
+  type: story
+  stage: any
+  year: 2026
+  summary_en: "High school students won Alem Plus Hackathon by finding a real client during the event."
+  summary_ru: "Школьники выиграли Alem Plus Hackathon, найдя реального клиента прямо во время хакатона."
+- title: "Молодой казахстанец участвовал в 11 хакатонах за год. Последний принёс ему победу и работу мечты"
+  url: https://digitalbusiness.kz/2026-10-28/molodoy-kazahstanets-uchastvoval-v-11-hakatonah-za-god-posledniy-prines-emu-pobedu-i-rabotu-mechti/
+  source: "Digital Business"
+  lang: ru
+  type: story
+  stage: after
+  year: 2026
+  summary_en: "Eleven hackathons in a year, a win out of 270 teams and a job offer after it."
+  summary_ru: "11 хакатонов за год, победа среди 270 команд и оффер после неё."
+
+# ---------- In Russian ----------
+- title: "Питчить и кодить: как выиграть хакатон"
+  url: https://habr.com/ru/post/651695
+  source: "Цифровой прорыв (Хабр)"
+  lang: ru
+  type: team
+  stage: before
+  summary_en: "Which teams win and how to assemble one, with two expert opinions."
+  summary_ru: "Какие команды побеждают, как такую собрать и как не надо, плюс мнения экспертов."
+- title: "Как победить на хакатоне — советы тех, кто участвовал и судил"
+  url: https://habr.com/post/431406
+  source: "Хабр"
+  lang: ru
+  type: judging
+  stage: before
+  summary_en: "Developers who both competed and judged share how to win if you came anyway."
+  summary_ru: "Разработчики, которые и участвовали, и судили, о том, как победить, раз уж пришёл."
+- title: "Хакатоны — всё, что я о них знаю (7 хакатонов, один раз в жюри)"
+  url: https://habr.com/ru/post/488092
+  source: "Хабр"
+  lang: ru
+  type: guide
+  stage: before
+  summary_en: "A .NET developer after 7 hackathons (once as a judge) shares the most useful tips."
+  summary_ru: ".NET-разработчик после 7 хакатонов (один раз в жюри) делится главными советами."
+- title: "Как выиграть хакатон втроём"
+  url: https://habr.com/ru/post/473442
+  source: "Цифровой прорыв (Хабр)"
+  lang: ru
+  type: team
+  stage: before
+  summary_en: "Three small teams that won national finals explain their strategy."
+  summary_ru: "Три маленькие команды, победившие в финале, рассказывают о своей стратегии."
+- title: "План на хакатон и проработка задачи"
+  url: https://habr.com/ru/post/664058
+  source: "Заяц по ХаХатонам (Хабр)"
+  lang: ru
+  type: guide
+  stage: during
+  summary_en: "How to plan the hackathon and break down the task."
+  summary_ru: "Как составить план на хакатон и разобрать задачу."
+- title: "Мой первый трёхдневный очный хакатон"
+  url: https://habr.com/ru/post/693256
+  source: "Хабр"
+  lang: ru
+  type: beginners
+  stage: any
+  summary_en: "A third-year student on her first in-person hackathon, team and schedule."
+  summary_ru: "Студентка третьего курса о первом очном хакатоне, команде и расписании."
+- title: "Как успеть всё на хакатоне"
+  url: https://habr.com/en/posts/815403
+  source: "Хабр"
+  lang: ru
+  type: beginners
+  stage: during
+  summary_en: "Fresh impressions and tips right after a first hackathon."
+  summary_ru: "Свежие впечатления и советы сразу после первого хакатона."
+- title: "Как проходят хакатоны и чем они полезны разработчикам"
+  url: https://t-j.ru/hackathon-basics/
+  source: "Т—Ж"
+  lang: ru
+  type: beginners
+  stage: before
+  summary_en: "How hackathons work, how to build a team and come up with a strong solution."
+  summary_ru: "Как устроены хакатоны, как собрать команду и придумать сильное решение."
+- title: "«На хакатоне очень трудно писать код»"
+  url: https://vc.ru/flood/31165-na-hakatone-ochen-trudno-pisat-kod
+  source: "Туту.ру (vc.ru)"
+  lang: ru
+  type: story
+  stage: any
+  summary_en: "A product team’s first hackathon: where to find events and what it gives a company."
+  summary_ru: "Первый хакатон продуктовой команды: где искать события и что это даёт компании."
