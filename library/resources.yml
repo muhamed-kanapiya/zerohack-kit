@@ -26,7 +26,7 @@
   description_en: One API for many models, including free ones.
   description_ru: Один API для многих моделей, включая бесплатные.
 - name: GitHub Models
-  url: https://github.com/marketplace/models
+  url: https://docs.github.com/en/github-models
   category: Free AI
   no_card: true
   description_en: Try popular models for free with your GitHub account.

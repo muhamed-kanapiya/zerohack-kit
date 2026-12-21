@@ -22,7 +22,7 @@
   summary_en: "Judges of the JetBrains x Codex hackathon on why a clear demo beats a complex project."
   summary_ru: "Судьи хакатона JetBrains x Codex о том, почему понятное демо побеждает сложный проект."
 - title: "10 tips to win a hackathon"
-  url: https://www.hackerearth.com/blog/community/10-tips-win-hackathon
+  url: https://www.hackerearth.com/blog/10-tips-win-hackathon
   source: "HackerEarth"
   lang: en
   type: guide
@@ -61,14 +61,6 @@
   stage: before
   summary_en: "Types of hackathons and six habits of teams that win again and again."
   summary_ru: "Виды хакатонов и шесть привычек команд, которые выигрывают снова и снова."
-- title: "How to Win a Hackathon Before It Even Starts"
-  url: https://www.agora.io/en/blog/how-to-win-a-hackathon-before-it-even-starts/
-  source: "Agora"
-  lang: en
-  type: ideas
-  stage: before
-  summary_en: "Think like a judge, study the prompt and the sponsor’s tutorials before you write code."
-  summary_ru: "Думай как судья: разбери задание и туториалы спонсора до того, как писать код."
 - title: "Tips on how to Win an Online Hackathon on Devpost"
   url: https://medium.com/developer-circles-lusaka/tips-on-how-to-win-an-online-hackathon-on-devpost-c548027e0eae
   source: "Developer Circles Lusaka (Medium)"
@@ -287,7 +279,7 @@
   summary_en: "Four roles to cover first, the right team size and where solo hackers find a team."
   summary_ru: "Четыре роли, которые нужны в первую очередь, размер команды и где найти команду одному."
 - title: "How to form a winning team for hackathons"
-  url: https://www.hackerearth.com/blog/developers/form-winning-team-hackathons
+  url: https://www.hackerearth.com/blog/form-winning-team-hackathons
   source: "HackerEarth"
   lang: en
   type: team
@@ -466,7 +458,7 @@
   summary_en: "One AI feature, an ugly end-to-end version first, and request model access early."
   summary_ru: "Одна AI-функция, сначала грубая сквозная версия, и запроси доступ к модели заранее."
 - title: "How I built KinConnect to win $2000 of Fireworks.ai"
-  url: https://mlops.community/blog/how-i-built-kinconnect-to-win-2000dollar-of-fireworksai
+  url: https://home.mlops.community/public/blogs/how-i-built-kinconnect-to-win-2000dollar-of-fireworksai
   source: "MLOps Community"
   lang: en
   type: ai
@@ -493,14 +485,14 @@
   year: 2010
   summary_en: "GroupMe was born at the TechCrunch Disrupt Hackathon and later sold to Skype."
   summary_ru: "GroupMe родился на хакатоне TechCrunch Disrupt и позже был продан Skype."
-- title: "6 hackathon ideas that turned into million-dollar startups"
-  url: https://www.hackerearth.com/blog/developers/6-hackathon-ideas-turned-million-dollar-startups/
-  source: "HackerEarth"
+- title: "Borne Out Of Hackathons"
+  url: https://analyticsindiamag.com/ai-trends/borne-out-of-hackathons
+  source: "Analytics India Magazine"
   lang: en
   type: case
   stage: after
-  summary_en: "Carousell, GroupMe, EasyTaxi and others that started at hackathons."
-  summary_ru: "Carousell, GroupMe, EasyTaxi и другие проекты, которые начались на хакатонах."
+  summary_en: "How Carousell, GroupMe and other startups grew out of hackathon projects."
+  summary_ru: "Как Carousell, GroupMe и другие стартапы выросли из проектов с хакатонов."
 
 # ---------- Past hackathons and results ----------
 - title: "Meet the winners of our Built with Opus 4.6 Claude Code hackathon"

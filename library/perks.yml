@@ -46,7 +46,7 @@
   no_card: true
   checked: 2026-12
 - name: "GitHub Models"
-  url: https://github.com/marketplace/models
+  url: https://docs.github.com/en/github-models
   category: ai-api
   audience: [devs, students]
   value_en: "Try popular models for free with rate limits."
@@ -56,7 +56,7 @@
   no_card: true
   checked: 2026-12
 - name: "Mistral AI Studio — Experiment plan"
-  url: https://help.mistral.ai/en/articles/455206-how-can-i-try-the-api-for-free-with-the-experiment-plan
+  url: https://docs.mistral.ai/deployment/ai-studio/tier
   category: ai-api
   audience: [devs, students]
   value_en: "Free API access to Mistral models for prototyping, with strict rate limits."
@@ -365,15 +365,5 @@
   value_ru: "Огромный список сервисов и облаков с бесплатными тарифами."
   how_en: "Open and search."
   how_ru: "Открой и ищи."
-  no_card: true
-  checked: 2026-12
-- name: "Free LLM API resources"
-  url: https://github.com/cheahjs/free-llm-api-resources
-  category: lists
-  audience: [devs, students]
-  value_en: "Up-to-date list of free LLM APIs with limits."
-  value_ru: "Актуальный список бесплатных LLM API с лимитами."
-  how_en: "Open and pick a provider."
-  how_ru: "Открой и выбери провайдера."
   no_card: true
   checked: 2026-12
