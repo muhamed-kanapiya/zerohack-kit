@@ -13,6 +13,10 @@
 #   prize      short text, optional
 #   tags       list, optional
 #   added      date this entry was checked
+#   source     set by the autopilot (devpost, starfield, cerebral-valley, mlh). Manual entries have no source.
+#
+# The autopilot (.github/workflows/hackathons-autopilot.yml) adds new events twice a week.
+# It never edits or deletes existing entries, so manual fixes are safe.
 #
 # Always double-check dates and rules on the official page before you register.
 
@@ -296,3 +300,228 @@
   audience: all
   tags: [AI, startups]
   added: 2026-12-17
+
+- name: Code for Humanity
+  url: https://code-for-humanity.devpost.com/
+  start: 2026-07-16
+  end: 2027-01-15
+  format: online
+  location: Online
+  audience: all
+  tags: [Education, AI, Web]
+  added: 2026-12-21
+  source: devpost
+
+- name: GenHacks
+  url: https://genhacks-open.devpost.com/
+  start: 2026-11-01
+  end: 2026-12-26
+  format: online
+  location: Online
+  audience: all
+  prize: $1,050
+  tags: [Beginner Friendly, IoT, AI]
+  added: 2026-12-21
+  source: devpost
+
+- name: SLAY HACKS
+  url: https://slayy-hacks.devpost.com/
+  start: 2026-11-07
+  end: 2026-12-25
+  format: online
+  location: Online
+  audience: all
+  prize: $4,500
+  tags: [Beginner Friendly, Open Ended, AI]
+  added: 2026-12-21
+  source: devpost
+
+- name: Build with AI - PICO Space Program
+  url: https://pico-space-program.devpost.com/
+  start: 2026-11-18
+  end: 2027-02-01
+  format: online
+  location: Online
+  audience: all
+  prize: $65,000
+  tags: [AR/VR, AI, Web]
+  added: 2026-12-21
+  source: devpost
+
+- name: Ultimate AI Game Hackathon
+  url: https://starfieldlabs.ai/ai-hackathons/ultimate-ai-game-hackathon
+  start: 2026-11-30
+  end: 2027-01-31
+  format: online
+  location: Online
+  audience: all
+  prize: PS5 Pro + GTA VI
+  tags: [AI]
+  added: 2026-12-21
+  source: starfield
+
+- name: Zyrelyx Global AI Hackathon
+  url: https://zyrelyx-global-ai-hackathon.devpost.com/
+  start: 2026-12-01
+  end: 2026-12-31
+  format: online
+  location: Online
+  audience: all
+  prize: $15,000
+  tags: [AI, Open Ended, Web]
+  added: 2026-12-21
+  source: devpost
+
+- name: Twilio Voice AI Hackathon
+  url: https://twilio.devpost.com/
+  start: 2026-12-01
+  end: 2027-01-25
+  format: online
+  location: Online
+  audience: all
+  prize: $30,000
+  tags: [AI, Communication, Voice skills]
+  added: 2026-12-21
+  source: devpost
+
+- name: HackTheFashion Global'26
+  url: https://hackthefashion-global-26.devpost.com/
+  start: 2026-12-08
+  end: 2026-12-31
+  format: online
+  location: Online
+  audience: all
+  prize: $5,000
+  tags: [AR/VR, Beginner Friendly, AI]
+  added: 2026-12-21
+  source: devpost
+
+- name: Nebius AI Builder Hackathon
+  url: https://nebiusaibuilderhackathon.devpost.com/
+  start: 2026-12-18
+  end: 2027-03-11
+  format: online
+  location: Online
+  audience: all
+  prize: $50,000
+  tags: [AI, Beginner Friendly, Robotic Process Automation]
+  added: 2026-12-21
+  source: devpost
+
+- name: ForgeHacks December 2026
+  url: https://forgehacks-december-2026.devpost.com/
+  start: 2026-12-20
+  end: 2026-12-27
+  format: online
+  location: Online
+  audience: all
+  prize: $30,901
+  tags: [Beginner Friendly, AI, Social Good]
+  added: 2026-12-21
+  source: devpost
+
+- name: checkpoint x lineage — unfinished business
+  url: https://checkpoint-x-lineage.devpost.com/
+  start: 2026-12-21
+  end: 2026-12-27
+  format: online
+  location: Online
+  audience: all
+  prize: $25,563
+  tags: [Beginner Friendly, AI, Open Ended]
+  added: 2026-12-21
+  source: devpost
+
+- name: 12 days of AI
+  url: https://12-days-of-ai.devpost.com/
+  start: 2026-12-25
+  end: 2027-01-14
+  format: online
+  location: Online
+  audience: all
+  prize: $86,680
+  tags: [Beginner Friendly, AI, Open Ended]
+  added: 2026-12-21
+  source: devpost
+
+- name: MACHINE AGE
+  url: https://machineage.devpost.com/
+  start: 2027-01-01
+  end: 2027-03-31
+  format: online
+  location: Online
+  audience: all
+  prize: $10,000
+  tags: [AI]
+  added: 2026-12-21
+  source: devpost
+
+- name: FrostByte
+  url: https://frost-byte.devpost.com/
+  start: 2027-01-02
+  end: 2027-01-17
+  format: online
+  location: Online
+  audience: all
+  prize: $97,922
+  tags: [Health, AI, Beginner Friendly]
+  added: 2026-12-21
+  source: devpost
+
+- name: GoodWork Hackathon
+  url: https://cerebralvalley.ai/e/goodwork-hackathon
+  start: 2027-01-05
+  end: 2027-02-06
+  format: online
+  location: Online
+  audience: all
+  tags: [AI]
+  added: 2026-12-21
+  source: cerebral-valley
+
+- name: NYSE Wired Physical AI Hackathon
+  url: https://starfieldlabs.ai/ai-hackathons/nyse-wired-physical-ai-hackathon
+  start: 2027-01-10
+  end: 2027-01-12
+  format: online
+  location: Online
+  audience: all
+  tags: [AI]
+  added: 2026-12-21
+  source: starfield
+
+- name: HackTitan
+  url: https://hacktitan.devpost.com/
+  start: 2027-02-02
+  end: 2027-02-04
+  format: online
+  location: Online
+  audience: all
+  prize: $10,000
+  tags: [Beginner Friendly, Databases, DevOps]
+  added: 2026-12-21
+  source: devpost
+
+- name: AI for Human Impact
+  url: https://aiforhumanimpact.devpost.com/
+  start: 2027-02-06
+  end: 2027-02-13
+  format: online
+  location: Online
+  audience: all
+  prize: $10,200
+  tags: [Beginner Friendly, AI, Social Good]
+  added: 2026-12-21
+  source: devpost
+
+- name: Build Beyond Hackathon
+  url: https://build-beyond.devpost.com/
+  start: 2027-03-01
+  end: 2027-03-15
+  format: online
+  location: Online
+  audience: all
+  prize: $5,000
+  tags: [Beginner Friendly, Open Ended, Productivity]
+  added: 2026-12-21
+  source: devpost

@@ -1,0 +1,50 @@
+name: Hackathons autopilot
+
+# Twice a week: pull new hackathons from Devpost, Starfield Labs, Cerebral Valley and MLH,
+# append them to library/hackathons.yml and commit. The website redeploys right after.
+on:
+  schedule:
+    - cron: "23 4 * * 1,4"   # Monday and Thursday, 04:23 UTC (09:23 Astana)
+  workflow_dispatch:
+    inputs:
+      max_new:
+        description: "Max new hackathons per run"
+        default: "25"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hackathons-autopilot
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: site
+        run: npm install --no-audit --no-fund
+      - name: Fetch new hackathons
+        working-directory: site
+        env:
+          MAX_NEW: ${{ github.event.inputs.max_new || '25' }}
+        run: node scripts/hackathons-autopilot.mjs
+      - name: Check the site still builds
+        working-directory: site
+        run: npm run build
+      - name: Commit
+        run: |
+          if git diff --quiet library/hackathons.yml; then
+            echo "No new hackathons."
+            exit 0
+          fi
+          git config user.name "zerohack-autopilot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add library/hackathons.yml
+          git commit -m "Autopilot: new hackathons $(date -u +%F)"
+          git push

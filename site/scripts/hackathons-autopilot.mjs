@@ -1,0 +1,208 @@
+#!/usr/bin/env node
+// Hackathon calendar autopilot.
+// Pulls upcoming hackathons from public sources, skips ones already in
+// library/hackathons.yml, and appends new ones to the end of the file.
+//
+// Run locally:   cd site && node scripts/hackathons-autopilot.mjs [--dry]
+// Runs on GitHub: .github/workflows/hackathons-autopilot.yml (twice a week)
+//
+// Sources (all public pages or public JSON used by the sites themselves):
+//   - Devpost        online hackathons with a real prize pool or many registrations
+//   - Starfield Labs (ex-lablab.ai) live and upcoming online AI hackathons
+//   - Cerebral Valley remote AI hackathons
+//   - MLH            online and hybrid student hackathons
+//
+// Want another source? Add a function that returns normalized events and list it in SOURCES.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { load as loadYaml, dump } from 'js-yaml';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const FILE = path.resolve(here, '..', '..', 'library', 'hackathons.yml');
+const DRY = process.argv.includes('--dry');
+const MAX_NEW = Number(process.env.MAX_NEW ?? 25);
+const UA = 'Mozilla/5.0 (compatible; ZeroHackKit-autopilot/1.0; +https://github.com/muhamed-kanapiya/zerohack-kit)';
+const today = new Date().toISOString().slice(0, 10);
+const soonest = new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10); // skip events ending in < 2 days
+const latest = new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10); // skip far-future / misparsed dates
+
+// ---------- helpers ----------
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function get(url, type = 'text') {
+  const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: type === 'json' ? 'application/json' : 'text/html' } });
+  if (!res.ok) throw new Error(`${res.status} ${url}`);
+  return type === 'json' ? res.json() : res.text();
+}
+const iso = (d) => (d ? new Date(d).toISOString().slice(0, 10) : '');
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
+const strip = (s) => decode(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+export function normUrl(u) {
+  try {
+    const x = new URL(u);
+    return `${x.hostname.replace(/^www\./, '')}${x.pathname.replace(/\/+$/, '')}`.toLowerCase();
+  } catch { return String(u).toLowerCase(); }
+}
+const normName = (n) => String(n).toLowerCase().replace(/[^a-z0-9а-яё]+/gi, ' ').trim();
+
+const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+// Parses "Oct 27 - Dec 22, 2026", "Jan 10 – 12, 2027", "Dec 14 – 22", "Nov 30, 2026 – Jan 31, 2027"
+export function parseRange(text, now = new Date()) {
+  const parts = text.split(/\s+[-–—]\s+/);
+  const P = (s) => {
+    const m = s.trim().match(/^(?:([A-Za-z]{3})[a-z]*\s+)?(\d{1,2})(?:,\s*(\d{4}))?$/);
+    return m ? { mon: m[1] ? MONTHS[m[1].toLowerCase()] : undefined, day: Number(m[2]), year: m[3] ? Number(m[3]) : undefined } : null;
+  };
+  const a = P(parts[0]);
+  const b = parts[1] ? P(parts[1]) : a;
+  if (!a || !b || a.mon === undefined) return null;
+  if (b.mon === undefined) b.mon = a.mon;
+  let endYear = b.year ?? a.year;
+  if (!endYear) {
+    // No year: pick the year that puts the end closest to now (events are live or upcoming).
+    endYear = now.getUTCFullYear();
+    if (Date.UTC(endYear, b.mon, b.day) < Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - 200 * 864e5) endYear++;
+  }
+  const startYear = a.year ?? (a.mon > b.mon ? endYear - 1 : endYear);
+  const d = (y, m, dd) => new Date(Date.UTC(y, m, dd)).toISOString().slice(0, 10);
+  return { start: d(startYear, a.mon, a.day), end: d(endYear, b.mon, b.day) };
+}
+
+// ---------- sources ----------
+async function devpost() {
+  const out = [];
+  for (let page = 1; page <= 25; page++) {
+    const d = await get(`https://devpost.com/api/hackathons?status[]=upcoming&status[]=open&order_by=deadline&page=${page}`, 'json');
+    for (const h of d.hackathons ?? []) {
+      if (h.invite_only || h.displayed_location?.location !== 'Online') continue;
+      const prize = Number(strip(h.prize_amount ?? '').replace(/[^0-9]/g, '')) || 0;
+      if (prize < 5000 && (h.registrations_count ?? 0) < 1000) continue; // keep the calendar useful, not noisy
+      const r = parseRange(h.submission_period_dates ?? '');
+      if (!r) continue;
+      out.push({
+        name: h.title.trim(), url: h.url, ...r, format: 'online', location: 'Online', audience: 'all',
+        prize: prize ? `$${prize.toLocaleString('en-US')}` : undefined,
+        tags: (h.themes ?? []).map((t) => t.name.replace('Machine Learning/AI', 'AI')).slice(0, 3),
+        source: 'devpost',
+      });
+    }
+    if (!d.hackathons?.length || page * (d.meta?.per_page ?? 9) >= (d.meta?.total_count ?? 0)) break;
+    await sleep(400);
+  }
+  return out;
+}
+
+async function starfield() {
+  const html = await get('https://starfieldlabs.ai/ai-hackathons');
+  const out = [];
+  for (const card of html.match(/<article[\s\S]*?<\/article>/g) ?? []) {
+    const href = card.match(/href="(\/ai-hackathons\/[^"#?]+)"/)?.[1];
+    if (!href) continue;
+    const bits = strip(card.replace(/<\/(?:p|h\d|span|div|li|dt|dd)>/g, '|')).split('|').map((s) => s.trim()).filter(Boolean);
+    if (bits.includes('Ended')) continue;
+    const dateText = bits.find((b) => /^[A-Z][a-z]{2} \d{1,2}(, \d{4})? [-–] /.test(b));
+    const r = dateText && parseRange(dateText);
+    if (!r) continue;
+    const prizeIdx = bits.findIndex((b) => /^(Prize pool|Top prize)$/.test(b));
+    out.push({
+      name: bits[0], url: `https://starfieldlabs.ai${href}`, ...r,
+      format: bits.includes('Online') ? 'online' : 'hybrid', location: bits.includes('Online') ? 'Online' : '',
+      audience: 'all', prize: prizeIdx >= 0 ? bits[prizeIdx + 1] : undefined, tags: ['AI'], source: 'starfield',
+    });
+  }
+  return out;
+}
+
+async function cerebralValley() {
+  const out = [];
+  const since = new Date().toISOString();
+  for (let offset = 0; offset < 3000; offset += 100) {
+    const d = await get(`https://api.cerebralvalley.ai/v1/public/event/pull?approved=true&limit=100&offset=${offset}&startDateTime=${encodeURIComponent(since)}`, 'json');
+    for (const e of d.events ?? []) {
+      const remote = /remote|online|virtual/i.test(`${e.location} ${e.city}`);
+      if (e.type !== 'HACKATHON' || !remote || !/\bhack/i.test(e.name)) continue;
+      out.push({
+        name: e.name.trim(), url: e.url.split('?')[0], start: iso(e.startDateTime), end: iso(e.endDateTime ?? e.startDateTime),
+        format: 'online', location: 'Online', audience: 'all', tags: ['AI'], source: 'cerebral-valley',
+      });
+    }
+    if ((d.events ?? []).length < 100) break;
+    await sleep(300);
+  }
+  return out;
+}
+
+async function mlh() {
+  const y = new Date().getUTCFullYear();
+  const out = [];
+  for (const season of [y, y + 1]) {
+    let html;
+    try { html = await get(`https://www.mlh.com/seasons/${season}/events`); } catch { continue; }
+    for (const block of html.split('itemType="https://schema.org/Event"').slice(1)) {
+      const meta = (p) => block.match(new RegExp(`itemProp="${p}" content="([^"]*)"`))?.[1];
+      const mode = meta('eventAttendanceMode') ?? '';
+      if (!/Online|Mixed/.test(mode)) continue;
+      const name = decode(block.match(/<h4[^>]*>([\s\S]*?)<\/h4>/)?.[1]?.replace(/<[^>]+>/g, '') ?? '').trim();
+      const url = meta('url');
+      if (!name || !url) continue;
+      const city = decode(block.match(/itemProp="name">([^<]*)/)?.[1] ?? '');
+      out.push({
+        name, url, start: iso(meta('startDate')), end: iso(meta('endDate')),
+        format: /Online/.test(mode) ? 'online' : 'hybrid', location: /Online/.test(mode) ? 'Online' : city,
+        audience: 'students', tags: ['MLH', 'students'], source: 'mlh',
+      });
+    }
+  }
+  return out;
+}
+
+const SOURCES = { devpost, starfield, 'cerebral-valley': cerebralValley, mlh };
+
+// ---------- main ----------
+async function main() {
+  const raw = fs.readFileSync(FILE, 'utf8');
+  const existing = loadYaml(raw) ?? [];
+  const seenUrl = new Set(existing.map((h) => normUrl(h.url)));
+  const seenName = new Set(existing.map((h) => normName(h.name)));
+
+  const found = [];
+  const report = [];
+  for (const [name, fn] of Object.entries(SOURCES)) {
+    try {
+      const list = await fn();
+      report.push(`${name}: ${list.length} found`);
+      found.push(...list);
+    } catch (err) {
+      report.push(`${name}: failed (${err.message})`);
+    }
+  }
+
+  const fresh = [];
+  for (const h of found.sort((a, b) => a.start.localeCompare(b.start))) {
+    if (!h.end || h.end < soonest || h.start > latest) continue;
+    const u = normUrl(h.url);
+    const n = normName(h.name);
+    if (seenUrl.has(u) || seenName.has(n)) continue;
+    seenUrl.add(u); seenName.add(n);
+    fresh.push(h);
+    if (fresh.length >= MAX_NEW) break;
+  }
+
+  const block = fresh.map((h) => {
+    const entry = { name: h.name, url: h.url, start: h.start, end: h.end, format: h.format, location: h.location || undefined, audience: h.audience, prize: h.prize, tags: h.tags?.length ? h.tags : undefined, added: today, source: h.source };
+    Object.keys(entry).forEach((k) => entry[k] === undefined && delete entry[k]);
+    return dump([entry], { lineWidth: 200, flowLevel: 2, quotingType: '"' }).replace(/^(\s+)(start|end|added): '(\d{4}-\d{2}-\d{2})'$/gm, '$1$2: $3');
+  }).join('\n');
+
+  report.push(`new: ${fresh.length}`);
+  console.log(report.join('\n'));
+  for (const h of fresh) console.log(`  + ${h.start} ${h.name} (${h.source})`);
+
+  if (fresh.length && !DRY) fs.writeFileSync(FILE, `${raw.replace(/\s*$/, '')}\n\n${block}`);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Hackathons autopilot\n\n${report.map((r) => `- ${r}`).join('\n')}\n\n${fresh.map((h) => `- ${h.start} [${h.name}](${h.url}) · ${h.source}`).join('\n')}\n`);
+  }
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) main();

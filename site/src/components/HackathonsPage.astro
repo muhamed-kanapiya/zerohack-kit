@@ -12,6 +12,9 @@ const base = import.meta.env.BASE_URL;
 const home = lang === 'ru' ? `${base}ru/` : base;
 const other = lang === 'ru' ? `${base}hackathons/` : `${base}ru/hackathons/`;
 const addForm = `${REPO}/issues/new?template=add-hackathon.yml`;
+const icsHttp = `${Astro.site}${base.replace(/^\//, '')}hackathons.ics`.replace(/([^:])\/\//g, '$1/');
+const webcal = icsHttp.replace(/^https?:/, 'webcal:');
+const gcal = `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}`;
 ---
 <Base lang={lang} title={`${s.hackPageTitle} · ZeroHack Kit`} description={s.hackPageSub}>
   <header class="wrap nav">
@@ -39,6 +42,13 @@ const addForm = `${REPO}/issues/new?template=add-hackathon.yml`;
         <a class="btn" href={`${REPO}/blob/main/library/hackathons.yml`}><Icon name="PenTool" size={16} /> {s.editPage}</a>
       </div>
     </div>
+    <div class="sub-row">
+      <p class="auto"><Icon name="RefreshCw" size={15} /> {s.hackAuto}</p>
+      <div class="actions">
+        <a class="btn small" href={gcal} rel="noopener"><Icon name="CalendarPlus" size={16} /> {s.hackGoogle}</a>
+        <a class="btn small" href={webcal}><Icon name="Rss" size={16} /> {s.hackSubscribe}</a>
+      </div>
+    </div>
     <HackathonTable lang={lang} filters />
   </main>
 
@@ -63,5 +73,8 @@ const addForm = `${REPO}/issues/new?template=add-hackathon.yml`;
   h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.03em; margin: 12px 0 12px; }
   .title-row .lead { margin: 0; }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .sub-row { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin: -8px 0 24px; }
+  .auto { margin: 0; color: var(--muted); font-size: 14px; display: inline-flex; gap: 8px; align-items: center; max-width: 640px; }
+  .btn.small { padding: 8px 14px; font-size: 14px; }
   .foot { padding-top: 32px; padding-bottom: 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 </style>
