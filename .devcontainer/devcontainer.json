@@ -1,0 +1,19 @@
+{
+  "name": "ZeroHack Kit",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12" }
+  },
+  "forwardPorts": [5173, 3000, 8501, 4321],
+  "portsAttributes": {
+    "5173": { "label": "web-react (Vite)" },
+    "8501": { "label": "Streamlit" },
+    "4321": { "label": "Website (Astro)" }
+  },
+  "postCreateCommand": "echo 'Pick a starter: npx github:muhamed-kanapiya/zerohack-kit my-app'",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "esbenp.prettier-vscode", "marp-team.marp-vscode"]
+    }
+  }
+}

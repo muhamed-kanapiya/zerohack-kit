@@ -11,7 +11,29 @@ Pick one, copy the folder, rename, build. Every starter works on free tiers only
 | [`python-streamlit`](python-streamlit/) | Data, ML, "AI assistant for X" | Python + Streamlit | Streamlit Community Cloud |
 | [`landing`](landing/) | A landing page for any project | One HTML file | GitHub Pages, Netlify Drop |
 
-## Start a project
+## Start in one click
+
+**One command** (Node 18+, nothing to install first):
+
+```bash
+npx github:muhamed-kanapiya/zerohack-kit my-app
+```
+
+It asks what you want to build and downloads only that starter. Or pick it right away: `--template web-react | telegram-bot | python-streamlit | landing`.
+
+**No terminal at all:**
+
+| Starter | Open in the browser | Deploy for free |
+| --- | --- | --- |
+| `web-react` | [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/muhamed-kanapiya/zerohack-kit/tree/main/starters/web-react) | [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmuhamed-kanapiya%2Fzerohack-kit%2Ftree%2Fmain%2Fstarters%2Fweb-react&project-name=my-hackathon-app&repository-name=my-hackathon-app) |
+| `landing` | [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/muhamed-kanapiya/zerohack-kit/tree/main/starters/landing) | Netlify Drop / GitHub Pages |
+| any | [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/muhamed-kanapiya/zerohack-kit) (60 free hours a month) | — |
+
+After deploying on Vercel, add one free AI key in **Settings → Environment Variables** (`GEMINI_API_KEY` or `GROQ_API_KEY`), or set `AI_DEMO=1` to run on demo answers.
+
+Other ways: `npx degit muhamed-kanapiya/zerohack-kit/starters/web-react my-app`, or the manual copy below.
+
+## Start a project manually
 
 ```bash
 git clone https://github.com/muhamed-kanapiya/zerohack-kit

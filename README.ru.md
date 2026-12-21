@@ -50,10 +50,15 @@
 
 ## Быстрый старт
 
-1. Нажми **Use this template** (появится с первым шаблоном) или склонируй репо.
-2. Выбери шаблон в [`starters/`](starters/).
-3. Получи бесплатные ключи ИИ за 5 минут по [гайду в `ai/`](ai/README.ru.md) и запусти `node ai/js/check.js`.
-4. Иди по таймлайну из [`playbook/`](playbook/) и сдавай проект.
+```bash
+npx github:muhamed-kanapiya/zerohack-kit my-app
+```
+
+Выбирает шаблон и скачивает его. Без терминала? [Открой в StackBlitz, Codespaces или задеплой на Vercel в один клик](starters/README.ru.md#старт-в-один-клик).
+
+1. Или нажми **Use this template** / склонируй репо и выбери шаблон в [`starters/`](starters/).
+2. Получи бесплатные ключи ИИ за 5 минут по [гайду в `ai/`](ai/README.ru.md) и запусти `node ai/js/check.js`.
+3. Иди по таймлайну из [`playbook/`](playbook/) и сдавай проект.
 
 ## Истории победителей
 

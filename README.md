@@ -50,10 +50,15 @@ Free AI APIs, cloud and startup credits, student packs, filtered by who you are 
 
 ## Quick start
 
-1. Click **Use this template** (coming with the first starter) or clone the repo.
-2. Pick a starter from [`starters/`](starters/).
-3. Get free AI keys in 5 minutes with the [`ai/` guide](ai/README.md), then run `node ai/js/check.js`.
-4. Follow the [`playbook/`](playbook/) timeline and ship.
+```bash
+npx github:muhamed-kanapiya/zerohack-kit my-app
+```
+
+Picks a starter and downloads it. No terminal? [Open in StackBlitz, Codespaces or deploy to Vercel in one click](starters/#start-in-one-click).
+
+1. Or click **Use this template** / clone the repo and pick a starter from [`starters/`](starters/).
+2. Get free AI keys in 5 minutes with the [`ai/` guide](ai/README.md), then run `node ai/js/check.js`.
+3. Follow the [`playbook/`](playbook/) timeline and ship.
 
 ## Winner stories
 

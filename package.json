@@ -1,0 +1,22 @@
+{
+  "name": "create-zerohack",
+  "version": "0.1.0",
+  "description": "Start a hackathon project for $0: free AI with fallback, starters, pitch kit.",
+  "type": "module",
+  "bin": {
+    "create-zerohack": "bin/create-zerohack.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["hackathon", "starter", "template", "free-ai", "gemini", "groq", "openrouter", "create"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muhamed-kanapiya/zerohack-kit.git"
+  },
+  "homepage": "https://muhamed-kanapiya.github.io/zerohack-kit/",
+  "license": "MIT"
+}
