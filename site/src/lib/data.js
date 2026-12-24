@@ -39,9 +39,12 @@ export const REPO = 'https://github.com/muhamed-kanapiya/zerohack-kit';
 export const CONTACT = { telegram: 'https://t.me/muhamed_kanapiya', email: 'muhamedkanapiya@gmail.com' };
 
 const iso = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : d ? String(d) : '');
+// Next relevant date: the start for upcoming events, the end for running ones.
+const today = new Date().toISOString().slice(0, 10);
+const sortKey = (h) => (h.start && h.start >= today ? h.start : h.end);
 export function getHackathons() {
   return readYaml('hackathons.yml')
     .filter((h) => h && h.name && h.url && h.end)
     .map((h) => ({ ...h, start: iso(h.start), end: iso(h.end), deadline: iso(h.deadline), tags: h.tags ?? [], type: h.type ?? guessType(h.name, h.tags ?? []), kz: /kazakhstan|казахстан|qazaq/i.test(`${h.location ?? ''} ${h.name} ${(h.tags ?? []).join(' ')}`) }))
-    .sort((a, b) => (a.start || a.end).localeCompare(b.start || b.end));
+    .sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
 }

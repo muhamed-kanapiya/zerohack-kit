@@ -7,10 +7,16 @@
 // Runs on GitHub: .github/workflows/hackathons-autopilot.yml (twice a week)
 //
 // Sources (all public pages or public JSON used by the sites themselves):
-//   - Devpost        online hackathons with a real prize pool or many registrations
+//   - hackathon.kz, artificial.kz   hackathons in Kazakhstan
+//   - DoraHacks      the official RSS feed (newest hackathons, all formats)
+//   - Devpost        online events with some traction, larger in-person ones
+//   - Devfolio       online and in-person hackathons
 //   - Starfield Labs (ex-lablab.ai) live and upcoming online AI hackathons
-//   - Cerebral Valley remote AI hackathons
-//   - MLH            online and hybrid student hackathons
+//   - Cerebral Valley AI hackathons
+//   - MLH, Hack Club student and high-school hackathons
+//   - ETHGlobal      flagship in-person hackathons
+//   - HackerEarth, Unstop   online hackathons open to everyone (no hiring tests)
+//   - Zindi, DrivenData     online data and AI competitions with prizes
 //
 // Want another source? Add a function that returns normalized events and list it in SOURCES.
 
@@ -23,7 +29,8 @@ import { guessType } from '../src/lib/hack-type.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FILE = path.resolve(here, '..', '..', 'library', 'hackathons.yml');
 const DRY = process.argv.includes('--dry');
-const MAX_NEW = Number(process.env.MAX_NEW ?? 25);
+const MAX_NEW = Number(process.env.MAX_NEW || 40);
+const VERBOSE = process.argv.includes('--verbose');
 const UA = 'Mozilla/5.0 (compatible; ZeroHackKit-autopilot/1.0; +https://github.com/muhamed-kanapiya/zerohack-kit)';
 const today = new Date().toISOString().slice(0, 10);
 const soonest = new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10); // skip events ending in < 2 days
@@ -38,6 +45,9 @@ async function get(url, type = 'text') {
 }
 const iso = (d) => (d ? new Date(d).toISOString().slice(0, 10) : '');
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
+const country = (c) => { try { return /^[A-Z]{2}$/.test(c ?? '') ? new Intl.DisplayNames('en', { type: 'region' }).of(c) : c; } catch { return c; } };
+const cdata = (s) => (s ?? '').replace(/^<!\[CDATA\[|\]\]>$/g, '');
+const usd = (n) => (n >= 50 ? `$${Number(n).toLocaleString('en-US')}` : undefined);
 const strip = (s) => decode(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 export function normUrl(u) {
   try {
@@ -49,6 +59,7 @@ const normName = (n) => String(n).toLowerCase().replace(/[^a-z0-9а-яёәіңғ
 // Looser key for spotting the same event listed under slightly different names.
 const nameKey = (n) => normName(n).replace(/\b(20\d\d|hackathon|хакатон|the|a|global|edition)\b/g, ' ').replace(/\b0+(\d)/g, '$1').replace(/\s+/g, ' ').trim();
 const days = (a, b) => Math.abs(new Date(a) - new Date(b)) / 864e5;
+const STOP = new Set('of the and for with in on to by at from your ai'.split(' '));
 function sameEvent(a, b) {
   if (normUrl(a.url) === normUrl(b.url)) return true;
   const ka = nameKey(a.name), kb = nameKey(b.name);
@@ -56,8 +67,9 @@ function sameEvent(a, b) {
   const within = (x, y) => x.start && y.start && x.start <= y.start && y.end <= x.end; // y happens inside x
   const close = !a.end || !b.end || days(a.end, b.end) <= 10 || within(a, b) || within(b, a);
   if (!close) return false;
-  if (ka === kb || ka.startsWith(kb) || kb.startsWith(ka)) return true;
-  const ta = new Set(ka.split(' ').filter((w) => w.length > 1)), tb = new Set(kb.split(' ').filter((w) => w.length > 1));
+  if (ka === kb || ka.startsWith(`${kb} `) || kb.startsWith(`${ka} `)) return true;
+  const words = (k) => new Set(k.split(' ').filter((w) => w.length > 1 && !STOP.has(w)));
+  const ta = words(ka), tb = words(kb);
   const common = [...ta].filter((w) => tb.has(w)).length;
   return common >= 3 && common / Math.min(ta.size, tb.size) >= 0.6;
 }
@@ -92,14 +104,20 @@ async function devpost() {
   for (let page = 1; page <= 25; page++) {
     const d = await get(`https://devpost.com/api/hackathons?status[]=upcoming&status[]=open&order_by=deadline&page=${page}`, 'json');
     for (const h of d.hackathons ?? []) {
-      if (h.invite_only || h.displayed_location?.location !== 'Online') continue;
-      const prize = Number(strip(h.prize_amount ?? '').replace(/[^0-9]/g, '')) || 0;
-      if (prize < 5000 && (h.registrations_count ?? 0) < 1000) continue; // keep the calendar useful, not noisy
+      if (h.invite_only) continue;
+      const where = strip(h.displayed_location?.location ?? '');
+      const format = where === 'Online' ? 'online' : /online|virtual/i.test(where) ? 'hybrid' : 'in-person';
+      const prizeText = strip(h.prize_amount ?? '').replace(/^(\D)\s+/, '$1');
+      const amount = Number(prizeText.replace(/[^0-9]/g, '')) || 0;
+      const prize = /^[$€£]/.test(prizeText) ? amount : /^₹/.test(prizeText) ? amount / 88 : 0; // rough USD, only for filtering
+      const regs = h.registrations_count ?? 0;
+      // Keep the calendar useful, not noisy. New events are picked up later, once people join.
+      if (format === 'in-person' ? prize < 2500 && regs < 40 : prize < 500 && regs < 100) continue;
       const r = parseRange(h.submission_period_dates ?? '');
       if (!r) continue;
       out.push({
-        name: h.title.trim(), url: h.url, ...r, format: 'online', location: 'Online', audience: 'all',
-        prize: prize ? `$${prize.toLocaleString('en-US')}` : undefined,
+        name: decode(h.title).trim(), url: h.url, ...r, format, location: where, audience: 'all',
+        prize: amount >= 50 ? prizeText : undefined,
         tags: (h.themes ?? []).map((t) => t.name.replace('Machine Learning/AI', 'AI')).slice(0, 3),
         source: 'devpost',
       });
@@ -138,10 +156,12 @@ async function cerebralValley() {
     const d = await get(`https://api.cerebralvalley.ai/v1/public/event/pull?approved=true&limit=100&offset=${offset}&startDateTime=${encodeURIComponent(since)}`, 'json');
     for (const e of d.events ?? []) {
       const remote = /remote|online|virtual/i.test(`${e.location} ${e.city}`);
-      if (e.type !== 'HACKATHON' || !remote || !/\bhack/i.test(e.name)) continue;
+      if (e.type !== 'HACKATHON' || !/\bhack/i.test(e.name) || /kick-?off|midway|showcase|workshops?|finals?\b|info session|part 2|2-hour|fireside/i.test(e.name)) continue;
+      const place = String((e.location === 'Other' ? e.venue : e.location) || e.city || '').trim();
+      if (!remote && !place) continue;
       out.push({
         name: e.name.trim(), url: e.url.split('?')[0], start: iso(e.startDateTime), end: iso(e.endDateTime ?? e.startDateTime),
-        format: 'online', location: 'Online', audience: 'all', tags: ['AI'], source: 'cerebral-valley',
+        format: remote ? 'online' : 'in-person', location: remote ? 'Online' : place, audience: 'all', tags: ['AI'], source: 'cerebral-valley',
       });
     }
     if ((d.events ?? []).length < 100) break;
@@ -159,14 +179,13 @@ async function mlh() {
     for (const block of html.split('itemType="https://schema.org/Event"').slice(1)) {
       const meta = (p) => block.match(new RegExp(`itemProp="${p}" content="([^"]*)"`))?.[1];
       const mode = meta('eventAttendanceMode') ?? '';
-      if (!/Online|Mixed/.test(mode)) continue;
       const name = decode(block.match(/<h4[^>]*>([\s\S]*?)<\/h4>/)?.[1]?.replace(/<[^>]+>/g, '') ?? '').trim();
       const url = meta('url');
       if (!name || !url) continue;
-      const city = decode(block.match(/itemProp="name">([^<]*)/)?.[1] ?? '');
+      const city = decode([meta('addressLocality'), meta('addressRegion'), country(meta('addressCountry'))].map((x) => x?.trim()).filter(Boolean).join(', '));
       out.push({
         name, url, start: iso(meta('startDate')), end: iso(meta('endDate')),
-        format: /Online/.test(mode) ? 'online' : 'hybrid', location: /Online/.test(mode) ? 'Online' : city,
+        format: /Offline/.test(mode) ? 'in-person' : /Mixed/.test(mode) ? 'hybrid' : 'online', location: /OnlineEvent/.test(mode) ? 'Online' : city,
         audience: 'students', tags: ['MLH', 'students'], source: 'mlh',
       });
     }
@@ -230,7 +249,127 @@ async function artificialKz() {
   return out;
 }
 
-const SOURCES = { 'hackathon.kz': hackathonKz, 'artificial.kz': artificialKz, devpost, starfield, 'cerebral-valley': cerebralValley, mlh };
+// DoraHacks: official RSS feed with dates, prize and location for every event.
+async function dorahacks() {
+  const xml = await get('https://dorahacks.io/hackathon/feed.xml');
+  const out = [];
+  for (const [, it] of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const tag = (t) => cdata(it.match(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`))?.[1]);
+    const attrs = (t) => Object.fromEntries([...(it.match(new RegExp(`<dh:${t}\\b([^>]*)`))?.[1] ?? '').matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], decode(m[2]).trim()]));
+    const time = attrs('timeline'); const prize = attrs('prize'); const loc = attrs('location');
+    const name = decode(tag('title')).trim();
+    if (!time.end || time.status === 'Closed' || /\b(grants?|microgrants?)\b/i.test(name)) continue;
+    const day = (x) => iso(Number(x) * 1000);
+    const online = loc.form === 'Virtual';
+    const amount = Number(prize.amount) || 0;
+    out.push({
+      name, url: tag('link'), start: day(Math.max(Number(time.start) || 0, Number(time.preRegister) || 0) || time.end), end: day(time.end),
+      format: online ? 'online' : loc.form === 'IRL' ? 'in-person' : 'hybrid', location: online ? 'Online' : loc.name || loc.address || '',
+      audience: 'all', prize: /USD/i.test(prize.token ?? '') ? usd(amount) : amount ? `${amount.toLocaleString('en-US')} ${prize.token}` : undefined,
+      tags: [...it.matchAll(/<dh:tag>([^<]*)<\/dh:tag>/g)].map((m) => decode(m[1])).slice(0, 3), source: 'dorahacks',
+    });
+  }
+  return out;
+}
+
+async function devfolio() {
+  const out = [];
+  for (let page = 1; page <= 6; page++) {
+    const { result = [] } = await get(`https://api.devfolio.co/api/hackathons?filter=all&page=${page}`, 'json');
+    const live = result.filter((h) => h.ends_at && iso(h.ends_at) >= soonest);
+    for (const h of live) {
+      const place = [h.city, h.state, h.country].filter(Boolean).join(', ') || h.location || '';
+      if (/\bctf\b/i.test(h.name) || (!h.is_online && !place)) continue;
+      out.push({
+        name: h.name.trim(), url: `https://${h.hackathon_setting?.subdomain ?? h.slug}.devfolio.co/`, start: iso(h.starts_at), end: iso(h.ends_at),
+        format: h.is_online ? 'online' : 'in-person', location: h.is_online ? 'Online' : place, audience: 'all',
+        tags: (h.themes ?? []).map((t) => t.name).filter((t) => t !== 'No Restrictions').slice(0, 3), source: 'devfolio',
+      });
+    }
+    if (!live.length) break; // sorted by date, the rest is over
+    await sleep(500);
+  }
+  return out;
+}
+
+async function ethglobal() {
+  const html = await get('https://ethglobal.com/events');
+  const out = [];
+  const MON = 'January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec';
+  for (const m of html.matchAll(/href="(\/events\/[a-z0-9]+)"/g)) {
+    const text = strip(html.slice(m.index, m.index + 9000).replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/^[^>]*>/, ''));
+    const x = text.match(new RegExp(`^(${MON}) (\\d{1,2}) (\\d{1,2}) \\w{3} — \\w{3} (ETHGlobal .+? (20\\d\\d)) (.+?) , (.+?) IRL Hackathon`));
+    if (!x) continue;
+    const r = parseRange(`${x[1].slice(0, 3)} ${x[2]} - ${x[3]}, ${x[5]}`);
+    if (r) out.push({ name: x[4], url: `https://ethglobal.com${m[1]}`, ...r, format: 'in-person', location: `${x[6]}, ${x[7]}`, audience: 'all', tags: ['Ethereum', 'web3'], source: 'ethglobal' });
+  }
+  return out;
+}
+
+async function hackerearth() {
+  const { response = [] } = await get('https://www.hackerearth.com/chrome-extension/events/', 'json');
+  return response
+    .filter((e) => /\/challenges\/hackathon\//.test(e.url) && !/hiring|developer|engineer|specialist|codequest/i.test(`${e.title} ${e.url}`))
+    .map((e) => ({ name: e.title.trim(), url: e.url, start: iso(e.start_utc_tz.replace(' ', 'T')), end: iso(e.end_utc_tz.replace(' ', 'T')), format: 'online', location: 'Online', audience: 'all', source: 'hackerearth' }));
+}
+
+async function hackclub() {
+  const list = await get('https://hackathons.hackclub.com/api/events/upcoming', 'json');
+  return list.map((e) => ({
+    name: e.name.trim(), url: e.website, start: iso(e.start), end: iso(e.end),
+    format: e.virtual ? 'online' : e.hybrid ? 'hybrid' : 'in-person', location: e.virtual ? 'Online' : [e.city, e.country].filter(Boolean).join(', '),
+    audience: 'high-school', tags: ['Hack Club', 'students'], source: 'hackclub',
+  }));
+}
+
+// Unstop lists mostly campus events in India, so only take online ones that say they are global.
+async function unstop() {
+  const out = [];
+  for (let page = 1; page <= 8; page++) {
+    const { data } = await get(`https://unstop.com/api/public/opportunity/search-result?opportunity=hackathons&per_page=50&oppstatus=open&page=${page}`, 'json');
+    for (const e of data?.data ?? []) {
+      const about = `${e.title} ${strip(e.details ?? '').slice(0, 1500)}`;
+      if (e.region !== 'online' || e.isPaid || (e.registerCount ?? 0) < 100 || /\bctf\b/i.test(e.title)) continue;
+      if (!(e.filters ?? []).some((f) => f.name === 'All') || !/\b(global(ly)?|international|worldwide|across the world|around the world)\b/i.test(about) || /\bnational[- ]level\b/i.test(about)) continue;
+      const cash = (e.prizes ?? []).reduce((a, x) => a + (x.cash || 0), 0); const cur = e.prizes?.[0]?.currencyCode;
+      out.push({
+        name: e.title.split(' | ')[0].trim(), url: e.seo_url, start: iso(e.start_date ?? e.end_date), end: iso(e.end_date),
+        format: 'online', location: 'Online', audience: 'all', prize: cash ? (cur === 'USD' ? usd(cash) : `${cash.toLocaleString('en-US')} ${cur}`) : undefined, source: 'unstop',
+      });
+    }
+    if (page >= (data?.last_page ?? 1)) break;
+    await sleep(500);
+  }
+  return out;
+}
+
+async function zindi() {
+  const { data = [] } = await get('https://api.zindi.africa/v1/competitions', 'json');
+  return data
+    .filter((c) => c.kind === 'competition' && c.open && !c.is_access_restricted && !c.secret_code_required && c.end_time)
+    .map((c) => ({
+      name: c.title.trim(), url: `https://zindi.africa/competitions/${c.id}`, start: iso(c.start_time), end: iso(c.end_time), deadline: c.entries_close_at ? iso(c.entries_close_at) : undefined,
+      type: 'competition', format: 'online', location: 'Online', audience: 'all', prize: c.reward?.replace(/(\d) (\d{3})/g, '$1,$2').replace(/ (USD|EUR)$/, ''), tags: ['AI', 'data'], source: 'zindi',
+    }));
+}
+
+async function drivendata() {
+  const html = await get('https://www.drivendata.org/competitions/');
+  const out = [];
+  const day = (x) => (/(\d{4})(\d{2})(\d{2})$/.test(x ?? '') ? x.replace(/^.*?(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3') : '');
+  for (const card of html.split(/(?=<div class="[^"]*\bprize-comp\b)/).slice(1)) {
+    const attr = (k) => card.match(new RegExp(`data-${k}="([^"]*)"`))?.[1];
+    const m = card.match(/<h3[^>]*>\s*<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+    if (attr('status_active') !== '1' || attr('reward_prize') !== '1' || !Number(attr('total_prize_purse')) || !m) continue;
+    out.push({
+      name: strip(m[2]), url: new URL(m[1], 'https://www.drivendata.org').href, start: day(attr('start_date')), end: day(attr('deadline')), type: 'competition',
+      format: 'online', location: 'Online', audience: 'all', prize: usd(Number(attr('total_prize_purse')) || 0), tags: ['AI', 'data', 'social good'], source: 'drivendata',
+    });
+  }
+  return out;
+}
+
+const SOURCES = { 'hackathon.kz': hackathonKz, 'artificial.kz': artificialKz, dorahacks, devpost, starfield, 'cerebral-valley': cerebralValley, mlh, hackclub, devfolio, ethglobal, hackerearth, unstop, zindi, drivendata };
 
 // ---------- main ----------
 async function main() {
@@ -252,15 +391,16 @@ async function main() {
 
   const fresh = [];
   for (const h of found.sort((a, b) => a.start.localeCompare(b.start))) {
-    if (!h.end || h.end < soonest || h.start > latest) continue;
-    if (known.some((k) => sameEvent(k, h))) continue;
+    if (!h.name || !h.url || !h.end || h.end < soonest || h.start > latest || /\b(hacks? test|test hack|probe|drawing challenge|essay)\b/i.test(h.name)) continue;
+    const twin = known.find((k) => sameEvent(k, h));
+    if (twin) { if (VERBOSE) console.log(`  = ${h.name} (${h.source}) ~ ${twin.name}`); continue; }
     known.push(h);
     fresh.push(h);
     if (fresh.length >= MAX_NEW) break;
   }
 
   const block = fresh.map((h) => {
-    const entry = { name: h.name, url: h.url, start: h.start, end: h.end, deadline: h.deadline, type: guessType(h.name, h.tags), format: h.format, location: h.location || undefined, audience: h.audience, prize: h.prize, tags: h.tags?.length ? h.tags : undefined, added: today, source: h.source };
+    const entry = { name: h.name, url: h.url, start: h.start, end: h.end, deadline: h.deadline, type: h.type ?? guessType(h.name, h.tags), format: h.format, location: h.location || undefined, audience: h.audience, prize: h.prize, tags: h.tags?.length ? h.tags : undefined, added: today, source: h.source };
     Object.keys(entry).forEach((k) => entry[k] === undefined && delete entry[k]);
     return dump([entry], { lineWidth: 200, flowLevel: 2, quotingType: '"' }).replace(/^(\s+)(start|end|deadline|added): '(\d{4}-\d{2}-\d{2})'$/gm, '$1$2: $3');
   }).join('\n');

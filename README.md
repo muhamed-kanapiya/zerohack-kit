@@ -45,7 +45,7 @@
 
 ## Upcoming hackathons
 
-A calendar with filters by date, type, format and "in Kazakhstan": [open it on the website](https://muhamed-kanapiya.github.io/zerohack-kit/hackathons/). Updated automatically twice a week from hackathon.kz, artificial.kz, Devpost, Starfield Labs, Cerebral Valley and MLH; you can subscribe in Google Calendar. Data lives in [`library/hackathons.yml`](library/hackathons.yml). Know one? **[Add a hackathon](../../issues/new?template=add-hackathon.yml)**.
+A calendar with filters by date, type, format and "in Kazakhstan": [open it on the website](https://muhamed-kanapiya.github.io/zerohack-kit/hackathons/). Updated automatically twice a week from 14 sources (DoraHacks, Devpost, hackathon.kz, artificial.kz, MLH, Devfolio, Cerebral Valley, ETHGlobal and others); you can subscribe in Google Calendar. Data lives in [`library/hackathons.yml`](library/hackathons.yml). Know one? **[Add a hackathon](../../issues/new?template=add-hackathon.yml)**.
 
 ## Free credits & perks
 

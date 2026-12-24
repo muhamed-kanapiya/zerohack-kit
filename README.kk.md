@@ -47,7 +47,7 @@
 
 ## Жақын хакатондар
 
-Сүзгісі бар күнтізбе: [сайтта ашу](https://muhamed-kanapiya.github.io/zerohack-kit/kk/hackathons/). Күні, түрі, форматы және «Қазақстанда» сүзгілері бар. Аптасына екі рет hackathon.kz, artificial.kz, Devpost, Starfield Labs, Cerebral Valley және MLH-тен автоматты жаңарады. Google Күнтізбеге жазылуға болады, сонда жаңа хакатондар өзі пайда болады. Хакатон білесің бе? **[Қос](../../issues/new?template=add-hackathon.yml)**.
+Сүзгісі бар күнтізбе: [сайтта ашу](https://muhamed-kanapiya.github.io/zerohack-kit/kk/hackathons/). Күні, түрі, форматы және «Қазақстанда» сүзгілері бар. Аптасына екі рет 14 дереккөзден (DoraHacks, Devpost, hackathon.kz, artificial.kz, MLH, Devfolio, Cerebral Valley, ETHGlobal және басқалары) автоматты жаңарады. Google Күнтізбеге жазылуға болады, сонда жаңа хакатондар өзі пайда болады. Хакатон білесің бе? **[Қос](../../issues/new?template=add-hackathon.yml)**.
 
 ## Тегін кредиттер мен бонустар
 

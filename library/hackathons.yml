@@ -14,7 +14,7 @@
 #   tags       list, optional
 #   added      date this entry was checked
 #   type       hackathon | game-jam | ideathon | competition (optional, guessed from the name when empty)
-#   source     set by the autopilot (hackathon.kz, artificial.kz, devpost, starfield, cerebral-valley, mlh). Manual entries have no source.
+#   source     set by the autopilot (see SOURCES in site/scripts/hackathons-autopilot.mjs). Manual entries have no source.
 #
 # The autopilot (.github/workflows/hackathons-autopilot.yml) adds new events twice a week.
 # It never edits or deletes existing entries, so manual fixes are safe.
@@ -654,3 +654,2669 @@
   tags: [Kazakhstan, AI]
   added: 2026-12-21
   source: hackathon.kz
+
+- name: Elysium Precompiles Hackathon
+  url: https://taikai.network/en/kinetiq/hackathons/ElysiumPrecompilesHackathon/
+  start: 2027-01-21
+  end: 2027-02-04
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: "$100,000"
+  tags: [web3, fintech]
+  added: 2026-12-24
+
+- name: Syntax Summit
+  url: https://syntax-summit.devpost.com/
+  start: 2026-07-18
+  end: 2027-01-14
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [DevOps, AI, Robotic Process Automation]
+  added: 2026-12-24
+  source: devpost
+
+- name: 'InnovArt 2027: Art and Technology Hack Day'
+  url: https://innovart2027.devpost.com/
+  start: 2026-08-23
+  end: 2027-01-02
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Music/Art, Beginner Friendly, Open Ended]
+  added: 2026-12-24
+  source: devpost
+
+- name: 'ContextCon: Remember Everything'
+  url: https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/
+  start: 2026-11-07
+  end: 2027-01-17
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  added: 2026-12-24
+  source: hackerearth
+
+- name: AMD Global Physical AI Behavioral Safety Challenge
+  url: https://zindi.africa/competitions/amd-global-physical-ai-safety-challenge
+  start: 2026-11-09
+  end: 2027-02-14
+  type: competition
+  format: online
+  location: Online
+  audience: all
+  prize: $10,000
+  tags: [AI, data]
+  added: 2026-12-24
+  source: zindi
+
+- name: 'TelcoRetrieve Challenge: Unlocking Telco Knowledge'
+  url: https://zindi.africa/competitions/telcoretrieve-challenge-unlocking-telco-knowledge
+  start: 2026-11-13
+  end: 2027-01-13
+  deadline: 2027-01-06
+  type: competition
+  format: online
+  location: Online
+  audience: all
+  prize: €25,000
+  tags: [AI, data]
+  added: 2026-12-24
+  source: zindi
+
+- name: unihacks
+  url: https://unihacks-youth.devpost.com/
+  start: 2026-11-15
+  end: 2027-01-25
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Beginner Friendly, Education, Social Good]
+  added: 2026-12-24
+  source: devpost
+
+- name: Teens in AI Global Challenge 2027
+  url: https://teens-in-ai.devpost.com/
+  start: 2026-11-15
+  end: 2027-02-15
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Databases, Web, Beginner Friendly]
+  added: 2026-12-24
+  source: devpost
+
+- name: Where the Wild Features Are
+  url: https://platform.k12-ai-infrastructure.org/competitions/4/literacy-speech-modeling/
+  start: 2026-11-19
+  end: 2027-01-19
+  type: competition
+  format: online
+  location: Online
+  audience: all
+  prize: $50,000
+  tags: [AI, data, social good]
+  added: 2026-12-24
+  source: drivendata
+
+- name: AI Agents for RAN Challenge
+  url: https://zindi.africa/competitions/ai-agents-for-ran-challenge
+  start: 2026-11-27
+  end: 2027-02-05
+  type: competition
+  format: online
+  location: Online
+  audience: all
+  prize: €30,000
+  tags: [AI, data]
+  added: 2026-12-24
+  source: zindi
+
+- name: Global Open source competition (Elite Coders Winter of Code)
+  url: https://ecwoc.devpost.com/
+  start: 2026-11-29
+  end: 2026-12-31
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Beginner Friendly, Low/No Code, Open Ended]
+  added: 2026-12-24
+  source: devpost
+
+- name: HACKRISE'26
+  url: https://hackrise-26.devpost.com/
+  start: 2026-11-29
+  end: 2027-01-31
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: ₹1,000
+  tags: [DevOps, AI, Web]
+  added: 2026-12-24
+  source: devpost
+
+- name: 'UrbanForge: Engineering Tomorrow''s Cities'
+  url: https://urbanforge.devpost.com/
+  start: 2026-12-01
+  end: 2026-12-28
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Beginner Friendly, AI, Social Good]
+  added: 2026-12-24
+  source: devpost
+
+- name: 305 CodeFest Edition December 2026 — 305Hackathons.vercel.app
+  url: https://305codefestdec2026.devpost.com/
+  start: 2026-12-01
+  end: 2026-12-31
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Beginner Friendly, Cybersecurity, Education]
+  added: 2026-12-24
+  source: devpost
+
+- name: AGENTRA 2K26
+  url: https://agentra-2k26.devpost.com/
+  start: 2026-12-04
+  end: 2027-02-12
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [AI, Open Ended, Productivity]
+  added: 2026-12-24
+  source: devpost
+
+- name: FarmEdge TinyML Challenge
+  url: https://zindi.africa/competitions/farmedge-tinyml-challenge
+  start: 2026-12-04
+  end: 2027-03-01
+  type: competition
+  format: online
+  location: Online
+  audience: all
+  prize: $1,000
+  tags: [AI, data]
+  added: 2026-12-24
+  source: zindi
+
+- name: 'GenomeX: Decoding the Blueprint of Life'
+  url: https://genomex.devpost.com/
+  start: 2026-12-05
+  end: 2026-12-26
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Beginner Friendly, Education, Health]
+  added: 2026-12-24
+  source: devpost
+
+- name: NeuroQuest - Exploring the Science of the Mind
+  url: https://neuro-quest.devpost.com/
+  start: 2026-12-05
+  end: 2026-12-26
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Beginner Friendly, Health, AI]
+  added: 2026-12-24
+  source: devpost
+
+- name: 'BioDiscovery: Exploring the Science of Life'
+  url: https://biodiscovery.devpost.com/
+  start: 2026-12-05
+  end: 2026-12-26
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Beginner Friendly, Education, Health]
+  added: 2026-12-24
+  source: devpost
+
+- name: AI for Humanity
+  url: https://ai-for-humanity.devpost.com/
+  start: 2026-12-05
+  end: 2026-12-27
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Beginner Friendly, AI, Social Good]
+  added: 2026-12-24
+  source: devpost
+
+- name: ConstructEd 2026
+  url: https://constructed-2026.devpost.com/
+  start: 2026-12-08
+  end: 2026-12-29
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $500
+  tags: [Education, AI, Open Ended]
+  added: 2026-12-24
+  source: devpost
+
+- name: CSAI RESEARCH | WINTER 26
+  url: https://csai-research-winter-26.devpost.com/
+  start: 2026-12-08
+  end: 2026-12-31
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $1,000
+  tags: [AI]
+  added: 2026-12-24
+  source: devpost
+
+- name: Speaking Fast and Slow
+  url: https://competitions.mozilladatacollective.com/competitions/6/speaking-fast-and-slow/page/17/
+  start: 2026-12-08
+  end: 2027-01-19
+  type: competition
+  format: online
+  location: Online
+  audience: all
+  prize: $10,000
+  tags: [AI, data, social good]
+  added: 2026-12-24
+  source: drivendata
+
+- name: Smart Infrastructure
+  url: https://smart-infrastructure.devpost.com/
+  start: 2026-12-10
+  end: 2026-12-26
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Beginner Friendly, IoT, Social Good]
+  added: 2026-12-24
+  source: devpost
+
+- name: Computational Science Challenge
+  url: https://computational-science.devpost.com/
+  start: 2026-12-10
+  end: 2026-12-26
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Beginner Friendly, Education, AI]
+  added: 2026-12-24
+  source: devpost
+
+- name: Future Materials
+  url: https://future-materials.devpost.com/
+  start: 2026-12-10
+  end: 2026-12-26
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Beginner Friendly, Design, Education]
+  added: 2026-12-24
+  source: devpost
+
+- name: 'AI in Finance: Investing & Financial Decisions'
+  url: https://ai-in-finance-investing.devpost.com/
+  start: 2026-12-10
+  end: 2027-01-10
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Beginner Friendly, Fintech, AI]
+  added: 2026-12-24
+  source: devpost
+
+- name: 'Data to Discovery: Advancing Space Crops & Astronaut Health'
+  url: https://www.drivendata.org/competitions/314/data-to-discovery-propose/
+  start: 2026-12-10
+  end: 2027-02-23
+  type: competition
+  format: online
+  location: Online
+  audience: all
+  prize: $380,000
+  tags: [AI, data, social good]
+  added: 2026-12-24
+  source: drivendata
+
+- name: NeuroAI Hackathon
+  url: https://neuroai-hackathon.devpost.com/
+  start: 2026-12-13
+  end: 2026-12-27
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $50
+  tags: [AI, Mobile, Web]
+  added: 2026-12-24
+  source: devpost
+
+- name: 'Stellar Hacks: Full Orbit'
+  url: https://dorahacks.io/hackathon/2507
+  start: 2026-12-14
+  end: 2026-12-29
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $10,000
+  tags: [Blockchain, Soroban, Rust]
+  added: 2026-12-24
+  source: dorahacks
+
+- name: SKYVEX'27
+  url: https://skyvex.devfolio.co/
+  start: 2026-12-15
+  end: 2027-01-09
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [AI, HealthTech]
+  added: 2026-12-24
+  source: devfolio
+
+- name: AI & Social Science Prediction League
+  url: https://www.drivendata.org/competitions/317/ai-social-science-prediction-league/
+  start: 2026-12-15
+  end: 2028-01-28
+  type: competition
+  format: online
+  location: Online
+  audience: all
+  prize: $500,000
+  tags: [AI, data, social good]
+  added: 2026-12-24
+  source: drivendata
+
+- name: Bytex Open-Source Trading Engine Hackathon
+  url: https://dorahacks.io/hackathon/2516
+  start: 2026-12-16
+  end: 2027-01-06
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $1,500
+  tags: [Open Source, Trading, Crypto]
+  added: 2026-12-24
+  source: dorahacks
+
+- name: FORGE 2027
+  url: https://www.hackerearth.com/challenges/hackathon/forge-2027/
+  start: 2026-12-16
+  end: 2027-02-14
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  added: 2026-12-24
+  source: hackerearth
+
+- name: 'CodeTheCure Winter Hackathon: Advancing the Future of Oncology'
+  url: https://codethecure-winter-hackathon.devpost.com/
+  start: 2026-12-19
+  end: 2027-01-06
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Education, Health, Beginner Friendly]
+  added: 2026-12-24
+  source: devpost
+
+- name: Global FinTech Innovation Challenge 2026
+  url: https://global-fintech-2026.devpost.com/
+  start: 2026-12-20
+  end: 2026-12-27
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Beginner Friendly, Fintech, AI]
+  added: 2026-12-24
+  source: devpost
+
+- name: CrackleHacks
+  url: https://cracklehacks.devpost.com/
+  start: 2026-12-20
+  end: 2026-12-30
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $335
+  tags: [Education, Gaming, Web]
+  added: 2026-12-24
+  source: devpost
+
+- name: Agora Edtech Sprint (HCM)
+  url: https://agora-edtech-sprint-hcm.devpost.com/
+  start: 2026-12-22
+  end: 2026-12-28
+  type: hackathon
+  format: in-person
+  location: Vietnam
+  audience: all
+  prize: $8,000
+  tags: [Communication, DevOps, Web]
+  added: 2026-12-24
+  source: devpost
+
+- name: Learn AR with SPECS
+  url: https://learn-specs.devpost.com/
+  start: 2026-12-22
+  end: 2027-01-25
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $2,500
+  tags: [AR/VR, AI, Design]
+  added: 2026-12-24
+  source: devpost
+
+- name: ETHChiangmai & Longevity Hackathon 2026
+  url: https://luma.com/oidh4wlb
+  start: 2026-12-25
+  end: 2026-12-27
+  type: hackathon
+  format: in-person
+  location: 4Seas Nimman Coliving Coworking Space, Thailand
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Codex Community Hackathon – Santa Cruz, Bolivia
+  url: https://luma.com/wyqx6eui
+  start: 2026-12-26
+  end: 2026-12-26
+  type: hackathon
+  format: in-person
+  location: GoWork Bolivia, Bolivia
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Godawari Hacks 2.0
+  url: https://hack.godawari.edu.np
+  start: 2026-12-26
+  end: 2026-12-27
+  type: hackathon
+  format: in-person
+  location: Īṭahari̇̄, Nepal
+  audience: high-school
+  tags: [Hack Club, students]
+  added: 2026-12-24
+  source: hackclub
+
+- name: NextGen STEM Hackathon
+  url: https://www.nextgenstem.xyz/
+  start: 2026-12-26
+  end: 2027-01-02
+  type: hackathon
+  format: online
+  location: Online
+  audience: high-school
+  tags: [Hack Club, students]
+  added: 2026-12-24
+  source: hackclub
+
+- name: HackTheCure
+  url: https://hackthecure.devpost.com/
+  start: 2026-12-27
+  end: 2027-01-02
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $CAD 1,540
+  tags: [Beginner Friendly, Health, Social Good]
+  added: 2026-12-24
+  source: devpost
+
+- name: hack-mas
+  url: https://hack-mas.devfolio.co/
+  start: 2026-12-30
+  end: 2026-12-31
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: evensonarisnord
+  url: https://evensonarisnord.devpost.com/
+  start: 2026-12-31
+  end: 2026-12-31
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $150
+  tags: [Communication, Databases]
+  added: 2026-12-24
+  source: devpost
+
+- name: Grok Bot Hackathon Toronto - December
+  url: https://luma.com/764wucsf
+  start: 2026-12-31
+  end: 2026-12-31
+  type: hackathon
+  format: in-person
+  location: Toronto, Ontario
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Brand Rebrand 2026
+  url: https://unstop.com/hackathons/brand-rebrand-2026-opencode-indian-institute-of-information-technology-iiit-allahabad-1878816
+  start: 2026-12-31
+  end: 2026-12-31
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: 5,000 INR
+  added: 2026-12-24
+  source: unstop
+
+- name: Interloop AI Hackathon
+  url: https://interloop-ai-hackathon.devpost.com/
+  start: 2027-01-01
+  end: 2027-01-07
+  type: hackathon
+  format: in-person
+  location: Gurugram, Delhi NCR (Exact Venue TBA)
+  audience: all
+  prize: ₹65,000
+  tags: [Cybersecurity, E-commerce/Retail, AI]
+  added: 2026-12-24
+  source: devpost
+
+- name: Codex Community Hackathon – Mumbai
+  url: https://luma.com/bha45xoq
+  start: 2027-01-02
+  end: 2027-01-03
+  type: hackathon
+  format: in-person
+  location: Mumbai, India
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Hack For Tomorrow 2026
+  url: https://hft2026.devfolio.co/
+  start: 2027-01-02
+  end: 2027-01-03
+  type: hackathon
+  format: in-person
+  location: Ernakulam, Keralam, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: Codex Community Hackathon – Ankara
+  url: https://luma.com/szeuw57t
+  start: 2027-01-03
+  end: 2027-01-03
+  type: hackathon
+  format: in-person
+  location: Çankaya, Türkiye
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: ada4her Case Championship 2027
+  url: https://ada4her.vercel.app/championship
+  start: 2027-01-05
+  end: 2027-01-20
+  deadline: 2027-01-05
+  type: competition
+  format: in-person
+  location: Almaty, Kazakhstan
+  audience: high-school
+  tags: [Kazakhstan]
+  added: 2026-12-24
+  source: hackathon.kz
+
+- name: Solieum - Solana Layer2 Testnet Builder Bounty
+  url: https://dorahacks.io/hackathon/2541
+  start: 2027-01-05
+  end: 2027-01-25
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $300
+  tags: [Blockchain, Layer 2, Developer Tools]
+  added: 2026-12-24
+  source: dorahacks
+
+- name: Startup Sengal 2027
+  url: https://startup-sengal-2026.devfolio.co/
+  start: 2027-01-06
+  end: 2027-01-07
+  type: hackathon
+  format: in-person
+  location: Chennai, Tamil Nadu, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: Clone Hackathon
+  url: https://unstop.com/hackathons/clone-hackathon-hax-baby-1838869
+  start: 2027-01-06
+  end: 2027-01-06
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: 180,000 INR
+  added: 2026-12-24
+  source: unstop
+
+- name: DeFy'27
+  url: https://defy-27.devpost.com/
+  start: 2027-01-08
+  end: 2027-01-10
+  type: hackathon
+  format: in-person
+  location: VIT Chennai
+  audience: all
+  prize: ₹100,000
+  tags: [Beginner Friendly, Blockchain, Open Ended]
+  added: 2026-12-24
+  source: devpost
+
+- name: Agentic AI Hackathon 3.0
+  url: https://luma.com/4yopi5px
+  start: 2027-01-08
+  end: 2027-01-08
+  type: hackathon
+  format: in-person
+  location: San Francisco, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: HACK THE MEMORY
+  url: https://luma.com/6dpnq6rm
+  start: 2027-01-08
+  end: 2027-01-09
+  type: hackathon
+  format: in-person
+  location: San Francisco, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: BrébeufHx 10.0
+  url: https://brebeufhackathon.com/
+  start: 2027-01-08
+  end: 2027-01-09
+  type: hackathon
+  format: in-person
+  location: Montreal, Quebec, Canada
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: Hack Canada 2027
+  url: https://hackcanada.org
+  start: 2027-01-08
+  end: 2027-01-10
+  type: hackathon
+  format: in-person
+  location: Toronto, Ontario, Canada
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: SheHacks+ 11
+  url: https://www.shehacks.ca/
+  start: 2027-01-08
+  end: 2027-01-10
+  type: hackathon
+  format: in-person
+  location: London, Ontario, Canada
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: World Models Overnight Hackathon
+  url: https://luma.com/2y5hhotz
+  start: 2027-01-09
+  end: 2027-01-10
+  type: hackathon
+  format: in-person
+  location: Sherlock.sh India HQ, India
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'Builders & Brews: n8n Mini Hackathon | Udaipur'
+  url: https://luma.com/n8n-9epk
+  start: 2027-01-09
+  end: 2027-01-09
+  type: hackathon
+  format: in-person
+  location: Dabok, India
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Cursor Hackathon Dallas
+  url: https://luma.com/spacexai-4piy
+  start: 2027-01-09
+  end: 2027-01-09
+  type: hackathon
+  format: in-person
+  location: Kiln, Dallas, Texas
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Robotics Inference Hackathon (General Instinct x Manifest Ventures)
+  url: https://luma.com/b8615otm
+  start: 2027-01-09
+  end: 2027-01-10
+  type: hackathon
+  format: in-person
+  location: San Francisco, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Vice City Global AI Hackathon
+  url: https://luma.com/agentic-201b
+  start: 2027-01-09
+  end: 2027-01-09
+  type: hackathon
+  format: in-person
+  location: Miami Dade College, Miami, Florida
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: SB Hacks XIII
+  url: https://sbhacks.com/
+  start: 2027-01-09
+  end: 2027-01-10
+  type: hackathon
+  format: in-person
+  location: Isla Vista, CA, United States
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: Flat Hack
+  url: https://flat-hack.devfolio.co/
+  start: 2027-01-09
+  end: 2027-01-10
+  type: hackathon
+  format: in-person
+  location: Noida, Uttar Pradesh, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: Dell x NVIDIA Hackathon / Local AI on Dell Pro Max with GB10
+  url: https://luma.com/x8j5yv7s
+  start: 2027-01-10
+  end: 2027-01-10
+  type: hackathon
+  format: in-person
+  location: The LAB Miami, Miami, Florida
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'VisionPsy Hackathon: Build Agents That See'
+  url: https://dorahacks.io/hackathon/2527
+  start: 2027-01-11
+  end: 2027-01-17
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $2,750
+  tags: [AI, computer vision, agents]
+  added: 2026-12-24
+  source: dorahacks
+
+- name: Qoder Beyond Coding AI Hackathon
+  url: https://luma.com/Qoderhack
+  start: 2027-01-12
+  end: 2027-01-12
+  type: hackathon
+  format: in-person
+  location: Singapore
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: AI x Finance Sciences Po Paris Hackathon
+  url: https://luma.com/er4gz5q5
+  start: 2027-01-12
+  end: 2027-01-13
+  type: hackathon
+  format: in-person
+  location: 27 Rue Saint-Guillaume, Paris, Île-de-France
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'Monthly Hakathon: AI Agent Hackathon Series'
+  url: https://luma.com/equitech-hackathon-01-12-27
+  start: 2027-01-12
+  end: 2027-01-12
+  type: hackathon
+  format: in-person
+  location: Menlo Park, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Automation on Tap · n8n + Lovable Hackathon Austin
+  url: https://luma.com/n8n-fv78
+  start: 2027-01-12
+  end: 2027-01-12
+  type: hackathon
+  format: in-person
+  location: Lazarus Brewing Co. Airport Blvd., Austin, Texas
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Moss Inference Hackathon (Bengaluru Edition)
+  url: https://moss-inference-hackathon-blb.devpost.com/
+  start: 2027-01-13
+  end: 2027-01-19
+  type: hackathon
+  format: in-person
+  location: OJone Building, Bengaluru.
+  audience: all
+  prize: ₹50,000
+  tags: [Databases, AI, Robotic Process Automation]
+  added: 2026-12-24
+  source: devpost
+
+- name: Codex Community Hackathon – Victoria
+  url: https://luma.com/euniae3s
+  start: 2027-01-13
+  end: 2027-01-13
+  type: hackathon
+  format: in-person
+  location: Victoria, BC
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'Hackmeister: хакатон в баре'
+  url: https://hackmeister.stavleak.com/ru
+  start: 2027-01-14
+  end: 2027-01-14
+  deadline: 2027-01-14
+  type: hackathon
+  format: in-person
+  location: Astana, Kazakhstan
+  audience: all
+  prize: Подарочные боксы от партнёра
+  tags: [Kazakhstan, AI, dev, gamedev]
+  added: 2026-12-24
+  source: hackathon.kz
+
+- name: Grok Build Hackathon The Hague
+  url: https://luma.com/grok-build-hackathon-the-hague
+  start: 2027-01-14
+  end: 2027-01-15
+  type: hackathon
+  format: in-person
+  location: Unknown University of Applied Sciences, Netherlands
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'Robot Hackathon: Sim to Real (West)'
+  url: https://luma.com/yak07534
+  start: 2027-01-14
+  end: 2027-01-15
+  type: hackathon
+  format: in-person
+  location: San Francisco, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Lovable Hackathon with LSE Generate And YFL
+  url: https://luma.com/ovixrq6q
+  start: 2027-01-14
+  end: 2027-01-14
+  type: hackathon
+  format: in-person
+  location: London, UK
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'HackStorm 3.0: Sense, Think and Act'
+  url: https://hackstorm3.devpost.com/
+  start: 2027-01-15
+  end: 2027-01-17
+  type: hackathon
+  format: in-person
+  location: San Francisco, California, USA
+  audience: all
+  prize: $5,200
+  tags: [DevOps, IoT, Robotic Process Automation]
+  added: 2026-12-24
+  source: devpost
+
+- name: 'Neighborhood Hacks: Accessibility Challenge 2027'
+  url: https://neighborhood-hacks-access-27.devpost.com/
+  start: 2027-01-15
+  end: 2027-01-19
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $5,660
+  tags: [Beginner Friendly, AI, Social Good]
+  added: 2026-12-24
+  source: devpost
+
+- name: Bay Area Hackathon
+  url: https://luma.com/qgarcdzw
+  start: 2027-01-15
+  end: 2027-01-15
+  type: hackathon
+  format: in-person
+  location: Berkeley, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Techacks 5.0
+  url: https://techacks.tech
+  start: 2027-01-15
+  end: 2027-01-16
+  type: hackathon
+  format: in-person
+  location: Rajpura, Punjab, India
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: UofTHacks
+  url: https://uofthacks.com/
+  start: 2027-01-15
+  end: 2027-01-17
+  type: hackathon
+  format: in-person
+  location: Toronto, Ontario, Canada
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: uOttaHack 9
+  url: https://2027.uottahack.ca/
+  start: 2027-01-15
+  end: 2027-01-17
+  type: hackathon
+  format: in-person
+  location: Ottawa, Ontario, Canada
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: Cruzhacks
+  url: https://cruzhacks.com
+  start: 2027-01-15
+  end: 2027-01-17
+  type: hackathon
+  format: in-person
+  location: Santa Cruz, California, United States
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: Green Rising Methane Innovation Challenge
+  url: https://zindi.africa/competitions/green-rising-methane-innovation-challenge
+  start: 2027-01-15
+  end: 2027-04-18
+  type: competition
+  format: online
+  location: Online
+  audience: all
+  prize: $10,000
+  tags: [AI, data]
+  added: 2026-12-24
+  source: zindi
+
+- name: '200 OK: Web Data for AI Agents Hackathon by Oxylabs'
+  url: https://luma.com/oxylabssg
+  start: 2027-01-16
+  end: 2027-01-16
+  type: hackathon
+  format: in-person
+  location: Singapore
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Applied AI Hackathon
+  url: https://luma.com/mistral-jqs5
+  start: 2027-01-16
+  end: 2027-01-16
+  type: hackathon
+  format: in-person
+  location: Paris, France
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'Shelf Life: The CPG Hackathon'
+  url: https://luma.com/npg-hack-nyc
+  start: 2027-01-16
+  end: 2027-01-16
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'Cold Call: The GTM Hackathon'
+  url: https://luma.com/gtm-hack-nyc
+  start: 2027-01-16
+  end: 2027-01-16
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Form & Function AI Hackathon
+  url: https://luma.com/formandfunctionhack
+  start: 2027-01-16
+  end: 2027-01-16
+  type: hackathon
+  format: in-person
+  location: The LAB Miami, Miami, Florida
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: DataHacks
+  url: https://datahacks.ds3ucsd.com
+  start: 2027-01-16
+  end: 2027-01-17
+  type: hackathon
+  format: in-person
+  location: La Jolla, California, United States
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: McHacks 14
+  url: https://mchacks.ca/
+  start: 2027-01-16
+  end: 2027-01-17
+  type: hackathon
+  format: in-person
+  location: Montreal, Quebec, Canada
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: nwHacks
+  url: https://nwhacks.io/
+  start: 2027-01-16
+  end: 2027-01-17
+  type: hackathon
+  format: in-person
+  location: Vancouver, British Columbia, Canada
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: QWER Hacks
+  url: https://www.qwerhacks.com/
+  start: 2027-01-16
+  end: 2027-01-17
+  type: hackathon
+  format: in-person
+  location: Los Angeles, CA, United States
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: HackBI X
+  url: https://hackbi.org/
+  start: 2027-01-16
+  end: 2027-01-17
+  type: hackathon
+  format: in-person
+  location: Alexandria, Virginia, United States
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: GOA BUILDATHON 27
+  url: https://goa-buildathon.devfolio.co/
+  start: 2027-01-16
+  end: 2027-01-17
+  type: hackathon
+  format: in-person
+  location: Goa, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: PeakHacks 2027
+  url: https://peakhacks-2027.devfolio.co/
+  start: 2027-01-16
+  end: 2027-01-17
+  type: hackathon
+  format: in-person
+  location: Hamirpur, Himachal Pradesh, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: Daytona HackSprint Singapore - New Year Hack
+  url: https://luma.com/daytona0117
+  start: 2027-01-17
+  end: 2027-01-17
+  type: hackathon
+  format: in-person
+  location: Singapore
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Women in Data 2026
+  url: https://women-in-data-2026.devpost.com/
+  start: 2027-01-20
+  end: 2027-01-23
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: €500
+  tags: [Education, Fintech, AI]
+  added: 2026-12-24
+  source: devpost
+
+- name: 'AI-Augmented Maker Hackathon: From Ideas to Physical Objects'
+  url: https://calendar.mit.edu/event/ai-augmented-maker-hackathon
+  start: 2027-01-20
+  end: 2027-01-20
+  type: hackathon
+  format: in-person
+  location: Boston, MA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Grok Bot Hackathon Toronto - January
+  url: https://luma.com/e9brshxg
+  start: 2027-01-21
+  end: 2027-01-21
+  type: hackathon
+  format: in-person
+  location: Toronto, Ontario
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: LNMHacks 9.0
+  url: https://dorahacks.io/hackathon/2523
+  start: 2027-01-22
+  end: 2027-01-24
+  type: hackathon
+  format: in-person
+  location: The LNM Institute Of Information Technology
+  audience: all
+  prize: $15,000
+  tags: [Blockchain, AI, AI x Web3]
+  added: 2026-12-24
+  source: dorahacks
+
+- name: HackCWRU2027
+  url: https://hackcwru2027.devpost.com/
+  start: 2027-01-22
+  end: 2027-01-24
+  type: hackathon
+  format: in-person
+  location: Sears Think[box]
+  audience: all
+  prize: $10,000
+  tags: [Enterprise, AI, Social Good]
+  added: 2026-12-24
+  source: devpost
+
+- name: 7th Annual Energy AI Hackathon
+  url: https://kbhenergycenter.utexas.edu/events/7th-annual-energy-ai-hackathon
+  start: 2027-01-22
+  end: 2027-01-24
+  type: hackathon
+  format: in-person
+  location: Forty Acres, Austin
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'Builders & Brews: Hack Edition London'
+  url: https://luma.com/builders-nx5e
+  start: 2027-01-22
+  end: 2027-01-22
+  type: hackathon
+  format: in-person
+  location: London, UK
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: TechNova
+  url: https://itstechnova.org/
+  start: 2027-01-22
+  end: 2027-01-24
+  type: hackathon
+  format: in-person
+  location: Waterloo, Ontario, Canada
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: HACK WITH GDG S4
+  url: https://hack-with-gdg-s4.devfolio.co/
+  start: 2027-01-22
+  end: 2027-01-24
+  type: hackathon
+  format: in-person
+  location: KSR Kalvi Nagar, Tamil Nadu, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: HACK 6.0
+  url: https://hack-1736.devfolio.co/
+  start: 2027-01-22
+  end: 2027-01-24
+  type: hackathon
+  format: in-person
+  location: Hamirpur, Himachal Pradesh, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: H.A.R.D. Hack 2027
+  url: https://h-a-r-d-hack-2027.devpost.com/
+  start: 2027-01-23
+  end: 2027-01-24
+  type: hackathon
+  format: in-person
+  location: University of California - Jacobs Hall
+  audience: all
+  prize: $300
+  tags: [Beginner Friendly, Education, Health]
+  added: 2026-12-24
+  source: devpost
+
+- name: JerseyJam
+  url: https://jerseyjam.devpost.com/
+  start: 2027-01-23
+  end: 2027-01-30
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $1,000
+  tags: [Beginner Friendly, Design, Open Ended]
+  added: 2026-12-24
+  source: devpost
+
+- name: London Aerospace Hackathon
+  url: https://luma.com/tqnpm7ih
+  start: 2027-01-23
+  end: 2027-01-24
+  type: hackathon
+  format: in-person
+  location: London, UK
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'Deploy RL: Street Fighter Hackathon & Talent Draft'
+  url: https://luma.com/yfsjkv2u
+  start: 2027-01-23
+  end: 2027-01-24
+  type: hackathon
+  format: in-person
+  location: London, UK
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: AI GTM Hackathon London
+  url: https://luma.com/l7d0h93e
+  start: 2027-01-23
+  end: 2027-01-23
+  type: hackathon
+  format: in-person
+  location: London, UK
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: PLAiGround Pediatric AI Hackathon
+  url: https://playful-ai-ground.lovable.app
+  start: 2027-01-23
+  end: 2027-01-24
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'Build the AI Harness: AI Agent Hackathon for Regulated Industries'
+  url: https://luma.com/ropeo7nv
+  start: 2027-01-23
+  end: 2027-01-23
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Zero-Human Company Hackathon by Terac
+  url: https://luma.com/jslnmugk
+  start: 2027-01-23
+  end: 2027-01-23
+  type: hackathon
+  format: in-person
+  location: San Francisco, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: '× MIT Hack Day: Peptides - Claims vs Evidence'
+  url: https://luma.com/sfxmit-peptides-staged
+  start: 2027-01-23
+  end: 2027-01-23
+  type: hackathon
+  format: in-person
+  location: San Francisco, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Earth Hacks 2027
+  url: https://earthhacks.dev
+  start: 2027-01-23
+  end: 2027-01-24
+  type: hackathon
+  format: in-person
+  location: San Francisco, United States
+  audience: high-school
+  tags: [Hack Club, students]
+  added: 2026-12-24
+  source: hackclub
+
+- name: Mango Hacks
+  url: https://mangohacks.ecily.org
+  start: 2027-01-23
+  end: 2027-01-23
+  type: hackathon
+  format: in-person
+  location: Pleasanton, United States
+  audience: high-school
+  tags: [Hack Club, students]
+  added: 2026-12-24
+  source: hackclub
+
+- name: Sentinel Hacks
+  url: https://www.sentinelhacks.tech/
+  start: 2027-01-23
+  end: 2027-01-23
+  type: hackathon
+  format: in-person
+  location: Sunnyvale, United States
+  audience: high-school
+  tags: [Hack Club, students]
+  added: 2026-12-24
+  source: hackclub
+
+- name: DevNexus Vidisha
+  url: https://devnexus-3.devfolio.co/
+  start: 2027-01-24
+  end: 2027-01-24
+  type: hackathon
+  format: in-person
+  location: Vidisha, Madhya Pradesh, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: GNEC Hackathon 2027 Winter - Compete For UN-Affiliated/NGO Internships & Prizes
+  url: https://gnec-hackathon-2027-winter.devpost.com/
+  start: 2027-01-26
+  end: 2027-03-26
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $700
+  tags: [Beginner Friendly, Education, Social Good]
+  added: 2026-12-24
+  source: devpost
+
+- name: XYRON FLAGFALL 2027
+  url: https://unstop.com/hackathons/xyron-flagfall-2027-xyronone-1881178
+  start: 2027-01-26
+  end: 2027-01-26
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: 230,000 INR
+  added: 2026-12-24
+  source: unstop
+
+- name: Launchly Project Sprint
+  url: https://launchlyapp.devpost.com/
+  start: 2027-01-27
+  end: 2027-02-24
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $1,500
+  tags: [Beginner Friendly, Open Ended, Social Good]
+  added: 2026-12-24
+  source: devpost
+
+- name: Content and Conversation Design AI Hackathon
+  url: https://www.eventbrite.co.uk/e/tickets-2006243480256
+  start: 2027-01-28
+  end: 2027-01-28
+  type: hackathon
+  format: in-person
+  location: London, UK
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Health Hackathon 3.0
+  url: https://health-hackathon.devfolio.co/
+  start: 2027-01-28
+  end: 2027-01-29
+  type: hackathon
+  format: in-person
+  location: Kothri Kalan, Madhya Pradesh, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: Build for Illinois 2027
+  url: https://build-for-illinois-2027.devpost.com/
+  start: 2027-01-29
+  end: 2027-01-31
+  type: hackathon
+  format: in-person
+  location: iSchool Hub, 4th Floor
+  audience: all
+  prize: $2,500
+  tags: [Beginner Friendly, Design, Open Ended]
+  added: 2026-12-24
+  source: devpost
+
+- name: Agents & APIs Hackathon - Postman x Anthropic
+  url: https://luma.com/anthropic-postman-SF-hackathon
+  start: 2027-01-29
+  end: 2027-01-29
+  type: hackathon
+  format: in-person
+  location: San Francisco, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Innerve 11.0
+  url: https://www.innerve.tech/
+  start: 2027-01-29
+  end: 2027-01-30
+  type: hackathon
+  format: in-person
+  location: Pune, maharashtra, India
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: ElleHacks
+  url: https://ellehacks.com/
+  start: 2027-01-29
+  end: 2027-01-31
+  type: hackathon
+  format: in-person
+  location: North York, Ontario, Canada
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: QHacks
+  url: https://qhacks.io
+  start: 2027-01-29
+  end: 2027-01-31
+  type: hackathon
+  format: in-person
+  location: Kingston, Ontario, Canada
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: HackHive
+  url: https://www.hackhive.ca/
+  start: 2027-01-29
+  end: 2027-01-31
+  type: hackathon
+  format: in-person
+  location: Oshawa, Ontario, Canada
+  audience: students
+  tags: [MLH, students]
+  added: 2026-12-24
+  source: mlh
+
+- name: hack55
+  url: https://hack55.org
+  start: 2027-01-29
+  end: 2027-02-01
+  type: hackathon
+  format: online
+  location: Online
+  audience: high-school
+  tags: [Hack Club, students]
+  added: 2026-12-24
+  source: hackclub
+
+- name: HackJNU5.0
+  url: https://hackjnu5.devfolio.co/
+  start: 2027-01-29
+  end: 2027-01-30
+  type: hackathon
+  format: in-person
+  location: New Delhi, Delhi, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: HackCelerate'27
+  url: https://hackcelerate27.devfolio.co/
+  start: 2027-01-29
+  end: 2027-01-30
+  type: hackathon
+  format: in-person
+  location: Chennai, Tamil Nadu, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: NSH @RPI 2027
+  url: https://nsh-rpi-2027.devpost.com/
+  start: 2027-01-30
+  end: 2027-01-31
+  type: hackathon
+  format: in-person
+  location: RPI DCC
+  audience: all
+  prize: $3,600
+  tags: [Beginner Friendly, Productivity, Social Good]
+  added: 2026-12-24
+  source: devpost
+
+- name: Daytona HackSprint Tokyo Hackathon Tokyo
+  url: https://luma.com/daytona0130
+  start: 2027-01-30
+  end: 2027-01-30
+  type: hackathon
+  format: in-person
+  location: Shinagawa City, Japan
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'HACKCEPTION: A hack within a hack'
+  url: https://luma.com/xjd0fs6x
+  start: 2027-01-30
+  end: 2027-01-30
+  type: hackathon
+  format: in-person
+  location: London, UK
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: AI Hackathon
+  url: https://www.eventbrite.co.uk/e/tickets-2004643621034
+  start: 2027-01-30
+  end: 2027-01-30
+  type: hackathon
+  format: in-person
+  location: London, UK
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: AI Necklace Hackathon
+  url: https://luma.com/silicon-alley-hack
+  start: 2027-01-30
+  end: 2027-01-30
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: The TempleOS Hackathon
+  url: https://nyc.aitinkerers.org/p/the-templeos-hackathon
+  start: 2027-01-30
+  end: 2027-01-30
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Exea Labs - All In Hackathon
+  url: https://luma.com/7oxslbic
+  start: 2027-01-30
+  end: 2027-01-30
+  type: hackathon
+  format: in-person
+  location: Pleasanton, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: ASU Video to Embodied AI Hackathon
+  url: https://www.eventbrite.com/e/tickets-2004287935168
+  start: 2027-01-30
+  end: 2027-01-30
+  type: hackathon
+  format: in-person
+  location: Arizona State University
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Toronto Physical AI Hackathon
+  url: https://luma.com/9evwpvio
+  start: 2027-01-30
+  end: 2027-01-30
+  type: hackathon
+  format: in-person
+  location: Toronto, ON
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Beacon Hacks
+  url: https://beaconhacks.com
+  start: 2027-01-30
+  end: 2027-01-31
+  type: hackathon
+  format: in-person
+  location: Belmont, United States
+  audience: high-school
+  tags: [Hack Club, students]
+  added: 2026-12-24
+  source: hackclub
+
+- name: Makeathon 9.0
+  url: https://makeathon-9.devfolio.co/
+  start: 2027-01-30
+  end: 2027-01-31
+  type: hackathon
+  format: in-person
+  location: Patiala, Punjab, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: Astrathon
+  url: https://astrathon.devfolio.co/
+  start: 2027-01-30
+  end: 2027-01-31
+  type: hackathon
+  format: in-person
+  location: Hamirpur, Himachal Pradesh, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: Texus 2027
+  url: https://texus27.devfolio.co/
+  start: 2027-01-31
+  end: 2027-01-31
+  type: hackathon
+  format: in-person
+  location: Chennai, Tamil Nadu, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: Winter of Code Social 2026
+  url: https://unstop.com/hackathons/winter-of-code-social-2026-code-social-1841253
+  start: 2027-01-31
+  end: 2027-01-31
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  added: 2026-12-24
+  source: unstop
+
+- name: BUILDARENA Hackathon 2027
+  url: https://luma.com/buildarena-2027
+  start: 2027-02-03
+  end: 2027-02-04
+  type: hackathon
+  format: in-person
+  location: Strawberry Arena, Sweden
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Codex Community Hackathon – tech&fest
+  url: https://luma.com/lpmtt6in
+  start: 2027-02-04
+  end: 2027-02-04
+  type: hackathon
+  format: in-person
+  location: Alpexpo, France
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: haxfinity
+  url: https://haxfinity.devfolio.co/
+  start: 2027-02-04
+  end: 2027-02-05
+  type: hackathon
+  format: in-person
+  location: Myladi, Kerala, India
+  audience: all
+  tags: [FinTech, AI, HealthTech]
+  added: 2026-12-24
+  source: devfolio
+
+- name: BurHacks - AI For The Little Things
+  url: https://burhacks.devpost.com/
+  start: 2027-02-05
+  end: 2027-02-12
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: $4,590
+  tags: [AR/VR, AI, Open Ended]
+  added: 2026-12-24
+  source: devpost
+
+- name: SpaceXAI Hackathon Indonesia
+  url: https://luma.com/d4b0eg4v
+  start: 2027-02-05
+  end: 2027-02-07
+  type: hackathon
+  format: in-person
+  location: Jakarta
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Convergence-1.0
+  url: https://convergence2027.devfolio.co/
+  start: 2027-02-05
+  end: 2027-02-06
+  type: hackathon
+  format: in-person
+  location: Kalyani, West Bengal, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: Decisions Modeling for Greater Philadelphia
+  url: https://tbd-hackathon.devpost.com/
+  start: 2027-02-06
+  end: 2027-02-06
+  type: hackathon
+  format: in-person
+  location: Pennovation Works
+  audience: all
+  prize: $2,500
+  tags: [AI, Web, Enterprise]
+  added: 2026-12-24
+  source: devpost
+
+- name: Wearables Hackathon
+  url: https://luma.com/egrsmmq0
+  start: 2027-02-06
+  end: 2027-02-06
+  type: hackathon
+  format: in-person
+  location: The Delta, Berlin
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'Park Avenue: The Real Estate Hackathon'
+  url: https://luma.com/real-estate-hack
+  start: 2027-02-06
+  end: 2027-02-06
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: HackTU 8.0
+  url: https://hacktu-8.devfolio.co/
+  start: 2027-02-06
+  end: 2027-02-07
+  type: hackathon
+  format: in-person
+  location: Patiala, Punjab, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: BeyondCode Hackaton
+  url: https://luma.com/6hfklip9
+  start: 2027-02-08
+  end: 2027-02-12
+  type: hackathon
+  format: in-person
+  location: King Juan Carlos University Fuenlabrada Campus, Spain
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: NTU Beyond Binary Techathon 2027
+  url: https://ntu-beyond-binary-2027.devpost.com/
+  start: 2027-02-09
+  end: 2027-02-13
+  type: hackathon
+  format: in-person
+  location: Singapore
+  audience: all
+  prize: $10,000
+  tags: [Beginner Friendly, AI]
+  added: 2026-12-24
+  source: devpost
+
+- name: 'Monthly Hakathon: AI Agent Hackathon Series'
+  url: https://luma.com/equitech-hackathon-27-0209
+  start: 2027-02-09
+  end: 2027-02-09
+  type: hackathon
+  format: in-person
+  location: Menlo Park, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Cyber Defense Hackathon – Applied AI Hackathon
+  url: https://luma.com/9mmgtewe
+  start: 2027-02-12
+  end: 2027-02-13
+  type: hackathon
+  format: in-person
+  location: Shibuya, Japan
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: PHANTOM
+  url: https://phantom.hackclub.com
+  start: 2027-02-12
+  end: 2027-02-14
+  type: hackathon
+  format: in-person
+  location: Philadelphia, United States
+  audience: high-school
+  tags: [Hack Club, students]
+  added: 2026-12-24
+  source: hackclub
+
+- name: 'Shelf Life: The CPG Hackathon'
+  url: https://luma.com/cpg-hack-nyc
+  start: 2027-02-13
+  end: 2027-02-13
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: AI Genesis Hacks 2027
+  url: https://luma.com/sxb7ae0h
+  start: 2027-02-13
+  end: 2027-02-13
+  type: hackathon
+  format: in-person
+  location: San Jose, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Minefesto 2K27
+  url: https://minefesto2k27.devfolio.co/
+  start: 2027-02-13
+  end: 2027-02-14
+  type: hackathon
+  format: in-person
+  location: Kolkata, West Bengal, India
+  audience: all
+  tags: [Blockchain, AI]
+  added: 2026-12-24
+  source: devfolio
+
+- name: MedTech Innovators Challenge
+  url: https://medtech-innovators-challenge.devfolio.co/
+  start: 2027-02-15
+  end: 2027-02-17
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  tags: [Design, AI, HealthTech]
+  added: 2026-12-24
+  source: devfolio
+
+- name: Project Zero 2027
+  url: https://unstop.com/hackathons/project-zero-2027-international-36-hour-online-hackathon-code-a-nova-1870719
+  start: 2027-02-15
+  end: 2027-02-15
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  added: 2026-12-24
+  source: unstop
+
+- name: Hacktelier - HETIC - 3 Days to Turn an Idea into a Project
+  url: https://hackathonhub.eu/events/hacktelier-hetic-3-jours-pour-passer-de-l-idee-au-projet-paris-2027
+  start: 2027-02-16
+  end: 2027-02-18
+  type: hackathon
+  format: in-person
+  location: Paris
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'Builders & Brews: Hack Edition Berlin'
+  url: https://luma.com/builders-ub7l
+  start: 2027-02-17
+  end: 2027-02-17
+  type: hackathon
+  format: in-person
+  location: Berlin, Germany
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: HACK2027
+  url: https://hack2027.devfolio.co/
+  start: 2027-02-18
+  end: 2027-02-19
+  type: hackathon
+  format: in-person
+  location: Chennai, Tamil Nadu, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: CityAI x OpenMercato Hackathon
+  url: https://www.meetup.com/ai-london/events/317748673
+  start: 2027-02-19
+  end: 2027-02-20
+  type: hackathon
+  format: in-person
+  location: London, UK
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: RebelHacks 2027
+  url: https://rebelhacks-2027.devpost.com/
+  start: 2027-02-20
+  end: 2027-02-21
+  type: hackathon
+  format: in-person
+  location: University of Nevada Las Vegas, SEB 1311
+  audience: all
+  prize: $2,500
+  tags: [Beginner Friendly, Open Ended, Web]
+  added: 2026-12-24
+  source: devpost
+
+- name: Agentic Startup Hackathon
+  url: https://luma.com/xmqtodjc
+  start: 2027-02-22
+  end: 2027-02-22
+  type: hackathon
+  format: in-person
+  location: San Francisco, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: HackTCNJ 2027
+  url: https://hacktcnj-2027.devpost.com/
+  start: 2027-02-27
+  end: 2027-02-28
+  type: hackathon
+  format: in-person
+  location: The College of New Jersey
+  audience: all
+  tags: [Beginner Friendly, Cybersecurity, Design]
+  added: 2026-12-24
+  source: devpost
+
+- name: Pakistan Hardware Hack 27
+  url: https://teenhacks.org/
+  start: 2027-02-27
+  end: 2027-02-28
+  type: hackathon
+  format: in-person
+  location: Lahore, Pakistan
+  audience: high-school
+  tags: [Hack Club, students]
+  added: 2026-12-24
+  source: hackclub
+
+- name: doubleSlash 5.0
+  url: https://doubleslash5.devfolio.co/
+  start: 2027-02-27
+  end: 2027-02-28
+  type: hackathon
+  format: in-person
+  location: Bidhannagar, West Bengal, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: RECKON 8.0
+  url: https://reckon8.devfolio.co/
+  start: 2027-02-27
+  end: 2027-02-28
+  type: hackathon
+  format: in-person
+  location: Mogra, Rajasthan, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: 'Hackpulse : The heist'
+  url: https://hackpulse-the-heist.devfolio.co/
+  start: 2027-02-27
+  end: 2027-02-27
+  type: hackathon
+  format: in-person
+  location: Jaipur, Rajasthan, India
+  audience: all
+  tags: [FinTech, AI, HealthTech]
+  added: 2026-12-24
+  source: devfolio
+
+- name: Tech to Treasure Hackathon
+  url: https://techtotreasure.devpost.com/
+  start: 2027-03-03
+  end: 2027-03-10
+  type: hackathon
+  format: in-person
+  location: Tully Community Branch Library
+  audience: all
+  prize: $450
+  tags: [Beginner Friendly, Education, Social Good]
+  added: 2026-12-24
+  source: devpost
+
+- name: HR Tech Hack 2.0
+  url: https://luma.com/hr-hack-nyc-2.0
+  start: 2027-03-05
+  end: 2027-03-05
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Electrothon 9.0
+  url: https://electrothon-9.devfolio.co/
+  start: 2027-03-05
+  end: 2027-03-07
+  type: hackathon
+  format: in-person
+  location: Hamirpur, Himachal Pradesh, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: DAY ZERO 2027 x Breadboard
+  url: https://day-zero27.devfolio.co/
+  start: 2027-03-06
+  end: 2027-03-07
+  type: hackathon
+  format: in-person
+  location: Vallikavu, Keralam, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: Diversion 2k27
+  url: https://diversion2k27.devfolio.co/
+  start: 2027-03-06
+  end: 2027-03-07
+  type: hackathon
+  format: in-person
+  location: Bidhannagar, West Bengal, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: Binary v3
+  url: https://binary-v3.devfolio.co/
+  start: 2027-03-13
+  end: 2027-03-14
+  type: hackathon
+  format: in-person
+  location: Kalyani, West Bengal, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: checkpoint journeys — hanoi
+  url: https://checkpoint-journeys-hanoi.devpost.com/
+  start: 2027-03-19
+  end: 2027-03-20
+  type: hackathon
+  format: in-person
+  location: True North International School
+  audience: all
+  prize: $9,934
+  tags: [Beginner Friendly, Open Ended, Social Good]
+  added: 2026-12-24
+  source: devpost
+
+- name: 'Suits: The Legal AI Hackathon'
+  url: https://luma.com/legal-hack-nyc
+  start: 2027-03-19
+  end: 2027-03-19
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: DevsHouse'27
+  url: https://devshouse27.devfolio.co/
+  start: 2027-03-19
+  end: 2027-03-21
+  type: hackathon
+  format: in-person
+  location: Chennai, Tamil Nadu, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: Hacktonix '27
+  url: https://hacktonix-27.devfolio.co/
+  start: 2027-03-27
+  end: 2027-03-28
+  type: hackathon
+  format: in-person
+  location: Rajpur Sonarpur, West Bengal, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: EDUC-A-THON '27
+  url: https://educathon.devfolio.co/
+  start: 2027-03-27
+  end: 2027-03-28
+  type: hackathon
+  format: in-person
+  location: Kolkata, West Bengal, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: Touch Some Grass
+  url: https://touch-some-grass.devfolio.co/
+  start: 2027-03-28
+  end: 2027-03-30
+  type: hackathon
+  format: in-person
+  location: Chennai, Tamil Nadu, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: ECLIPSE 7.0
+  url: https://eclipse.devfolio.co/
+  start: 2027-04-02
+  end: 2027-04-04
+  type: hackathon
+  format: in-person
+  location: Patiala, Punjab, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: 'Out of Office: Travel x Creator Hackathon'
+  url: https://luma.com/travel-creator-hack
+  start: 2027-04-10
+  end: 2027-04-10
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: ETHGlobal Cannes 2027
+  url: https://ethglobal.com/events/cannes2027
+  start: 2027-04-14
+  end: 2027-04-16
+  type: hackathon
+  format: in-person
+  location: Cannes, France
+  audience: all
+  tags: [Ethereum, web3]
+  added: 2026-12-24
+  source: ethglobal
+
+- name: Creator Money Hackathon | NY Fintech Week 2027
+  url: https://luma.com/genztea-0sk9
+  start: 2027-04-17
+  end: 2027-04-17
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: FIrebird Hacks
+  url: https://ahs.phoenixbot.org/
+  start: 2027-04-17
+  end: 2027-04-17
+  type: hackathon
+  format: in-person
+  location: Oak Hall, United States
+  audience: high-school
+  tags: [Hack Club, students]
+  added: 2026-12-24
+  source: hackclub
+
+- name: Telos Hacks
+  url: https://hack.telost.org
+  start: 2027-04-17
+  end: 2027-04-18
+  type: hackathon
+  format: in-person
+  location: San Francisco, United States
+  audience: high-school
+  tags: [Hack Club, students]
+  added: 2026-12-24
+  source: hackclub
+
+- name: Susegad Sprint 2027
+  url: https://susegad-sprint-1.devfolio.co/
+  start: 2027-04-21
+  end: 2027-05-14
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: BearHacks 2027
+  url: https://bearhacks2027.devpost.com/
+  start: 2027-04-23
+  end: 2027-04-25
+  type: hackathon
+  format: in-person
+  location: Sheridan College Hazel McCallion Campus
+  audience: all
+  prize: $CAD 10,000
+  tags: [AI, Mobile, Web]
+  added: 2026-12-24
+  source: devpost
+
+- name: Beyond Limits 2027
+  url: https://unstop.com/hackathons/beyond-limits-2027-beunwrapd-1844080
+  start: 2027-04-24
+  end: 2027-04-24
+  type: hackathon
+  format: online
+  location: Online
+  audience: all
+  prize: 450,000 INR
+  added: 2026-12-24
+  source: unstop
+
+- name: Off The Way
+  url: https://off-the-way.devfolio.co/
+  start: 2027-04-30
+  end: 2027-05-01
+  type: hackathon
+  format: in-person
+  location: Mumbai, Maharashtra, India
+  audience: all
+  added: 2026-12-24
+  source: devfolio
+
+- name: 'Sell Me This Pen: The Fintech Hackathon'
+  url: https://luma.com/fintech-hack-nyc
+  start: 2027-05-01
+  end: 2027-05-01
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'First Layer: The 3D Printing Hackathon'
+  url: https://luma.com/3d-print-hack
+  start: 2027-05-15
+  end: 2027-05-15
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Agentic Startup Hackathon
+  url: https://luma.com/z4nz4knm
+  start: 2027-05-21
+  end: 2027-05-21
+  type: hackathon
+  format: in-person
+  location: San Francisco, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: VC hackathon - Tech Week by a16z Edition
+  url: https://luma.com/vc-hack-tech-week
+  start: 2027-05-29
+  end: 2027-05-29
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: DeveloperWeek New York 2027 Hackathon
+  url: https://developerweek-new-york-2027.devpost.com/
+  start: 2027-05-31
+  end: 2027-06-17
+  type: hackathon
+  format: hybrid
+  location: Meadowlands Exposition Center + Online
+  audience: all
+  prize: $12,500
+  tags: [DevOps, Enterprise, AI]
+  added: 2026-12-24
+  source: devpost
+
+- name: Almaden Hacks
+  url: https://almadenhacks.com
+  start: 2027-06-05
+  end: 2027-06-05
+  type: hackathon
+  format: in-person
+  location: San Jose, United States
+  audience: high-school
+  tags: [Hack Club, students]
+  added: 2026-12-24
+  source: hackclub
+
+- name: ETHGlobal New York 2027
+  url: https://ethglobal.com/events/newyork2027
+  start: 2027-06-14
+  end: 2027-06-16
+  type: hackathon
+  format: in-person
+  location: New York City, United States
+  audience: all
+  tags: [Ethereum, web3]
+  added: 2026-12-24
+  source: ethglobal
+
+- name: 'Galuxium Nexus V3: The Global AI, Autonomous Systems & Venture SaaS Championship'
+  url: https://unstop.com/hackathons/galuxium-nexus-v3-the-global-ai-autonomous-systems-venture-saas-championship-galuxium-1800395
+  start: 2027-07-30
+  end: 2027-07-30
+  type: competition
+  format: online
+  location: Online
+  audience: all
+  prize: 1,500,000 INR
+  added: 2026-12-24
+  source: unstop
+
+- name: ETHGlobal Tokyo 2027
+  url: https://ethglobal.com/events/tokyo2027
+  start: 2027-08-23
+  end: 2027-08-25
+  type: hackathon
+  format: in-person
+  location: Tokyo, Japan
+  audience: all
+  tags: [Ethereum, web3]
+  added: 2026-12-24
+  source: ethglobal
+
+- name: DevNetwork [API + Cloud + AI] Hackathon 2027
+  url: https://devnetwork-api-hackathon-2027.devpost.com/
+  start: 2027-09-03
+  end: 2027-09-10
+  type: hackathon
+  format: hybrid
+  location: Santa Clara Convention Center and Online
+  audience: all
+  prize: $12,500
+  tags: [IoT, Low/No Code, AI]
+  added: 2026-12-24
+  source: devpost
+
+- name: Agentic Startup Hackathon
+  url: https://luma.com/z4t54o4q
+  start: 2027-09-17
+  end: 2027-09-17
+  type: hackathon
+  format: in-person
+  location: San Francisco, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Deep Tech Creator Hackathon | Climate Week NYC
+  url: https://luma.com/genztea-imka
+  start: 2027-09-25
+  end: 2027-09-25
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: Consumer Creator Hackathon | Advertising Week
+  url: https://luma.com/genztea-y8sr
+  start: 2027-09-28
+  end: 2027-09-28
+  type: hackathon
+  format: in-person
+  location: New York City, NY
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: 'B2B Tech Creator Hackathon: Tech Week'
+  url: https://luma.com/genztea-p2y4
+  start: 2027-10-09
+  end: 2027-10-09
+  type: hackathon
+  format: in-person
+  location: San Francisco, CA
+  audience: all
+  tags: [AI]
+  added: 2026-12-24
+  source: cerebral-valley
+
+- name: ETHGlobal Lisbon 2027
+  url: https://ethglobal.com/events/lisbon2027
+  start: 2027-10-14
+  end: 2027-10-16
+  type: hackathon
+  format: in-person
+  location: Lisbon, Portugal
+  audience: all
+  tags: [Ethereum, web3]
+  added: 2026-12-24
+  source: ethglobal

@@ -45,7 +45,7 @@
 
 ## Ближайшие хакатоны
 
-Календарь с фильтрами по дате, типу, формату и «в Казахстане»: [открыть на сайте](https://muhamed-kanapiya.github.io/zerohack-kit/ru/hackathons/). Обновляется автоматически два раза в неделю из hackathon.kz, artificial.kz, Devpost, Starfield Labs, Cerebral Valley и MLH, можно подписаться в Google Календаре. Данные — в [`library/hackathons.yml`](library/hackathons.yml). Знаешь хакатон? **[Добавь его](../../issues/new?template=add-hackathon.yml)**.
+Календарь с фильтрами по дате, типу, формату и «в Казахстане»: [открыть на сайте](https://muhamed-kanapiya.github.io/zerohack-kit/ru/hackathons/). Обновляется автоматически два раза в неделю из 14 источников (DoraHacks, Devpost, hackathon.kz, artificial.kz, MLH, Devfolio, Cerebral Valley, ETHGlobal и других), можно подписаться в Google Календаре. Данные — в [`library/hackathons.yml`](library/hackathons.yml). Знаешь хакатон? **[Добавь его](../../issues/new?template=add-hackathon.yml)**.
 
 ## Бесплатные кредиты и бонусы
 

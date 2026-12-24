@@ -1,6 +1,6 @@
 name: Hackathons autopilot
 
-# Twice a week: pull new hackathons from Devpost, Starfield Labs, Cerebral Valley and MLH,
+# Twice a week: pull new hackathons from 14 sources (DoraHacks, Devpost, hackathon.kz, MLH and others),
 # append them to library/hackathons.yml and commit. The website redeploys right after.
 on:
   schedule:
@@ -9,7 +9,7 @@ on:
     inputs:
       max_new:
         description: "Max new hackathons per run"
-        default: "25"
+        default: "40"
 
 permissions:
   contents: write
@@ -32,7 +32,7 @@ jobs:
       - name: Fetch new hackathons
         working-directory: site
         env:
-          MAX_NEW: ${{ github.event.inputs.max_new || '25' }}
+          MAX_NEW: ${{ github.event.inputs.max_new || '40' }}
         run: node scripts/hackathons-autopilot.mjs
       - name: Check the site still builds
         working-directory: site
