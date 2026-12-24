@@ -3320,3 +3320,16 @@
   tags: [Ethereum, web3]
   added: 2026-12-24
   source: ethglobal
+
+- name: CODE RED 5.0
+  url: https://code-red-5-0-32464.devpost.com/
+  start: 2027-01-13
+  end: 2027-01-17
+  type: hackathon
+  format: in-person
+  location: Jaipur, India
+  audience: all
+  prize: ₹1,800,000
+  tags: [IoT, AI, Web]
+  added: 2026-12-24
+  source: devpost
